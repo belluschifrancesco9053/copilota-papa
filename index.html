@@ -1,73 +1,84 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Noi & Bebè — La vostra guida in gravidanza</title>
     <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" id="meta-theme-color" content="#07060d">
+    <meta name="theme-color" id="meta-theme-color" content="#fbf4ec">
+    <script>/* v3.1: tema prima del primo disegno (niente lampo) */(function(){try{if(localStorage.getItem('noi_e_bebe_tema_v31')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('meta-theme-color').setAttribute('content','#2b1e24');}}catch(_){}})();</script>
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Noi & Bebè">
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-    <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-        :root, [data-theme="dark"] {
-            color-scheme: dark;
-            --bg-base: #07060d;
-            --text-main: #f5f3ff;
-            --text-secondary: #c4b5fd;
-            --text-muted: #94a3b8;
-            --glass-bg: rgba(20, 17, 34, 0.66);
-            --glass-bg-strong: rgba(18, 15, 32, 0.92);
-            --glass-surface: rgba(255, 255, 255, 0.05);
-            --glass-surface-hover: rgba(255, 255, 255, 0.095);
-            --glass-border: rgba(255, 255, 255, 0.11);
-            --glass-highlight: rgba(255, 255, 255, 0.22);
-            --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.68), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-            --dock-bg: rgba(17, 14, 30, 0.84);
-            --dock-border: rgba(255, 255, 255, 0.14);
-            --input-bg: rgba(9, 8, 18, 0.80);
-            --input-border: rgba(255, 255, 255, 0.12);
-            --orb-1: rgba(168, 85, 247, 0.34);
-            --orb-2: rgba(236, 72, 153, 0.26);
-            --orb-3: rgba(99, 102, 241, 0.24);
-            --accent-glow: 0 0 28px rgba(168, 85, 247, 0.42);
-            --pill-active-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(217, 70, 239, 0.32));
-            --pill-active-border: rgba(216, 180, 254, 0.45);
-        }
-        [data-theme="light"] {
+        /* v3.1 — GIORNO: crema, rosa cipria, pesca, salvia */
+        :root, [data-theme="light"] {
             color-scheme: light;
-            --bg-base: #f5f2ff;
-            --text-main: #1a1230;
-            --text-secondary: #6d28d9;
-            --text-muted: #64748b;
-            --glass-bg: rgba(255, 255, 255, 0.78);
-            --glass-bg-strong: rgba(255, 255, 255, 0.95);
-            --glass-surface: rgba(124, 58, 237, 0.06);
-            --glass-surface-hover: rgba(124, 58, 237, 0.11);
-            --glass-border: rgba(139, 92, 246, 0.18);
+            --bg-base: #fbf4ec;
+            --text-main: #4b3a3c;
+            --text-secondary: #b06a72;
+            --text-muted: #8b7a76;
+            --glass-bg: rgba(255, 251, 246, 0.82);
+            --glass-bg-strong: rgba(255, 251, 246, 0.97);
+            --glass-surface: rgba(232, 180, 170, 0.12);
+            --glass-surface-hover: rgba(232, 180, 170, 0.20);
+            --glass-border: rgba(214, 168, 156, 0.26);
             --glass-highlight: rgba(255, 255, 255, 0.95);
-            --glass-shadow: 0 18px 40px -14px rgba(109, 40, 217, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
-            --dock-bg: rgba(255, 255, 255, 0.88);
-            --dock-border: rgba(139, 92, 246, 0.22);
-            --input-bg: rgba(255, 255, 255, 0.94);
-            --input-border: rgba(139, 92, 246, 0.24);
-            --orb-1: rgba(192, 132, 252, 0.38);
-            --orb-2: rgba(244, 114, 182, 0.30);
-            --orb-3: rgba(129, 140, 248, 0.28);
-            --accent-glow: 0 10px 28px -6px rgba(147, 51, 234, 0.38);
-            --pill-active-bg: linear-gradient(135deg, rgba(147, 51, 234, 0.16), rgba(217, 70, 239, 0.16));
-            --pill-active-border: rgba(147, 51, 234, 0.38);
+            --glass-shadow: 0 16px 36px -18px rgba(170, 110, 100, 0.30);
+            --dock-bg: rgba(255, 250, 244, 0.92);
+            --dock-border: rgba(214, 168, 156, 0.30);
+            --input-bg: rgba(255, 253, 250, 0.96);
+            --input-border: rgba(214, 168, 156, 0.36);
+            --orb-1: rgba(242, 196, 196, 0.55);
+            --orb-2: rgba(248, 206, 172, 0.50);
+            --orb-3: rgba(196, 220, 192, 0.50);
+            --accent-glow: 0 10px 22px -10px rgba(190, 120, 110, 0.45);
+            --pill-active-bg: rgba(242, 196, 196, 0.45);
+            --pill-active-border: rgba(214, 150, 150, 0.45);
+            --nb-btn-bg: linear-gradient(135deg, #f1c3c2 0%, #f6d2b6 100%);
+            --nb-btn-text: #5e3a3e;
+            --nb-rosa: #e8a7a9; --nb-pesca: #f1b98f; --nb-salvia: #8fb28c; --nb-crema: #fbf4ec;
+            --nb-tenue: rgba(242, 196, 196, 0.28);
+        }
+        /* v3.1 — NOTTE CALDA: prugna/marrone scuro, testi crema (niente nero) */
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --bg-base: #2b1e24;
+            --text-main: #f7ecdf;
+            --text-secondary: #efbfae;
+            --text-muted: #c4ada2;
+            --glass-bg: rgba(66, 46, 52, 0.70);
+            --glass-bg-strong: rgba(56, 39, 45, 0.96);
+            --glass-surface: rgba(255, 228, 210, 0.07);
+            --glass-surface-hover: rgba(255, 228, 210, 0.11);
+            --glass-border: rgba(255, 220, 200, 0.13);
+            --glass-highlight: rgba(255, 228, 210, 0.20);
+            --glass-shadow: 0 18px 40px -16px rgba(20, 8, 12, 0.55);
+            --dock-bg: rgba(52, 36, 42, 0.92);
+            --dock-border: rgba(255, 220, 200, 0.16);
+            --input-bg: rgba(40, 28, 33, 0.85);
+            --input-border: rgba(255, 220, 200, 0.16);
+            --orb-1: rgba(196, 120, 128, 0.26);
+            --orb-2: rgba(214, 150, 110, 0.20);
+            --orb-3: rgba(130, 160, 130, 0.16);
+            --accent-glow: 0 10px 24px -10px rgba(20, 8, 12, 0.6);
+            --pill-active-bg: rgba(239, 191, 174, 0.18);
+            --pill-active-border: rgba(239, 191, 174, 0.40);
+            --nb-btn-bg: linear-gradient(135deg, #b9737b 0%, #c98c6c 100%);
+            --nb-btn-text: #fff6ec;
+            --nb-rosa: #e7a9a6; --nb-pesca: #e9b38f; --nb-salvia: #a9c4a4; --nb-crema: #f7ecdf;
+            --nb-tenue: rgba(239, 191, 174, 0.14);
         }
         /* Luce Notturna: ambra scuro, poca luce (vince sul tema scuro/chiaro) */
         html[data-luce="notturna"] {
@@ -101,7 +112,7 @@
         html[data-luce="notturna"] .dock-center-btn { background: #6b3c0c !important; color: #ffd49a !important; box-shadow: none !important; }
         * { box-sizing: border-box; }
         body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Nunito', 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-base);
             color: var(--text-main);
             -webkit-tap-highlight-color: transparent;
@@ -211,6 +222,92 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+
+        /* ===== v3.1 GRAFICA MORBIDA ===== */
+        body { letter-spacing: 0.005em; }
+        html .font-extrabold { font-weight: 600; }
+        html .font-bold { font-weight: 600; }
+        html .font-semibold { font-weight: 500; }
+        html .font-medium { font-weight: 400; }
+        html h1, html h2, html h3 { font-weight: 600; }
+        html .tracking-wider { letter-spacing: 0.04em; }
+        .glass-card { border-radius: 28px; backdrop-filter: blur(18px) saturate(120%); -webkit-backdrop-filter: blur(18px) saturate(120%); }
+        .btn-primary { background: var(--nb-btn-bg); color: var(--nb-btn-text); border: 1px solid rgba(255,255,255,0.35); box-shadow: var(--accent-glow); }
+        .btn-primary:hover { filter: brightness(1.03); }
+        html:not([data-luce="notturna"]) .btn-primary.text-white, html:not([data-luce="notturna"]) .btn-primary .text-white { color: var(--nb-btn-text); }
+        .dock-center-btn { background: var(--nb-btn-bg); color: var(--nb-btn-text); box-shadow: 0 12px 24px -10px rgba(170,100,95,.55); border: 2px solid rgba(255,255,255,.55); }
+        .dock-center-btn.is-active { box-shadow: 0 14px 26px -10px rgba(170,100,95,.6), 0 0 0 4px var(--nb-tenue); }
+        .bubble-btn { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease, background 0.4s ease; }
+        .bubble-btn:active { transform: scale(0.96); }
+        .fade-in { animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .glass-input:focus { border-color: var(--nb-rosa); box-shadow: 0 0 0 3px var(--nb-tenue); }
+        .dock-item { font-weight: 600; transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+        /* viola/fucsia di prima → rosa cipria e pesca */
+        html .bg-purple-500\/20, html .bg-purple-500\/15, html .bg-purple-500\/25, html .bg-fuchsia-500\/20, html .bg-fuchsia-500\/30, html .bg-pink-500\/25 { background-color: var(--nb-tenue); }
+        html .bg-purple-500 { background-color: var(--nb-rosa); }
+        html .border-purple-400\/30, html .border-purple-400\/35, html .border-purple-400\/40, html .border-purple-400\/50, html .border-purple-400\/60, html .border-purple-500, html .border-fuchsia-400\/40, html .border-fuchsia-400\/50 { border-color: rgba(214, 150, 150, 0.40); }
+        html .text-purple-300, html .text-purple-400, html .text-fuchsia-200, html .text-fuchsia-300, html .text-fuchsia-400, html .text-pink-300 { color: var(--nb-rosa); }
+        html[data-theme="light"] .text-purple-300, html[data-theme="light"] .text-purple-400, html[data-theme="light"] .text-fuchsia-200, html[data-theme="light"] .text-fuchsia-300, html[data-theme="light"] .text-fuchsia-400, html[data-theme="light"] .text-pink-300 { color: #c07c80; }
+        html .text-emerald-400 { color: var(--nb-salvia); }
+        html[data-theme="light"] .text-emerald-300 { color: #4f7d55; }
+        html[data-theme="light"] .text-amber-300 { color: #9a6420; }
+        html[data-theme="light"] .text-sky-300 { color: #3f6f8f; }
+        html[data-theme="light"] .text-rose-300, html[data-theme="light"] .text-rose-200 { color: #b4474f; }
+        ::selection { background: var(--nb-tenue); }
+        /* luce notturna (post-parto) resta com'era, sopra a tutto */
+        html[data-luce="notturna"] .glass-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+        /* Home serena */
+        .nb-frutto { display: block; margin: 0 auto; animation: nbGalleggia 7s ease-in-out infinite; filter: drop-shadow(0 10px 14px rgba(150, 100, 90, 0.18)); }
+        @keyframes nbGalleggia { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+        .nb-conto { font-size: 46px; line-height: 1; font-weight: 600; letter-spacing: -0.01em; color: var(--text-main); }
+        .nb-tasto-discreto { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 600;
+            color: var(--text-muted); background: var(--glass-surface); border: 1px solid var(--glass-border); transition: background .45s ease, color .45s ease; }
+        .nb-tasto-discreto[aria-expanded="true"] { color: var(--text-main); background: var(--glass-surface-hover); }
+        .nb-tasto-discreto .nb-giro { transition: transform .5s cubic-bezier(0.22, 1, 0.36, 1); font-size: 9px; }
+        .nb-tasto-discreto[aria-expanded="true"] .nb-giro { transform: rotate(180deg); }
+        .nb-pannello { display: none; }
+        .nb-pannello.aperto { display: block; }
+        .nb-pannello.anima { animation: nbApri .6s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes nbApri { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+        .nb-voce { display: flex; gap: 10px; align-items: flex-start; }
+        .nb-voce .nb-punto { width: 8px; height: 8px; border-radius: 99px; margin-top: 6px; flex-shrink: 0; background: var(--nb-pesca); }
+        /* Acido folico */
+        .nb-spunta { width: 44px; height: 44px; border-radius: 999px; border: 2px solid var(--nb-salvia); display: flex; align-items: center; justify-content: center;
+            color: transparent; background: transparent; transition: background .5s ease, color .5s ease, transform .45s cubic-bezier(0.22, 1, 0.36, 1); flex-shrink: 0; }
+        .nb-spunta.preso { background: var(--nb-salvia); color: #fff; }
+        .nb-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .nb-cal .nb-dow { font-size: 10px; font-weight: 600; color: var(--text-muted); text-align: center; padding: 2px 0; text-transform: uppercase; }
+        .nb-cal button { aspect-ratio: 1; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--text-main); background: transparent;
+            border: 1px solid transparent; transition: background .45s ease, color .45s ease; }
+        .nb-cal button.preso { background: var(--nb-salvia); color: #fff; font-weight: 600; }
+        .nb-cal button.oggi { border-color: var(--nb-rosa); }
+        .nb-cal button:disabled { color: var(--text-muted); opacity: .38; }
+        .nb-mese-btn { width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--glass-surface); color: var(--text-main); }
+        .nb-mese-btn:disabled { opacity: .3; }
+
+        /* Bigliettini: busta che si apre */
+        .nb-busta { position: relative; display: block; width: 220px; height: 140px; margin: 8px auto 0 !important; perspective: 700px; cursor: pointer; }
+        .nb-busta-retro { position: absolute; inset: 0; background: #efcfc3; border-radius: 12px; }
+        .nb-busta-lettera { position: absolute; left: 14px; right: 14px; top: 12px; height: 110px; background: #fffaf3; border-radius: 8px; z-index: 1;
+            box-shadow: 0 6px 14px -8px rgba(120, 70, 60, .4); display: flex; align-items: flex-start; justify-content: center; padding-top: 14px;
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) .45s; }
+        .nb-busta-perte { font-size: 13px; color: #b06a72; font-weight: 600; }
+        .nb-busta-fronte { position: absolute; inset: 0; z-index: 2; background: #f6ddd2; border-radius: 12px; clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
+        .nb-busta-lembo { position: absolute; left: 0; right: 0; top: 0; height: 58%; z-index: 3; background: #eac2b4; clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center; transition: transform .8s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s .4s; border-radius: 12px 12px 0 0; }
+        .nb-busta-sigillo { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); z-index: 4; width: 30px; height: 30px; border-radius: 99px;
+            background: #d98b92; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: opacity .4s ease; }
+        .nb-busta:not(.aperta) { animation: nbBusta 3.2s ease-in-out infinite; }
+        @keyframes nbBusta { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-4px) rotate(1deg); } }
+        .nb-busta.aperta { margin-top: 96px !important; transition: margin-top .8s ease; }
+        .nb-busta.aperta .nb-busta-lembo { transform: rotateX(180deg); z-index: 0; }
+        .nb-busta.aperta .nb-busta-lettera { transform: translateY(-62px); }
+        .nb-busta.aperta .nb-busta-sigillo { opacity: 0; }
+        .nb-lettera { display: none; text-align: left; background: #fffaf3; color: #4b3a3c; border-radius: 18px; padding: 16px 18px; box-shadow: 0 10px 24px -16px rgba(120, 70, 60, .5); }
+        .nb-lettera.aperta { display: block; animation: nbApri .8s cubic-bezier(0.22, 1, 0.36, 1); }
+        @media (prefers-reduced-motion: reduce) { .nb-busta:not(.aperta) { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .nb-frutto { animation: none; } .nb-pannello.anima { animation: none; } }
         #print-sheet { display: none; }
         @media print {
             body { background: #fff !important; color: #111827 !important; }
@@ -219,7 +316,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-purple-500/35">
+<body class="min-h-screen flex flex-col">
 
     <div class="aurora-bg" aria-hidden="true">
         <div class="aurora-orb orb-1"></div>
@@ -249,7 +346,7 @@
                             <path d="M22.5 36.5H41.5V46C41.5 49.8 38.4 52.8 34.6 52.8H29.4C25.6 52.8 22.5 49.8 22.5 46V36.5Z" fill="#FFFFFF" fill-opacity="0.82"/>
                             <line x1="25" y1="28" x2="31" y2="28" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
                             <line x1="25" y1="33" x2="29.5" y2="33" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-                            <line x1="25" y1="38" x2="31" y2="38" stroke="#C026D3" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="25" y1="38" x2="31" y2="38" stroke="#E8A7A9" stroke-width="2" stroke-linecap="round"/>
                         </g>
                         <circle cx="48" cy="16" r="2.2" fill="#FFFFFF" fill-opacity="0.9"/>
                         <circle cx="15" cy="46" r="1.8" fill="#F5D0FE" fill-opacity="0.85"/>
@@ -407,7 +504,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <a id="sos-112-btn" href="tel:112" title="Emergenza: chiama il 112" aria-label="Emergenza: chiama il 112" class="bubble-btn w-10 h-10 rounded-2xl bg-rose-600 text-white flex flex-col items-center justify-center text-[11px] leading-none font-extrabold border border-white/50 shrink-0"><i class="fa-solid fa-phone text-[9px] mb-0.5"></i><span>112</span></a>
+                    <a id="sos-112-btn" style="background:#d4787c" href="tel:112" title="Emergenza: chiama il 112" aria-label="Emergenza: chiama il 112" class="bubble-btn w-10 h-10 rounded-2xl text-white flex flex-col items-center justify-center text-[11px] leading-none font-extrabold border border-white/50 shrink-0"><i class="fa-solid fa-phone text-[9px] mb-0.5"></i><span>112</span></a>
                     <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="hidden bubble-btn btn-primary px-3 py-2 rounded-2xl text-xs font-bold items-center gap-1.5"><i class="fa-solid fa-download"></i><span class="hidden sm:inline">Installa</span></button>
                     <button onclick="openActivityDrawer()" class="bubble-btn relative w-10 h-10 rounded-2xl glass-surface text-main flex items-center justify-center" title="Attività di coppia">
                         <i class="fa-regular fa-bell text-sm"></i>
@@ -507,13 +604,13 @@
                     <div class="flex items-center gap-2.5">
                         <span class="w-9 h-9 rounded-xl btn-primary flex items-center justify-center text-sm"><i id="theme-icon-preview" class="fa-solid fa-moon"></i></span>
                         <div>
-                            <p class="text-xs font-extrabold text-main">Aspetto 2027</p>
-                            <p id="theme-desc-label" class="text-[11px] text-muted">Dark Aurora Glass</p>
+                            <p class="text-xs font-extrabold text-main">Aspetto</p>
+                            <p id="theme-desc-label" class="text-[11px] text-muted">Giorno: crema e rosa cipria</p>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-1 glass-surface p-1 rounded-xl">
-                        <button type="button" id="theme-btn-dark" onclick="setTheme('dark')" class="bubble-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold">Scuro</button>
-                        <button type="button" id="theme-btn-light" onclick="setTheme('light')" class="bubble-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold">Chiaro</button>
+                        <button type="button" id="theme-btn-dark" onclick="setTheme('dark')" class="bubble-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold">Notte</button>
+                        <button type="button" id="theme-btn-light" onclick="setTheme('light')" class="bubble-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold">Giorno</button>
                     </div>
                 </div>
 
@@ -709,7 +806,7 @@ const LEGACY_ROOM_ID = 'francesco_laura_main';
 let currentRoom = null;
 const MEDIA_BUCKET = 'noi_e_bebe_media';
 const STORAGE_KEY = 'copilota_papa_state_v1';
-const THEME_KEY = 'noi_e_bebe_theme';
+const THEME_KEY = 'noi_e_bebe_tema_v31';   // v3.1: Giorno (light, predefinito) / Notte calda (dark)
 const LAST_SEEN_KEY = 'noi_e_bebe_last_seen_ts';
 const CLIENT_SESSION_ID = 'sess_' + Math.random().toString(36).slice(2, 10);
 
@@ -921,30 +1018,30 @@ const WEEK_DATA = [
 // Novità della settimana (dalla 4 alla 42): brevi e prudenti. Per ogni dubbio: ginecologo o ostetrica.
 const WEEK_NEWS = {
     4: 'Il test può già essere positivo. Prenotate la prima visita dal medico, dal ginecologo o al consultorio e, se non lo fate già, iniziate l\'acido folico.',
-    5: 'L\'embrione è piccolissimo e si sta formando il cuore. Stanchezza e seno dolente sono frequenti.',
+    5: 'Se la stanchezza è tanta, va bene riposare appena si può.',
     6: 'All\'ecografia a volte si vede già il battito, ma non sempre: dipende dalle date. Se serve, il controllo si ripete dopo qualche giorno.',
-    7: 'Si formano gli abbozzi di braccia e gambe. Per la nausea aiutano pasti piccoli e frequenti.',
+    7: 'Per la nausea aiutano pasti piccoli e frequenti.',
     8: 'Spesso c\'è la prima ecografia, che conferma le settimane. Portate esami e tessera sanitaria.',
-    9: 'Da ora si parla di feto. Se la nausea non vi fa bere o mangiare, sentite il medico.',
-    10: 'Quasi tutti gli organi sono abbozzati e ora crescono. Buon momento per chiedere degli esami del primo trimestre.',
+    9: 'Se la nausea non vi fa bere o mangiare, sentite il medico.',
+    10: 'Da questa settimana si parla di feto. Buon momento per chiedere degli esami del primo trimestre.',
     11: 'Si apre la finestra per translucenza nucale e bi-test (11–13+6). Chiedete al ginecologo cosa fa al caso vostro.',
     12: 'Di solito l\'acido folico si prende fino a questa settimana, salvo diversa indicazione del medico.',
-    13: 'Ultima settimana del primo trimestre. Per molte mamme la nausea comincia a calare.',
-    14: 'Inizia il secondo trimestre e spesso torna un po\' di energia. Il bambino si muove, ma ancora non si sente.',
+    13: 'Se la nausea c\'è ancora, di solito cala nelle prossime settimane.',
+    14: 'Il bambino si muove, ma ancora non si sente.',
     15: 'Le ossa si rinforzano. Continuate a lavare bene frutta e verdura e a cuocere bene la carne.',
-    16: 'Qualche mamma, soprattutto se non è il primo figlio, sente i primi «farfallii». Se non li sentite ancora è normale.',
-    17: 'Il bambino mette un primo strato di grasso. Naso chiuso o piccoli sanguinamenti dal naso sono frequenti.',
-    18: 'L\'udito si sta formando: parlategli pure. Se non l\'avete fatto, prenotate l\'ecografia morfologica.',
+    16: 'Se i farfallii non si sentono ancora è normale, soprattutto al primo figlio.',
+    17: 'Naso chiuso o piccoli sanguinamenti dal naso sono frequenti.',
+    18: 'Parlategli pure. Se non l\'avete fatto, prenotate l\'ecografia morfologica.',
     19: 'La pelle del bambino è protetta da una cremina bianca (vernice caseosa). Per il mal di schiena: scarpe comode e pause.',
     20: 'Siete a metà. Di solito tra 19 e 21 settimane c\'è l\'ecografia morfologica.',
-    21: 'I movimenti diventano più chiari. A volte il papà li sente con la mano sulla pancia.',
+    21: 'I movimenti diventano più chiari. A volte si sentono anche da fuori, con la mano sulla pancia.',
     22: 'Si definiscono labbra, sopracciglia e unghie. Se le gambe si gonfiano la sera, tenetele un po\' sollevate.',
     23: 'Il bambino sente i rumori forti e può sobbalzare. Bevete spesso durante il giorno.',
     24: 'Si apre la finestra della curva da carico (OGTT, 24–28 settimane), solo se il medico la prescrive.',
     25: 'I polmoni continuano a maturare. Se compare prurito forte a mani e piedi, ditelo al medico.',
     26: 'Gli occhi iniziano ad aprirsi. Informatevi sul corso preparto del vostro ospedale o consultorio.',
     27: 'Ultima settimana del secondo trimestre. Si apre la finestra per il vaccino della pertosse (27–36 settimane).',
-    28: 'Inizia il terzo trimestre. Da ora fate caso ogni giorno ai movimenti: se si muove meno del solito, chiamate l\'ospedale.',
+    28: 'Da ora fate caso ogni giorno ai movimenti: se si muove meno del solito, chiamate l\'ospedale.',
     29: 'Il bambino cresce in fretta e i movimenti si sentono forti. Quando riposate, stare sul fianco è spesso più comodo.',
     30: 'Può comparire bruciore di stomaco: pasti piccoli e non sdraiarsi subito dopo mangiare.',
     31: 'Il cervello cresce molto. Buon momento per scegliere l\'ospedale e chiedere se si può visitare.',
@@ -953,10 +1050,10 @@ const WEEK_NEWS = {
     34: 'Molti bambini sono già a testa in giù; se non ancora, c\'è tempo. Se ne parla al controllo.',
     35: 'Lo spazio si riduce: i movimenti cambiano, ma non devono diminuire. Chiedete quando fare il tampone per lo streptococco.',
     36: 'Ultimi controlli prima del termine. Tenete a portata di mano documenti, esami e numeri utili.',
-    37: 'Da questa settimana il bambino è «a termine». Ripassate insieme quando andare in ospedale.',
+    37: 'Ripassate insieme quando andare in ospedale.',
     38: 'Il bambino continua a prendere peso. Contrazioni regolari, acque rotte o perdite di sangue: chiamate l\'ospedale.',
     39: 'Il parto può iniziare in qualsiasi giorno. Riposate quando potete e tenete il telefono carico.',
-    40: 'È la settimana della data presunta, ma pochi bambini nascono proprio quel giorno. Il ginecologo vi dirà quando fare i controlli.',
+    40: 'Pochi bambini nascono proprio quel giorno. Il ginecologo vi dirà quando fare i controlli.',
     41: 'Oltre la data presunta i controlli diventano più frequenti (tracciato e liquido). Seguite le indicazioni dell\'ospedale.',
     42: 'Di solito l\'ospedale propone di indurre il parto entro questa settimana. Chiedete pure tutto quello che non vi è chiaro.'
 };
@@ -1045,14 +1142,14 @@ function setTheme(t) {
     const theme = t === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.getElementById('meta-theme-color');
-    if (meta) meta.setAttribute('content', isNightLight() ? '#0b0602' : (theme === 'light' ? '#f5f2ff' : '#07060d'));
+    if (meta) meta.setAttribute('content', isNightLight() ? '#0b0602' : (theme === 'light' ? '#fbf4ec' : '#2b1e24'));
     safeSet(THEME_KEY, theme);
     const icon = document.getElementById('theme-icon-preview');
     const desc = document.getElementById('theme-desc-label');
     const bDark = document.getElementById('theme-btn-dark');
     const bLight = document.getElementById('theme-btn-light');
     if (icon) icon.className = theme === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-    if (desc) desc.textContent = theme === 'light' ? 'Light Glass 2027' : 'Dark Aurora Glass';
+    if (desc) desc.textContent = theme === 'light' ? 'Giorno: crema e rosa cipria' : 'Notte: calda e soffusa';
     if (bDark && bLight) {
         bDark.className = 'bubble-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold ' + (theme === 'dark' ? 'btn-primary' : 'text-muted');
         bLight.className = 'bubble-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold ' + (theme === 'light' ? 'btn-primary' : 'text-muted');
@@ -1503,6 +1600,7 @@ function mergeRemoteState(remoteData) {  // applica un oggetto di stato completo
             mediaItems: Array.isArray(remoteData.mediaItems) ? remoteData.mediaItems : [],
             activityLog: Array.isArray(remoteData.activityLog) ? remoteData.activityLog : []
         };
+        migraFolico(state);   // v3.1: campo nuovo, i dati vecchi restano come sono
         safeSet(STORAGE_KEY, JSON.stringify(state));
         const newest = state.activityLog[0];
         if (newest && newest.ts > prevActTs && newest.session !== CLIENT_SESSION_ID && newest.actor !== currentActor) {
@@ -1510,6 +1608,7 @@ function mergeRemoteState(remoteData) {  // applica un oggetto di stato completo
         }
         renderApp();
         try { checkNewMatches(true); } catch (_) {}
+        try { setTimeout(controllaNotificheLocali, 400); } catch (_) {}   // v3.1: bigliettino nuovo → notifica (anche senza push)
         try { if (window.NoiBebe && window.NoiBebe.sincronizzaEventi) window.NoiBebe.sincronizzaEventi(state.events); } catch (_) {}
     } finally {
         isApplyingRemote = false;
@@ -1691,6 +1790,7 @@ async function enterApp() {
     shell.classList.add('flex');
     if (!appBootstrapped) {
         appBootstrapped = true;
+        setTimeout(() => { try { controllaNotificheLocali(); } catch (_) {} }, 1500);   // v3.1: controllo all'apertura
         loadLocalState();
     }
     initMatchVisti();   // i match già presenti su questo telefono non fanno festa
@@ -1776,7 +1876,7 @@ function applyNightLight() {
 function toggleNightLight() {
     safeSet(NIGHT_KEY, isNightLight() ? '0' : '1');
     applyNightLight();
-    if (!isNightLight()) setTheme(safeGet(THEME_KEY, 'dark'));
+    if (!isNightLight()) setTheme(safeGet(THEME_KEY, 'light'));
     if (appBootstrapped) renderApp();
 }
 function updateNightButton() {
@@ -1958,13 +2058,824 @@ function renderPostParto() {
             <button onclick="ppDelete(${jsArg(l.id)})" class="bubble-btn w-8 h-8 rounded-full glass-surface text-muted shrink-0" title="Cancella"><i class="fa-solid fa-xmark"></i></button>
         </div>`).join('')}</div>` : ''}
 
-        <p id="pp-safety-note" class="text-[11px] text-muted leading-relaxed"><i class="fa-solid fa-user-doctor mr-1"></i>Se il neonato ha febbre (38 °C o più), non mangia, è molto sonnolento o bagna pochi pannolini, chiamate subito il pediatra; se fa fatica a respirare, diventa bluastro o non si sveglia, chiamate il 112. Per dubbi su poppate e sonno sentite il pediatra o l'ostetrica.</p>
+        <p class="text-[11px] text-muted leading-relaxed"><i class="fa-solid fa-shield-heart mr-1"></i>I segnali di allarme del neonato sono in Home, nel tasto «Segnali di allarme».</p>
     </div>`;
 }
 
 // ======================================================
 // TAB 1: HOME (NOI)
 // ======================================================
+// ======================================================
+// v3.1 — TESTI DELLE SETTIMANE (1-42): frutto, misura, novità e gesti «Come puoi aiutarla?»
+// Testi generici (nessun nome), prudenti, senza farmaci. «Embrione» fino alla 9, «feto» dalla 10 circa.
+// Misure indicative standard: fino alla 19 dalla testa al sederino, dalla 20 dalla testa ai piedi.
+// Da far rivedere all'ostetrica (consegna_v31/testi_settimane.md).
+// ======================================================
+const SETTIMANE = {};
+function S(w, frutto, paragone, cm, g, voci, aiuti) { SETTIMANE[w] = { frutto, paragone, cm, g, voci, aiuti }; }
+S(1, 'seme', 'un seme ancora da piantare', '', '', [
+    'Questa settimana il bebè non c\'è ancora: le settimane si contano dal primo giorno dell\'ultimo ciclo.',
+    'Nel corpo matura l\'ovulo che potrebbe diventare il vostro bambino.',
+    'Per la mamma è una settimana come le altre, quella del ciclo.',
+    'Contare dall\'ultimo ciclo è un modo comune per tutti: così ogni gravidanza dura circa 40 settimane.'
+], ['Prendetevi una serata tranquilla solo per voi due.', 'Se state cercando un bambino, chiedete insieme al medico dell\'acido folico: di solito si consiglia di iniziarlo già prima.', 'Cucina tu una cena semplice e sana per tutti e due.']);
+S(2, 'seme', 'un seme ancora da piantare', '', '', [
+    'Il bebè non c\'è ancora, ma verso la fine di questa settimana di solito avviene l\'ovulazione.',
+    'Un ovulo è pronto a partire: se incontra uno spermatozoo, può iniziare tutto.',
+    'Alcune donne si accorgono dell\'ovulazione da piccoli segnali, altre no: sono normali tutte e due le cose.',
+    'Un ovulo resta pronto per circa un giorno, mentre gli spermatozoi possono aspettarlo qualche giorno.'
+], ['Togliete la fretta: niente calendario sotto pressione, solo tempo insieme.', 'Proponi una passeggiata o una cena fuori, senza pensieri.', 'Ricordale che, comunque vada, siete una squadra.']);
+S(3, 'seme', 'un granello di sale', '0,1 mm', '', [
+    'Il bambino è più piccolo di un granello di sale: è un gruppetto di cellule che si moltiplica.',
+    'Dopo il concepimento, l\'ovulo fecondato scende verso l\'utero dividendosi di continuo.',
+    'La mamma di solito non sente ancora niente e il test è ancora negativo.',
+    'Già da ora il bambino ha tutte le informazioni che lo renderanno unico.'
+], ['Fate le cose di sempre, con calma: è presto per sapere.', 'Riempi tu la casa di frutta e verdura fresca.', 'Se aspettate di fare il test, aspettatelo insieme.']);
+S(4, 'papavero', 'un seme di papavero', '0,1-0,2 cm', '', [
+    'Il bambino è grande come un seme di papavero, uno o due millimetri. In queste settimane si parla di embrione.',
+    'L\'embrione si è annidato nell\'utero e si sta formando la placenta, che lo nutrirà.',
+    'Per la mamma può arrivare il ritardo del ciclo, a volte con un po\' di stanchezza o il seno più sensibile.',
+    'Il test di gravidanza riconosce un ormone prodotto proprio dalla futura placenta.'
+], ['Se il test è positivo, festeggiate a modo vostro: è la vostra notizia.', 'Aiutala a prenotare la prima visita: telefonate e prenotazioni pensale tu.', 'Proponi tu le prime rinunce comuni, come niente alcol e niente fumo in casa: fatte insieme pesano meno.']);
+S(5, 'sesamo', 'un seme di sesamo', '0,2 cm', '', [
+    'Il bambino è grande come un seme di sesamo, circa 2 millimetri.',
+    'Si forma il tubo da cui nasceranno cervello e midollo spinale, e prende forma un cuore piccolissimo.',
+    'Molte mamme si sentono stanche come mai prima e hanno il seno più gonfio e sensibile.',
+    'Il cuore è uno dei primi organi a formarsi.'
+], ['Se lei crolla presto la sera, lasciala dormire e pensa tu a cena e piatti.', 'Chiedile ogni giorno come si sente e ascolta, senza cercare per forza soluzioni.', 'Tieni in casa spuntini semplici: cracker, frutta, yogurt.']);
+S(6, 'lenticchia', 'una lenticchia', '0,5 cm', '', [
+    'Il bambino è grande come una lenticchia, circa mezzo centimetro.',
+    'Il cuoricino ha iniziato a battere e si abbozzano occhi, orecchie e i bottoncini di braccia e gambe.',
+    'Possono iniziare nausea e sonnolenza, e l\'olfatto diventa molto più sensibile.',
+    'In questa fase l\'embrione ha una piccola coda, che poi scomparirà.'
+], ['Prepara tu la colazione: anche poco, ma appena sveglia.', 'Arieggia la casa e cucina piatti dall\'odore leggero.', 'Accompagnala alla prima visita, se potete: tenetevi per mano anche lì.', 'Dille che è bellissima anche quando si sente a pezzi.']);
+S(7, 'mirtillo', 'un mirtillo', '1 cm', 'meno di 1 g', [
+    'Il bambino è grande come un mirtillo e il cuoricino batte veloce, più del doppio del vostro.',
+    'Si stanno formando braccia, gambe e i primi tratti del viso.',
+    'Per la mamma sono le settimane della stanchezza e della nausea, che di solito si attenuano verso la fine del primo trimestre.',
+    'Il cervello cresce molto in fretta in queste settimane.'
+], ['Cracker e acqua sul comodino, per i risvegli con la nausea.', 'Gli odori forti pensali tu: fritto, caffè, pattumiera.', 'Se crolla sul divano, lasciala dormire e occupati tu delle faccende.', 'Dille: «Oggi sei stata bravissima, ci penso io».']);
+S(8, 'lampone', 'un lampone', '1,6 cm', 'circa 1 g', [
+    'Il bambino è grande come un lampone, circa 1,6 cm.',
+    'Le dita delle mani e dei piedi cominciano a separarsi e l\'embrione fa i primi movimenti, anche se lei non li sente.',
+    'La nausea può essere al massimo; anche bruciore di stomaco e sbalzi d\'umore sono frequenti.',
+    'Il cuore del bambino batte circa 150 volte al minuto.'
+], ['Pasti piccoli e frequenti: prepara tu qualcosa di leggero da avere sempre pronto.', 'Se piange senza un motivo, abbracciala: sono anche gli ormoni.', 'Prepara tu la borsa per la visita: esami, tessera sanitaria e domande scritte.']);
+S(9, 'ciliegia', 'una ciliegia', '2,3 cm', 'circa 2 g', [
+    'Il bambino è grande come una ciliegia, circa 2,3 cm e un paio di grammi.',
+    'Si formano palpebre, orecchie e la punta del naso; gli organi principali sono tutti abbozzati.',
+    'La pancia ancora non si vede, ma i vestiti possono già stringere un po\' in vita.',
+    'Il cuore del bambino ora ha le sue quattro cavità.'
+], ['Proponi una passeggiata leggera all\'aria aperta, se se la sente.', 'Fai tu la spesa e porta a casa quello che le va oggi, anche se domani cambierà.', 'Rimanda tu impegni e cene se lei è stanca, senza farla sentire in colpa.']);
+S(10, 'fragola', 'una fragola', '3 cm', 'circa 4 g', [
+    'Il bambino è grande come una fragola, circa 3 cm e 4 grammi.',
+    'Ora il bambino ha tutti gli organi: da qui in poi devono crescere e maturare.',
+    'Può essere ancora stanca e nauseata, ma qualche giorno migliore comincia ad arrivare.',
+    'Sulle dita iniziano a formarsi le unghie.'
+], ['Informati tu sugli esami del primo trimestre, così ne parlate insieme col medico.', 'Regalale un pomeriggio di riposo: pensi tu a tutto il resto.', 'Tieni sempre una bottiglietta d\'acqua nella sua borsa.']);
+S(11, 'fico', 'un fico', '4 cm', 'circa 7 g', [
+    'Il bambino è grande come un fico, circa 4 cm e 7 grammi.',
+    'Il feto apre e chiude le mani, e la testa è ancora grande rispetto al corpo.',
+    'Per alcune mamme la nausea inizia a calare; può comparire qualche fastidio di pancia, come la stitichezza.',
+    'Il bambino può già avere il singhiozzo, ma è troppo piccolo perché la mamma lo senta.'
+], ['Preparate insieme le domande per la visita degli esami.', 'Porta in tavola verdura, frutta e acqua: fa bene a tutti e due.', 'Massaggiale le spalle la sera, senza che debba chiederlo.']);
+S(12, 'lime', 'un lime', '5,5 cm', 'circa 14 g', [
+    'Il bambino è grande come un lime, circa 5,5 cm e 14 grammi.',
+    'Ha i primi riflessi e i reni cominciano a lavorare.',
+    'L\'utero sale un po\' e per molte mamme arriva il primo sollievo da nausea e stanchezza.',
+    'All\'ecografia il profilo del viso è già riconoscibile.'
+], ['Se volete dare la notizia, decidete insieme come e quando.', 'Accompagnala all\'ecografia e chiedi un\'immagine da tenere.', 'Organizza una piccola festa a due per la fine del primo trimestre.']);
+S(13, 'limone', 'un limone', '7 cm', 'circa 23 g', [
+    'Il bambino è grande come un limone, circa 7 cm e 23 grammi.',
+    'Si formano le corde vocali e le ossa iniziano a indurirsi.',
+    'È l\'ultima settimana del primo trimestre: spesso torna un po\' di energia.',
+    'Il bambino riesce già a portarsi il pollice alla bocca.'
+], ['Pensate insieme a un weekend tranquillo nelle prossime settimane.', 'Chiedile cosa le manca di più e prova a fargliela trovare.', 'Leggete insieme cosa vi aspetta nelle prossime settimane.']);
+S(14, 'pesca', 'una pesca', '8,5 cm', 'circa 43 g', [
+    'Il bambino è grande come una pesca, circa 8,5 cm e 43 grammi.',
+    'Il feto fa smorfie con i muscoli del viso e il corpo ora cresce più in fretta della testa.',
+    'Inizia il secondo trimestre: molte mamme si sentono meglio e hanno più voglia di fare.',
+    'Sul corpo compare una peluria sottilissima, la lanugine, che lo tiene al caldo.'
+], ['Approfittate dell\'energia per fare qualcosa di bello insieme: una gita, una mostra, un pranzo fuori.', 'Aiutala a trovare vestiti comodi: il giro per negozi lo fate insieme.', 'Continua a fare tu le cose pesanti: spesa, sacchi, scatoloni.']);
+S(15, 'mela', 'una mela', '10 cm', 'circa 70 g', [
+    'Il bambino è grande come una mela, circa 10 cm e 70 grammi.',
+    'Muove gambe e braccia e può percepire la luce attraverso la pancia.',
+    'Possono comparire naso chiuso e gengive che sanguinano un po\' quando si lava i denti.',
+    'Le orecchie si stanno formando: presto sentirà i primi suoni.'
+], ['Prenota tu un controllo dal dentista per lei, se non l\'ha già fatto: in gravidanza è consigliato.', 'Lava tu frutta e verdura con cura: è una buona abitudine per tutti.', 'Lasciale scegliere il film della serata.']);
+S(16, 'avocado', 'un avocado', '11,5 cm', 'circa 100 g', [
+    'Il bambino è grande come un avocado, circa 11,5 cm e 100 grammi.',
+    'Il cuore lavora sodo e gli occhi si muovono, anche se le palpebre restano chiuse.',
+    'Il pancino comincia a vedersi e alcune mamme sentono i primi farfallii.',
+    'Il bambino riesce già a stringere il cordone ombelicale con la mano.'
+], ['Appoggia la mano sulla pancia la sera: presto sarà un vostro rito.', 'Dille quanto le sta bene il pancino.', 'Prenota tu il prossimo controllo e segnalo in agenda.']);
+S(17, 'pera', 'una pera', '13 cm', 'circa 140 g', [
+    'Il bambino è grande come una pera, circa 13 cm e 140 grammi.',
+    'Sotto la pelle si forma il primo grasso, che lo terrà al caldo dopo la nascita.',
+    'L\'appetito spesso aumenta e la schiena può cominciare a farsi sentire.',
+    'Si stanno formando le impronte delle dita, uniche solo sue.'
+], ['Massaggiale la schiena la sera, piano e senza fretta.', 'Tieni in casa spuntini sani per la fame improvvisa.', 'Procura un cuscino in più: tra le ginocchia, di notte, dà sollievo a molte mamme.']);
+S(18, 'peperone', 'un peperone', '14 cm', 'circa 190 g', [
+    'Il bambino è grande come un peperone, circa 14 cm e 190 grammi.',
+    'L\'udito si sta sviluppando: inizia a percepire i suoni, come il battito e la voce della mamma.',
+    'Alcune mamme hanno qualche giramento di testa se si alzano in fretta: meglio alzarsi con calma.',
+    'Il bambino sbadiglia e fa il singhiozzo.'
+], ['Parla alla pancia: presto la tua voce gli sarà familiare.', 'Controllate insieme quando è fissata l\'ecografia morfologica.', 'Aiutala ad alzarsi dal divano con calma, senza farla sentire impacciata.']);
+S(19, 'mango', 'un mango', '15 cm', 'circa 240 g', [
+    'Il bambino è grande come un mango, circa 15 cm e 240 grammi.',
+    'I movimenti diventano più coordinati e i sensi si sviluppano tutti: gusto, olfatto, udito, vista e tatto.',
+    'Possono comparire crampi alle gambe, soprattutto di notte.',
+    'Il bambino ha già dei ritmi: momenti in cui si muove e momenti in cui riposa.'
+], ['Se di notte le viene un crampo, aiutala a distendere piano la gamba.', 'Tieni l\'acqua sempre a portata di mano, anche sul comodino.', 'Lascia che sia lei a dettare il ritmo delle uscite.']);
+S(20, 'banana', 'una banana', '25 cm', 'circa 300 g', [
+    'Il bambino è lungo come una banana, circa 25 cm dalla testa ai piedi, e pesa circa 300 grammi.',
+    'Ingoia un po\' di liquido amniotico e così allena l\'intestino.',
+    'Molte mamme iniziano a sentire i movimenti: colpetti leggeri o farfallii.',
+    'Da questa settimana la misura si prende dalla testa ai piedi: per questo il numero fa un salto.'
+], ['Festeggiate la metà del viaggio con qualcosa che piace a lei.', 'Accompagnala all\'ecografia morfologica e fate insieme le domande.', 'Iniziate una lista delle cose da comprare, senza fretta.']);
+S(21, 'carota', 'una carota', '27 cm', 'circa 360 g', [
+    'Il bambino è lungo come una carota, circa 27 cm, e pesa circa 360 grammi.',
+    'Muove braccia e gambe con più forza e le sopracciglia si stanno formando.',
+    'La pancia cresce e la pelle si tende: è normale sentirla tirare un po\'.',
+    'Il midollo delle ossa comincia a produrre le cellule del sangue.'
+], ['Spalmale la crema sulla pancia la sera: è un momento tutto vostro.', 'Proponi tu una passeggiata dopo cena.', 'Chiedile se vuole che la accompagni alla prossima visita.']);
+S(22, 'papaya', 'una papaya', '28 cm', 'circa 430 g', [
+    'Il bambino è lungo come una papaya, circa 28 cm, e pesa circa 430 grammi.',
+    'Sente bene il tatto: si tocca il viso, le mani e i piedi.',
+    'Le gambe possono gonfiarsi la sera, soprattutto dopo una giornata in piedi.',
+    'Sente il mondo di fuori ovattato, un po\' come sott\'acqua.'
+], ['Fai tu le cose che la costringerebbero a stare in piedi a lungo.', 'La sera mettile un cuscino sotto i piedi e chiacchierate.', 'Leggete una favola ad alta voce: è un bel modo per farvi sentire.']);
+S(23, 'pompelmo', 'un pompelmo', '29 cm', 'circa 500 g', [
+    'Il bambino è grande come un pompelmo, circa 29 cm e mezzo chilo.',
+    'I polmoni si preparano a respirare, anche se ci vorrà ancora tempo.',
+    'Lei può avere più caldo del solito e il fiato un po\' corto sulle scale.',
+    'I movimenti seguono spesso dei ritmi: dopo i pasti o la sera può essere più vivace.'
+], ['Tieni la casa fresca e arieggiata.', 'Le scale col bucato e la spesa falle tu.', 'Fate il conto alla rovescia insieme: ogni settimana è un traguardo.']);
+S(24, 'pannocchia', 'una pannocchia', '30 cm', 'circa 600 g', [
+    'Il bambino è lungo come una pannocchia, circa 30 cm, e pesa circa 600 grammi.',
+    'Il viso è quasi completo, con ciglia e sopracciglia, e i polmoni continuano a maturare.',
+    'Possono comparire bruciore di stomaco e qualche fastidio alla schiena.',
+    'La pelle del bambino è ancora sottile e un po\' trasparente.'
+], ['Prepara pasti piccoli e leggeri, soprattutto la sera.', 'Proponile un cuscino in più dietro la schiena, sul divano e a letto.', 'Se c\'è un esame del sangue da fare, accompagnala e falle compagnia nell\'attesa.']);
+S(25, 'cavolfiore', 'un cavolfiore', '34 cm', 'circa 660 g', [
+    'Il bambino è grande come un cavolfiore, circa 34 cm e 660 grammi.',
+    'Mette su peso, la pelle diventa più liscia e i capelli prendono colore.',
+    'Il sonno può farsi difficile: trovare una posizione comoda diventa un\'impresa.',
+    'Il bambino può reagire alla voce dei genitori muovendosi.'
+], ['Lasciale la parte del letto più comoda e tutti i cuscini che servono.', 'Se la notte dorme male, la mattina lasciala riposare e pensa tu alla colazione.', 'Raccontale una cosa bella della giornata, ogni sera.']);
+S(26, 'lattuga', 'un cespo di lattuga', '35 cm', 'circa 760 g', [
+    'Il bambino è grande come un cespo di lattuga, circa 35 cm e 760 grammi.',
+    'Fa movimenti simili al respiro, per allenare i polmoni, e il cervello cresce in fretta.',
+    'Si sente più pesante e si stanca prima: un po\' di riposo durante il giorno aiuta.',
+    'Il singhiozzo del bambino si sente come piccoli colpetti regolari.'
+], ['Informati tu sul corso preparto e proponile di iscrivervi insieme.', 'Fai tu i lavori in cui bisogna chinarsi.', 'Organizza un pomeriggio di riposo vero, col telefono silenzioso.']);
+S(27, 'cavolo', 'un cavolo cappuccio', '36 cm', 'circa 875 g', [
+    'Il bambino è grande come un cavolo cappuccio, circa 36 cm e 875 grammi.',
+    'Il cervello è molto attivo e il bambino alterna sonno e veglia in modo più regolare.',
+    'Finisce il secondo trimestre: la pancia cresce e piedi e caviglie possono gonfiarsi.',
+    'Nel sonno del bambino compaiono fasi simili alle nostre.'
+], ['Massaggiale piedi e caviglie la sera, con delicatezza.', 'Scegliete insieme la culla o la carrozzina, senza fretta.', 'Dille che sarà una mamma meravigliosa: ha bisogno di sentirlo.']);
+S(28, 'melanzana', 'una melanzana', '37 cm', 'circa 1 kg', [
+    'Il bambino è grande come una melanzana, circa 37 cm e un chilo.',
+    'Apre e chiude gli occhi e i polmoni continuano a prepararsi.',
+    'Inizia il terzo trimestre: stanchezza e fiato corto possono tornare.',
+    'Il bambino passa gran parte del tempo dormendo.'
+], ['Fate caso insieme ai suoi movimenti: è un bel momento da condividere.', 'Prendi in mano tu l\'organizzazione della cameretta.', 'Se lei è stanca, dì tu di no a inviti e impegni.']);
+S(29, 'butternut', 'una zucca butternut', '38 cm', 'circa 1,2 kg', [
+    'Il bambino è grande come una zucca butternut, circa 38 cm e 1,2 chili.',
+    'Muscoli e polmoni maturano e la testa cresce per fare spazio al cervello.',
+    'I calcetti sono forti e a volte si vedono da fuori: la pancia si muove!',
+    'Le ossa prendono molto calcio: lo scheletro si rinforza.'
+], ['Guarda con lei la pancia che si muove e ridete insieme dei calcetti.', 'Prepara tu la cena e lascia che si riposi con le gambe alte.', 'Scegliete insieme la musica da far ascoltare al bambino.']);
+S(30, 'verza', 'una verza', '40 cm', 'circa 1,3 kg', [
+    'Il bambino è grande come una verza, circa 40 cm e 1,3 chili.',
+    'Il cervello si riempie di pieghe e alcuni bambini hanno già un bel ciuffo di capelli.',
+    'Può sentirsi goffa e stanca: anche alzarsi dal letto diventa più lento.',
+    'Il bambino distingue la luce dal buio attraverso la pancia.'
+], ['Aiutala a mettere e allacciare le scarpe, senza commenti.', 'Pensa tu a lavatrici e stendini per qualche settimana.', 'Una coperta, un film e un massaggio ai piedi: serata perfetta.']);
+S(31, 'cocco', 'una noce di cocco', '41 cm', 'circa 1,5 kg', [
+    'Il bambino è grande come una noce di cocco, circa 41 cm e 1,5 chili.',
+    'Gira la testa da un lato all\'altro e i sensi sono tutti attivi.',
+    'Il fiato può essere corto perché l\'utero spinge verso l\'alto.',
+    'Negli ultimi mesi il bambino mette su grasso e diventa sempre più paffuto.'
+], ['Visitate insieme l\'ospedale scelto, se è possibile.', 'Salva tu nel telefono i numeri utili: ospedale, ginecologo, ostetrica.', 'Cammina al suo passo, mai davanti.']);
+S(32, 'sedano', 'un cespo di sedano', '42 cm', 'circa 1,7 kg', [
+    'Il bambino è lungo come un cespo di sedano, circa 42 cm, e pesa circa 1,7 chili.',
+    'Le unghie arrivano alla punta delle dita e la pelle diventa meno trasparente.',
+    'Possono aumentare le contrazioni leggere di preparazione, che vanno e vengono. Se diventano regolari o dolorose prima della 37ª settimana, chiamate l\'ospedale.',
+    'Lo spazio diminuisce, ma il bambino continua a muoversi ogni giorno.'
+], ['Inizia tu a preparare la borsa per l\'ospedale, con la lista della Borsa.', 'Monta tu la culla o il lettino.', 'Chiedile come immagina il parto e ascolta con calma.']);
+S(33, 'ananas', 'un ananas', '44 cm', 'circa 1,9 kg', [
+    'Il bambino è grande come un ananas, circa 44 cm e 1,9 chili.',
+    'Le sue difese si rinforzano grazie agli anticorpi che arrivano dalla mamma.',
+    'Dormire bene è difficile: meglio riposare quando si può, anche di giorno.',
+    'Il bambino riconosce già la voce della mamma.'
+], ['Provate il percorso fino all\'ospedale, magari a orari diversi.', 'Lava e prepara tu i primi vestitini.', 'Ricordale che siete pronti, anche se non tutto è perfetto.']);
+S(34, 'melone', 'un melone', '45 cm', 'circa 2,1 kg', [
+    'Il bambino è grande come un melone, circa 45 cm e 2,1 chili.',
+    'I polmoni sono quasi maturi e il bambino continua a mettere peso.',
+    'La pancia è alta e pesante: piccoli pasti e pause aiutano.',
+    'Gli occhi reagiscono alla luce e si chiudono quando dorme.'
+], ['Montate insieme l\'ovetto in auto e provatelo.', 'Pensa tu alla spesa grossa e alla dispensa per le prime settimane.', 'Tienile la mano mentre si addormenta.']);
+S(35, 'melonegiallo', 'un melone giallo', '46 cm', 'circa 2,4 kg', [
+    'Il bambino è grande come un melone giallo, circa 46 cm e 2,4 chili.',
+    'Reni e fegato funzionano e il bambino si prepara alla vita di fuori.',
+    'Fa la pipì più spesso, perché il bambino scende e preme sulla vescica.',
+    'Il bambino passa molte ore a dormire, con un ritmo tutto suo.'
+], ['Tieni il serbatoio dell\'auto pieno.', 'Prepara tu un elenco di chi avvisare quando sarà il momento.', 'Lasciale tutto il tempo che le serve, senza fretta.']);
+S(36, 'bietola', 'un mazzo di bietole', '47 cm', 'circa 2,6 kg', [
+    'Il bambino è lungo come un mazzo di bietole, circa 47 cm, e pesa circa 2,6 chili.',
+    'Molti bambini si sistemano a testa in giù, pronti per il parto.',
+    'Quando il bambino scende si respira meglio, ma il bacino si fa sentire di più.',
+    'La lanugine che copriva il corpo inizia a sparire.'
+], ['Prepara tu un piccolo kit per l\'auto: asciugamano, acqua, caricabatterie.', 'Ripassate insieme cosa portare e quando partire.', 'Coccolala con un massaggio leggero alla schiena.']);
+S(37, 'zucca', 'una zucca', '48 cm', 'circa 2,9 kg', [
+    'Il bambino è grande come una zucca, circa 48 cm e 2,9 chili.',
+    'È «a termine»: continua a crescere e a fare scorta di grasso.',
+    'Possono aumentare le contrazioni di preparazione e anche un po\' di agitazione.',
+    'Il bambino si allena: succhia, deglutisce, apre e chiude gli occhi.'
+], ['Fate insieme l\'ultimo controllo della borsa.', 'Prenditi qualche giorno libero, se puoi, per starle vicino.', 'Dille che sarai lì con lei, qualunque cosa succeda.']);
+S(38, 'anguria', 'una piccola anguria', '49 cm', 'circa 3,1 kg', [
+    'Il bambino è grande come una piccola anguria, circa 49 cm e 3,1 chili.',
+    'Gli organi sono pronti: il bambino aspetta solo il suo momento.',
+    'L\'attesa può sembrare lunghissima: un po\' di impazienza è normale.',
+    'Il colore degli occhi alla nascita può cambiare nei primi mesi.'
+], ['Organizza tu piccole uscite tranquille per far passare il tempo.', 'Rispondi tu a messaggi e telefonate di parenti e amici.', 'Prepara la casa per il rientro: pulita, fresca, pronta.']);
+S(39, 'anguria', 'un\'anguria', '50 cm', 'circa 3,3 kg', [
+    'Il bambino è grande come un\'anguria, circa 50 cm e 3,3 chili.',
+    'Il cervello continua a crescere e la pelle è liscia e rosata.',
+    'Il corpo si prepara al parto: riposare il più possibile aiuta.',
+    'Alla nascita il bambino riconoscerà le vostre voci.'
+], ['Tieni la borsa pronta vicino alla porta.', 'Cucina e congela qualche pasto per i primi giorni a casa.', 'Resta raggiungibile: telefono carico e suoneria alta.']);
+S(40, 'anguria', 'un\'anguria grande', '51 cm', 'circa 3,4 kg', [
+    'Il bambino è grande come un\'anguria grande, circa 51 cm e 3,4 chili.',
+    'È pronto per conoscervi: ha tutto quello che gli serve.',
+    'È la settimana della data presunta: stanchezza ed emozione vanno di pari passo.',
+    'Appena nato, il bambino vede meglio a 20-30 cm: proprio la distanza del vostro viso quando lo tenete in braccio.'
+], ['Fai da filtro con parenti e amici: alle domande «allora?» rispondi tu.', 'Proponi brevi passeggiate insieme, se lei se la sente.', 'Tienila per mano: aspettare insieme pesa la metà.']);
+S(41, 'anguria', 'un\'anguria grande', '51 cm', 'circa 3,5 kg', [
+    'Il bambino è ancora grande come un\'anguria, circa 51 cm e 3,5 chili: si sta solo prendendo il suo tempo.',
+    'Unghie e capelli continuano a crescere.',
+    'Aspettare oltre la data può essere faticoso: è normale sentirsi impazienti.',
+    'Nascere dopo la data presunta capita a tanti bambini.'
+], ['Accompagnala ai controlli e tieni tu nota degli appuntamenti.', 'Distraetevi con un film o una breve passeggiata.', 'Ricordale quanto è forte.']);
+S(42, 'anguria', 'un\'anguria grande', '51 cm', 'circa 3,5 kg', [
+    'Il bambino è grande come un\'anguria grande, circa 51 cm e 3,5 chili, ed è pronto per nascere.',
+    'In questi giorni l\'ospedale vi seguirà da vicino.',
+    'Lei può sentirsi stanca e un po\' in pensiero: stalle vicino.',
+    'Ogni nascita ha i suoi tempi: quello che conta è essere seguiti bene.'
+], ['Seguite insieme le indicazioni dell\'ospedale e chiedete tutto quello che non è chiaro.', 'Tieni tutto pronto in auto e in casa.', 'Sii la sua calma: respirate insieme.']);
+function settimana(w) { const n = Math.max(1, Math.min(42, Math.round(Number(w) || 1))); return SETTIMANE[n]; }
+function cmNumero(s) { const m = String(s || '').replace(/,/g, '.').match(/([\d.]+)(?:-[\d.]+)?\s*(mm|cm)/); if (!m) return 0.1; return m[2] === 'mm' ? parseFloat(m[1]) / 10 : parseFloat(m[1]); }
+
+// ======================================================
+// v3.1 — FRASE DEL GIORNO, BIGLIETTINI, NOTIFICHE, AGGIUNGI ALLA HOME
+// ======================================================
+// Frase del giorno: la stessa per tutti e due, perché dipende solo dalla data (giorno del calendario).
+const FRASI = [
+    'Ogni giorno che passa è un giorno in più verso il vostro incontro.',
+    'Le cose più belle crescono piano, al loro tempo.',
+    'Siete già una famiglia: manca solo una persona al tavolo.',
+    'Un abbraccio oggi vale più di mille consigli.',
+    'La pazienza di oggi è il ricordo dolce di domani.',
+    'Non serve essere perfetti: serve esserci.',
+    'Un piccolo cuore batte al ritmo del vostro amore.',
+    'Riposare è un modo di prendersi cura di tre persone insieme.',
+    'Le mani che si cercano non si perdono mai.',
+    'Ogni settimana una nuova misura, lo stesso grande amore.',
+    'Oggi concedetevi una risata: fa bene a tutti, anche a chi ascolta da dentro.',
+    'La casa si prepara, ma il posto più importante è già pronto: il vostro cuore.',
+    'Dirsi grazie è un piccolo gesto che riempie le giornate.',
+    'Chi aspetta insieme, aspetta con metà della fatica.',
+    'Non c\'è fretta: il viaggio è bello anche nelle tappe.',
+    'Il vostro bambino sta imparando la vostra voce: usatela con dolcezza.',
+    'Ogni giorno è un buon giorno per dire «ti voglio bene».',
+    'La stanchezza passa, l\'amore resta.',
+    'Siete la squadra migliore che questo bambino potesse trovare.',
+    'Una tazza calda, una coperta, voi due: basta così.',
+    'Le paure si fanno piccole quando le dite ad alta voce insieme.',
+    'Ogni calcetto è un «ci sono anch\'io».',
+    'Non dovete sapere tutto: imparerete insieme, un giorno alla volta.',
+    'Oggi rallentate: anche il bambino ama la calma.',
+    'Siete più pronti di quanto pensiate.',
+    'L\'attesa è il primo regalo che fate al vostro bambino.',
+    'Un sorriso al mattino rende leggero anche il resto della giornata.',
+    'C\'è un piccolo miracolo che cresce mentre dormite.',
+    'Prendersi cura dell\'altro è il modo più bello di prepararsi.',
+    'Ricordatevi di guardarvi negli occhi, almeno una volta oggi.',
+    'Ogni giorno è una pagina della vostra storia più bella.',
+    'Il bambino non ha bisogno di una casa perfetta, ma di braccia felici.',
+    'Una passeggiata insieme fa bene al corpo e al cuore.',
+    'Va bene anche avere giorni storti: domani si ricomincia.',
+    'Il silenzio condiviso può essere pieno di parole.',
+    'Siete il primo mondo che il vostro bambino conoscerà.',
+    'Ogni piccolo gesto di oggi diventa sicurezza domani.',
+    'Godetevi questi giorni: un giorno vi mancheranno.',
+    'Tenersi per mano è il modo più semplice di dire «ci sono».',
+    'La felicità oggi può stare in una cosa piccola: cercatela.',
+    'Avete tutto quello che serve: l\'uno l\'altra.',
+    'Ogni domanda è legittima: chiedere è prendersi cura.',
+    'La fiducia si costruisce un giorno alla volta, anche quella in voi stessi.',
+    'Oggi fate una cosa solo per voi due.',
+    'Il cuore si allarga sempre per fare posto a chi arriva.',
+    'Il tempo dell\'attesa è anche tempo per sognare.',
+    'Ascoltare l\'altro è già un modo di aiutarlo.',
+    'Ogni nuovo giorno porta il vostro bambino un po\' più vicino.',
+    'Non dimenticate di dirvi quanto siete bravi.',
+    'Le cose importanti si fanno con calma e con amore.',
+    'Il vostro bambino è fortunato ad avervi, già da adesso.',
+    'Un pensiero gentile cambia il colore di una giornata.',
+    'Respirate piano: un passo alla volta va benissimo.',
+    'Ogni giorno che vivete insieme è un ricordo da custodire.',
+    'C\'è tanta forza nella dolcezza.',
+    'Fermatevi un momento: sentite quanta vita c\'è in casa.',
+    'Il futuro ha già un nome: quello che sceglierete insieme.',
+    'Prepararsi a diventare genitori è anche imparare a volersi più bene.',
+    'Oggi lasciate fuori dalla porta le preoccupazioni, almeno per un po\'.',
+    'Un bambino arriva e insegna a tutti a guardare il mondo con occhi nuovi.',
+    'L\'amore si moltiplica, non si divide.',
+    'Siete sulla strada giusta, anche quando non sembra.',
+    'Dormite quando potete, sognate quando volete.',
+    'Ogni giorno è una piccola festa, se lo vivete insieme.'
+];
+function indiceFrase(d = new Date()) {
+    const giorni = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 86400000);
+    return ((giorni % FRASI.length) + FRASI.length) % FRASI.length;
+}
+function fraseDelGiorno(d = new Date()) { return FRASI[indiceFrase(d)]; }
+function renderFraseDelGiorno() {
+    return `<div id="frase-giorno" class="glass-card p-5 text-center space-y-2">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sec"><i class="fa-solid fa-quote-left mr-1"></i>Frase del giorno</p>
+        <p id="frase-testo" class="text-base text-main leading-relaxed" style="font-style:italic">${esc(fraseDelGiorno())}</p>
+    </div>`;
+}
+
+// Bigliettini: state.bigliettini = [{ id, da: 'F'|'L', testo, ts, letto, lettoTs }] (lista con id → sincronizzata voce per voce)
+let bozzaBigliettino = '';
+let bustaAperta = null;   // il bigliettino appena aperto (resta visibile finché non lo chiudi)
+function bigliettini() { return Array.isArray(state.bigliettini) ? state.bigliettini.filter(b => b && b.id && b.da) : []; }
+function nomeDi(a) { return a === 'L' ? momName() : dadName(); }
+function altroAttore() { return currentActor === 'L' ? 'F' : 'L'; }
+function bigliettiniDaLeggere() { return bigliettini().filter(b => b.da !== currentActor && !b.letto).sort((a, b) => (a.ts || 0) - (b.ts || 0)); }
+function dataBreve(ts) { const d = new Date(ts || Date.now()); return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); }
+function renderBustaInArrivo() {
+    const aperto = bustaAperta ? bigliettini().find(b => b.id === bustaAperta) : null;
+    const nuovi = bigliettiniDaLeggere();
+    const b = aperto || nuovi[0];
+    if (!b) return '';
+    const isOpen = !!aperto;
+    const altri = nuovi.filter(x => x.id !== b.id).length;
+    return `<div id="busta-card" class="glass-card p-5 text-center space-y-3">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sec">${isOpen ? 'Bigliettino da ' + esc(nomeDi(b.da)) : 'C\'è un bigliettino per te'}</p>
+        <button type="button" id="busta" class="nb-busta${isOpen ? ' aperta' : ''}" onclick="apriBigliettino(${jsArg(b.id)})" aria-label="Apri il bigliettino di ${esc(nomeDi(b.da))}">
+            <span class="nb-busta-retro"></span>
+            <span class="nb-busta-lettera"><span class="nb-busta-perte">Per te ♥</span></span>
+            <span class="nb-busta-fronte"></span>
+            <span class="nb-busta-lembo"></span>
+            <span class="nb-busta-sigillo">♥</span>
+        </button>
+        <div id="busta-testo" class="nb-lettera ${isOpen ? 'aperta' : ''}">${isOpen ? `<p class="text-[15px] leading-relaxed" style="white-space:pre-wrap">${esc(b.testo)}</p><p class="text-[11px] mt-2 opacity-70">${esc(nomeDi(b.da))} • ${esc(dataBreve(b.ts))}</p>` : ''}</div>
+        ${isOpen
+            ? `<button type="button" id="busta-chiudi" onclick="bustaAperta=null;renderApp()" class="nb-tasto-discreto">${altri ? `Ce n'è un altro (${altri})` : 'Chiudi'}</button>`
+            : `<p class="text-xs text-muted">Da ${esc(nomeDi(b.da))} • tocca la busta per aprirla</p>`}
+    </div>`;
+}
+function apriBigliettino(id) {
+    const b = bigliettini().find(x => x.id === id);
+    if (!b) return;
+    if (bustaAperta === id) return;
+    const el = document.getElementById('busta');
+    if (el) el.classList.add('aperta');
+    const testo = document.getElementById('busta-testo');
+    setTimeout(() => {
+        if (testo) { testo.innerHTML = `<p class="text-[15px] leading-relaxed" style="white-space:pre-wrap">${esc(b.testo)}</p><p class="text-[11px] mt-2 opacity-70">${esc(nomeDi(b.da))} • ${esc(dataBreve(b.ts))}</p>`; testo.classList.add('aperta'); }
+    }, 900);
+    setTimeout(() => {
+        bustaAperta = id;
+        if (b.da !== currentActor && !b.letto) {
+            b.letto = true; b.lettoTs = Date.now();
+            saveState(`${nomeDi(currentActor)} ha letto il tuo bigliettino`, 'home');
+        }
+        renderApp();
+    }, 1900);
+}
+function inviaBigliettino() {
+    const el = document.getElementById('bigliettino-testo');
+    const testo = String((el ? el.value : bozzaBigliettino) || '').trim().slice(0, 500);
+    if (!testo) { showToast('Scrivi qualcosa prima di lasciarlo'); return; }
+    if (!Array.isArray(state.bigliettini)) state.bigliettini = [];
+    state.bigliettini.push({ id: 'big-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7), da: currentActor, testo, ts: Date.now(), letto: false });
+    bozzaBigliettino = '';
+    saveState(`Nuovo bigliettino per ${nomeDi(altroAttore())}`, 'home');
+    renderApp();
+    showToast(`Bigliettino lasciato: ${nomeDi(altroAttore())} lo troverà aprendo l'app`);
+}
+function renderBigliettiniCard() {
+    const altro = nomeDi(altroAttore());
+    const recenti = bigliettini().slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 4);
+    return `<div id="bigliettini-card" class="glass-card p-5 space-y-3">
+        <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl btn-primary flex items-center justify-center text-xs"><i class="fa-regular fa-envelope"></i></span>
+            <div><h3 class="text-sm font-bold text-main">Bigliettini</h3><p class="text-[11px] text-muted">Scrivi un pensiero: ${esc(altro)} lo troverà aprendo l'app</p></div>
+        </div>
+        <textarea id="bigliettino-testo" rows="3" maxlength="500" oninput="bozzaBigliettino=this.value" placeholder="Per ${esc(altro)}…" class="w-full px-4 py-3 glass-input text-sm">${esc(bozzaBigliettino)}</textarea>
+        <button type="button" id="bigliettino-invia" onclick="inviaBigliettino()" class="bubble-btn btn-primary w-full py-2.5 rounded-2xl text-sm font-semibold"><i class="fa-regular fa-paper-plane mr-1.5"></i>Lascia il bigliettino</button>
+        ${recenti.length ? `<div id="bigliettini-elenco" class="space-y-1.5">${recenti.map(b => {
+            const mio = b.da === currentActor;
+            const riga = mio ? `Tu → ${esc(altro)}` : `${esc(nomeDi(b.da))} → te`;
+            const stato = mio ? (b.letto ? '<span class="text-sec">letto ♥</span>' : 'non ancora letto') : (b.letto ? '' : 'in busta, da aprire');
+            const corpo = (mio || b.letto) ? `<p class="text-xs text-main leading-relaxed mt-0.5" style="white-space:pre-wrap">${esc(b.testo)}</p>` : '';
+            return `<div class="p-2.5 rounded-2xl glass-surface" data-bigliettino="${esc(b.id)}"><p class="text-[11px] text-muted">${riga} • ${esc(dataBreve(b.ts))}${stato ? ' • ' + stato : ''}</p>${corpo}</div>`;
+        }).join('')}</div>` : ''}
+    </div>`;
+}
+
+// ---------- Notifiche ----------
+// Promemoria locale: funziona quando l'app è aperta o torna davanti (controllo ogni minuto e all'apertura).
+// Con l'app chiusa serve il Web Push: si accende mettendo qui la chiave PUBBLICA VAPID (vedi COME_PUBBLICARE.md).
+const VAPID_PUBLIC_KEY = 'BMP3BwfWyFvSB5nRBkj0TJTrybSNkKrYlBI3BoFcFwCaIlMfrVIDhOytE5OVXWKZFXe5RBbflBoCjwQsU100XSk';   // chiave PUBBLICA: va bene nel file. La privata NON va mai qui.
+const NOTIF_KEY = 'noi_e_bebe_notifiche_v31';
+const NOTIFICATI_KEY = 'noi_e_bebe_notificati_v31';
+function prefNotifiche() {
+    const base = { folico: true, ora: '09:00', bigliettini: true, push: false };
+    try { return { ...base, ...JSON.parse(safeGet(NOTIF_KEY) || '{}') }; } catch (_) { return base; }
+}
+function salvaPrefNotifiche(p) { safeSet(NOTIF_KEY, JSON.stringify(p)); if (p.push) attivaPush().catch(() => {}); }
+function permessoNotifiche() { return ('Notification' in window) ? Notification.permission : 'non-supportato'; }
+function testoPromemoriaFolico() { const p = prefNotifiche(); return (permessoNotifiche() === 'granted' && p.folico) ? `Promemoria alle ${p.ora}` : 'Imposta un promemoria'; }
+async function mostraNotifica(titolo, testo, tag) {
+    if (permessoNotifiche() !== 'granted') return false;
+    const opz = { body: testo, tag, icon: './icon-192.png', badge: './icon-192.png', data: { url: './' } };
+    try {
+        const reg = ('serviceWorker' in navigator) ? await Promise.race([navigator.serviceWorker.getRegistration(), new Promise(r => setTimeout(() => r(null), 1500))]) : null;
+        if (reg && reg.showNotification) { await reg.showNotification(titolo, opz); return true; }
+    } catch (_) {}
+    try { new Notification(titolo, opz); return true; } catch (_) { return false; }
+}
+function notificati() { try { return JSON.parse(safeGet(NOTIFICATI_KEY) || '[]'); } catch (_) { return []; } }
+function segnaNotificato(k) { const l = notificati().filter(x => x !== k); l.push(k); safeSet(NOTIFICATI_KEY, JSON.stringify(l.slice(-200))); }
+let controlloNotificheInCorso = false;
+async function controllaNotificheLocali() {
+    if (!appBootstrapped || permessoNotifiche() !== 'granted' || controlloNotificheInCorso) return;
+    controlloNotificheInCorso = true;
+    try {
+        const p = prefNotifiche();
+        const ora = new Date(), oggi = formatDateISO(ora);
+        if (p.folico && !isPostPartoActive() && /^\d{2}:\d{2}$/.test(p.ora)) {
+            const [h, m] = p.ora.split(':').map(Number);
+            const soglia = new Date(ora.getFullYear(), ora.getMonth(), ora.getDate(), h, m, 0);
+            if (ora >= soglia && !folicoPreso(oggi) && !notificati().includes('folico-' + oggi)) {
+                segnaNotificato('folico-' + oggi);
+                await mostraNotifica('Acido folico', 'È l\'ora dell\'acido folico. Quando l\'avete preso, toccate la spunta nella home.', 'folico');
+            }
+        }
+        if (p.bigliettini) {
+            for (const b of bigliettiniDaLeggere()) {
+                if (notificati().includes('big-' + b.id)) continue;
+                segnaNotificato('big-' + b.id);
+                await mostraNotifica('Un bigliettino per te', `${nomeDi(b.da)} ti ha lasciato un bigliettino: apri l'app per leggerlo.`, 'bigliettino-' + b.id);
+            }
+        }
+    } finally { controlloNotificheInCorso = false; }
+}
+async function chiediPermessoNotifiche() {
+    if (!('Notification' in window)) { renderNotificheModal(); return 'non-supportato'; }
+    let esito = Notification.permission;
+    try { esito = await Notification.requestPermission(); } catch (_) {}
+    renderNotificheModal();
+    if (esito === 'granted') { showToast('Notifiche attive su questo telefono'); controllaNotificheLocali(); if (VAPID_PUBLIC_KEY) attivaPush().then(() => renderNotificheModal()).catch(() => {}); }
+    if (appBootstrapped) renderApp();
+    return esito;
+}
+function base64UrlToUint8(s) {
+    const pad = '='.repeat((4 - s.length % 4) % 4);
+    const raw = atob((s + pad).replace(/-/g, '+').replace(/_/g, '/'));
+    return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
+}
+// Web Push (app chiusa): iscrizione del telefono e salvataggio su Supabase con la funzione nb_salva_iscrizione_push (SQL 07).
+async function attivaPush() {
+    if (!VAPID_PUBLIC_KEY) return { ok: false, motivo: 'push non ancora attivato (manca la chiave pubblica VAPID)' };
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return { ok: false, motivo: 'questo browser non supporta il push' };
+    if (permessoNotifiche() !== 'granted') return { ok: false, motivo: 'manca il permesso delle notifiche' };
+    if (!supabaseClient || !currentRoom) return { ok: false, motivo: 'serve essere nella stanza' };
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: base64UrlToUint8(VAPID_PUBLIC_KEY) });
+    const j = sub.toJSON(), p = prefNotifiche();
+    const { error } = await supabaseClient.rpc('nb_salva_iscrizione_push', {
+        p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth,
+        p_ora_folico: p.ora, p_fuso: (Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Rome'),
+        p_folico: !!p.folico, p_bigliettini: !!p.bigliettini
+    });
+    if (error) return { ok: false, motivo: error.message };
+    if (!p.push) { p.push = true; safeSet(NOTIF_KEY, JSON.stringify(p)); }
+    return { ok: true };
+}
+async function attivaPushDaTasto() {
+    const r = await attivaPush();
+    showToast(r.ok ? 'Notifiche attive anche con l\'app chiusa' : 'Non riuscito: ' + r.motivo);
+    renderNotificheModal();
+}
+function cambiaPrefNotifiche(campo, valore) {
+    const p = prefNotifiche();
+    p[campo] = valore;
+    salvaPrefNotifiche(p);
+    if (p.push && VAPID_PUBLIC_KEY) attivaPush().catch(() => {});   // con il push acceso, il server riceve la nuova ora/scelta
+    if (appBootstrapped) renderApp();
+    renderNotificheModal();
+}
+function apriNotifiche() {
+    let m = document.getElementById('notifiche-modal');
+    if (!m) {
+        m = document.createElement('div');
+        m.id = 'notifiche-modal';
+        m.className = 'fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-3';
+        m.onclick = e => { if (e.target === m) chiudiNotifiche(); };
+        document.body.appendChild(m);
+    }
+    m.classList.remove('hidden');
+    renderNotificheModal();
+}
+function chiudiNotifiche() { document.getElementById('notifiche-modal')?.classList.add('hidden'); }
+function renderNotificheModal() {
+    const m = document.getElementById('notifiche-modal');
+    if (!m) return;
+    const perm = permessoNotifiche(), p = prefNotifiche();
+    const stato = {
+        granted: '<i class="fa-solid fa-circle-check mr-1" style="color:var(--nb-salvia)"></i>Notifiche attive su questo telefono.',
+        default: 'Per ricevere i promemoria serve il tuo permesso: tocca il tasto qui sotto e poi «Consenti».',
+        denied: 'Le notifiche sono bloccate per questo sito. Puoi riattivarle dalle impostazioni del browser (lucchetto accanto all\'indirizzo → Notifiche).',
+        'non-supportato': 'Questo browser non supporta le notifiche. Su iPhone funzionano solo dopo aver aggiunto l\'app alla Home (iOS 16.4 o più recente).'
+    }[perm];
+    m.innerHTML = `<div class="glass-strong rounded-[30px] w-full max-w-md p-6 space-y-4 fade-in" role="dialog" aria-label="Promemoria e notifiche">
+        <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold text-main"><i class="fa-regular fa-bell mr-1.5"></i>Promemoria e notifiche</h2>
+            <button type="button" onclick="chiudiNotifiche()" class="bubble-btn w-8 h-8 rounded-full glass-surface text-muted flex items-center justify-center" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p id="notifiche-stato" class="text-sm text-main leading-relaxed">${stato}</p>
+        ${perm === 'default' ? `<button type="button" id="notifiche-permesso-btn" onclick="chiediPermessoNotifiche()" class="bubble-btn btn-primary w-full py-3 rounded-2xl text-sm font-semibold"><i class="fa-regular fa-bell mr-1.5"></i>Consenti le notifiche</button>` : ''}
+        <div class="p-3.5 rounded-2xl glass-surface space-y-3">
+            <label class="flex items-center justify-between gap-3 text-sm text-main"><span><i class="fa-solid fa-capsules mr-1.5" style="color:var(--nb-salvia)"></i>Promemoria acido folico</span>
+                <input type="checkbox" id="notif-folico" ${p.folico ? 'checked' : ''} onchange="cambiaPrefNotifiche('folico', this.checked)" class="w-5 h-5 accent-rose-300"></label>
+            <label class="flex items-center justify-between gap-3 text-sm text-main"><span>Ogni giorno alle</span>
+                <input type="time" id="notif-ora" value="${esc(p.ora)}" onchange="if(this.value)cambiaPrefNotifiche('ora', this.value)" class="px-3 py-1.5 glass-input text-sm"></label>
+            <p class="text-[11px] text-muted">Arriva solo se la spunta di oggi non è ancora messa.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl glass-surface">
+            <label class="flex items-center justify-between gap-3 text-sm text-main"><span><i class="fa-regular fa-envelope mr-1.5" style="color:var(--nb-rosa)"></i>Bigliettino nuovo</span>
+                <input type="checkbox" id="notif-bigliettini" ${p.bigliettini ? 'checked' : ''} onchange="cambiaPrefNotifiche('bigliettini', this.checked)" class="w-5 h-5 accent-rose-300"></label>
+        </div>
+        <div id="notifiche-push" class="text-[11px] text-muted leading-relaxed">${VAPID_PUBLIC_KEY
+            ? (p.push ? 'Attive anche con l\'app chiusa.' : `<button type="button" id="notifiche-push-btn" onclick="attivaPushDaTasto()" class="nb-tasto-discreto">Ricevile anche con l'app chiusa</button>`)
+            : 'Per ora i promemoria arrivano quando l\'app è aperta o la riapri. Le notifiche con l\'app chiusa arriveranno con il prossimo aggiornamento.'}</div>
+        ${perm === 'granted' ? `<button type="button" id="notifiche-prova-btn" onclick="mostraNotifica('Noi & Bebè', 'Le notifiche funzionano: a presto!', 'prova')" class="nb-tasto-discreto"><i class="fa-regular fa-paper-plane"></i>Manda una notifica di prova</button>` : ''}
+    </div>`;
+}
+
+// ---------- Aggiungi alla Home (app installabile) ----------
+function eInstallata() { try { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (_) { return false; } }
+function eIphone() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+async function aggiungiAllaHome() {
+    if (deferredPwaPrompt) {
+        const p = deferredPwaPrompt; deferredPwaPrompt = null;
+        try { p.prompt(); await p.userChoice; } catch (_) {}
+        if (appBootstrapped) renderApp();
+        return;
+    }
+    apriIstruzioniInstalla();
+}
+function apriIstruzioniInstalla() {
+    let m = document.getElementById('installa-modal');
+    if (!m) {
+        m = document.createElement('div');
+        m.id = 'installa-modal';
+        m.className = 'fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-3';
+        m.onclick = e => { if (e.target === m) m.classList.add('hidden'); };
+        document.body.appendChild(m);
+    }
+    const iphone = `<div id="installa-iphone" class="p-3.5 rounded-2xl glass-surface space-y-1.5">
+            <p class="text-sm font-semibold text-main"><i class="fa-brands fa-apple mr-1.5"></i>iPhone (Safari)</p>
+            <p class="text-sm text-main">1. Tocca il tasto <b>Condividi</b> <i class="fa-solid fa-arrow-up-from-bracket mx-0.5"></i> in basso.</p>
+            <p class="text-sm text-main">2. Scorri e scegli <b>«Aggiungi alla schermata Home»</b>.</p>
+            <p class="text-sm text-main">3. Tocca <b>«Aggiungi»</b> in alto a destra.</p>
+        </div>`;
+    const android = `<div id="installa-android" class="p-3.5 rounded-2xl glass-surface space-y-1.5">
+            <p class="text-sm font-semibold text-main"><i class="fa-brands fa-android mr-1.5"></i>Android (Chrome)</p>
+            <p class="text-sm text-main">1. Tocca il menu <b>⋮</b> in alto a destra.</p>
+            <p class="text-sm text-main">2. Scegli <b>«Installa app»</b> o <b>«Aggiungi a schermata Home»</b>.</p>
+        </div>`;
+    m.innerHTML = `<div class="glass-strong rounded-[30px] w-full max-w-md p-6 space-y-4 fade-in" role="dialog" aria-label="Aggiungi alla Home">
+        <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold text-main"><i class="fa-solid fa-mobile-screen mr-1.5"></i>Aggiungi alla Home</h2>
+            <button type="button" onclick="document.getElementById('installa-modal').classList.add('hidden')" class="bubble-btn w-8 h-8 rounded-full glass-surface text-muted flex items-center justify-center" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="text-sm text-muted">Così Noi &amp; Bebè si apre come un'app, a schermo intero, anche senza internet.</p>
+        ${eIphone() ? iphone + android : android + iphone}
+    </div>`;
+    m.classList.remove('hidden');
+}
+function renderTastiAppHome() {
+    const installa = eInstallata() ? '' : `<button type="button" id="installa-btn" onclick="aggiungiAllaHome()" class="nb-tasto-discreto"><i class="fa-solid fa-mobile-screen"></i>Aggiungi alla Home</button>`;
+    return `<div id="tasti-app" class="flex flex-wrap items-center justify-center gap-2">
+        ${installa}
+        <button type="button" id="notifiche-btn" onclick="apriNotifiche()" class="nb-tasto-discreto"><i class="fa-regular fa-bell"></i>Notifiche</button>
+    </div>`;
+}
+window.addEventListener('appinstalled', () => { deferredPwaPrompt = null; try { showToast('Noi & Bebè è sulla Home'); } catch (_) {} if (appBootstrapped) renderApp(); });
+
+// ======================================================
+// v3.1 — HOME «NOI» SERENA
+// ======================================================
+// Frutto della settimana: illustrazione ad acquerello (SVG nel file, nessuna immagine esterna).
+// La grandezza a schermo segue la misura del bebè (scala morbida: da circa 40 px a 150 px).
+function fruttoPx(cm) { const c = Math.max(0.2, Math.min(52, Number(cm) || 1)); return Math.round(40 + 110 * Math.log(c / 0.2) / Math.log(260)); }
+function fruttoForme(k, u) {
+    const g = (id) => `url(#${id}-${u})`;
+    const lucina = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".45" filter="${g('sf')}"/>`;
+    const foglia = (d, c = '#9dbf8c') => `<path d="${d}" fill="${c}" opacity=".9" filter="${g('acq')}"/>`;
+    switch (k) {
+        case 'papavero': return `<ellipse cx="60" cy="62" rx="30" ry="24" fill="${g('c')}" filter="${g('acq')}"/><ellipse cx="72" cy="58" rx="6" ry="9" fill="#5d5868" opacity=".35"/>${lucina(50, 52, 10, 6)}`;
+        case 'mirtillo': return `<circle cx="60" cy="64" r="40" fill="${g('c')}" filter="${g('acq')}"/><path d="M60 28 l5 7 8 -2 -4 8 6 6 -8 1 -2 8 -5 -6 -5 6 -2 -8 -8 -1 6 -6 -4 -8 8 2z" fill="#4e5a8f" opacity=".55" filter="${g('acq')}"/>${lucina(44, 52, 12, 8)}`;
+        case 'fragola': return `<path d="M60 108 C34 92 20 64 28 46 C36 32 50 34 60 38 C70 34 84 32 92 46 C100 64 86 92 60 108Z" fill="${g('c')}" filter="${g('acq')}"/>
+            ${[[48, 54], [62, 52], [76, 56], [44, 68], [58, 66], [72, 70], [52, 82], [66, 84], [60, 96]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.8" ry="2.8" fill="#fbe8b8" opacity=".9"/>`).join('')}
+            ${foglia('M60 40 C50 30 38 30 32 36 C44 38 50 40 60 42 C70 40 76 38 88 36 C82 30 70 30 60 40Z')}${foglia('M58 40 C58 30 60 22 64 18 C64 26 62 34 62 40Z', '#86ad78')}${lucina(44, 52, 7, 5)}`;
+        case 'lime': return `<ellipse cx="60" cy="62" rx="44" ry="35" transform="rotate(-18 60 62)" fill="${g('c')}" filter="${g('acq')}"/><circle cx="101" cy="48" r="4" fill="#93b56c" opacity=".8"/>${lucina(42, 48, 14, 7)}`;
+        case 'avocado': return `<path d="M60 10 C80 10 86 38 90 54 C98 84 84 110 60 110 C36 110 22 84 30 54 C34 38 40 10 60 10Z" fill="#7f9c62" filter="${g('acq')}"/>
+            <path d="M60 18 C76 18 80 42 84 56 C90 82 79 102 60 102 C41 102 30 82 36 56 C40 42 44 18 60 18Z" fill="${g('c')}" filter="${g('acq')}"/>
+            <circle cx="60" cy="74" r="17" fill="#b98a63" filter="${g('acq')}"/>${lucina(54, 68, 5, 3.5)}`;
+        case 'banana': return `<path d="M14 38 C22 88 70 110 106 76 C108 72 104 70 100 72 C70 90 40 76 26 36 C24 30 14 30 14 38Z" fill="${g('c')}" filter="${g('acq')}"/>
+            <path d="M16 36 l-3 -8 6 -2 4 8z" fill="#8a6a45" opacity=".85"/><path d="M104 74 l6 2 -1 5 -6 -2z" fill="#6d5034" opacity=".8"/>${lucina(38, 66, 10, 4)}`;
+        case 'pannocchia': return `<ellipse cx="60" cy="56" rx="22" ry="44" fill="${g('c')}" filter="${g('acq')}"/>
+            ${Array.from({ length: 7 }, (_, r) => Array.from({ length: 3 }, (_, c) => `<circle cx="${50 + c * 10}" cy="${26 + r * 10}" r="3.6" fill="#f8e3a0" opacity=".85"/>`).join('')).join('')}
+            ${foglia('M60 112 C40 104 30 80 34 52 C40 74 50 92 62 104Z')}${foglia('M60 112 C80 104 90 80 86 52 C80 74 70 92 58 104Z', '#86ad78')}`;
+        case 'cavolfiore': return `${foglia('M20 80 C30 104 60 112 60 112 C60 112 90 104 100 80 C84 92 72 94 60 94 C48 94 36 92 20 80Z')}
+            ${[[44, 52, 17], [62, 44, 18], [80, 54, 16], [52, 70, 18], [72, 70, 17], [60, 58, 15]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${g('c')}" filter="${g('acq')}"/>`).join('')}${lucina(54, 44, 8, 5)}`;
+        case 'ananas': return `${foglia('M60 34 C54 20 46 12 40 10 C48 20 52 28 56 38Z')}${foglia('M60 34 C66 20 74 12 80 10 C72 20 68 28 64 38Z', '#86ad78')}${foglia('M60 36 C58 22 60 10 62 4 C66 14 66 26 64 38Z')}
+            <ellipse cx="60" cy="76" rx="30" ry="38" fill="${g('c')}" filter="${g('acq')}"/>
+            <g stroke="#b9823f" stroke-width="1.4" opacity=".45" fill="none"><path d="M36 58 L80 108 M36 76 L66 112 M42 44 L88 96 M58 40 L90 78"/><path d="M84 58 L40 108 M84 76 L54 112 M78 44 L32 96 M62 40 L30 78"/></g>${lucina(48, 62, 7, 10)}`;
+        case 'anguria': return `<ellipse cx="60" cy="62" rx="52" ry="38" fill="${g('c')}" filter="${g('acq')}"/>
+            <g fill="none" stroke="#5f8a56" stroke-width="5" opacity=".45" filter="${g('acq')}"><path d="M20 50 C40 40 80 40 100 50"/><path d="M12 64 C40 54 80 54 108 64"/><path d="M20 78 C40 70 80 70 100 78"/></g>${lucina(40, 44, 14, 6)}`;
+        case 'seme': return `<path d="M60 30 C78 46 82 78 60 100 C38 78 42 46 60 30Z" fill="${g('c')}" filter="${g('acq')}"/>${foglia('M60 34 C56 22 46 16 38 16 C42 26 50 32 60 36Z')}${foglia('M60 34 C64 22 74 16 82 16 C78 26 70 32 60 36Z', '#86ad78')}${lucina(54, 60, 5, 9)}`;
+        case 'sesamo': return `<path d="M60 18 C82 40 86 82 60 106 C34 82 38 40 60 18Z" fill="${g('c')}" filter="${g('acq')}"/><path d="M60 30 L60 96" stroke="#c9a874" stroke-width="2" opacity=".4"/>${lucina(52, 54, 5, 12)}`;
+        case 'lenticchia': return `<ellipse cx="60" cy="62" rx="42" ry="30" fill="${g('c')}" filter="${g('acq')}"/><ellipse cx="60" cy="62" rx="30" ry="19" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>${lucina(46, 52, 12, 6)}`;
+        case 'lampone': return `${[[46, 50], [60, 46], [74, 50], [40, 64], [54, 62], [68, 62], [80, 66], [46, 78], [60, 78], [74, 78], [52, 92], [66, 92], [60, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${g('c')}" filter="${g('acq')}"/><circle cx="${x - 2.5}" cy="${y - 3}" r="2.4" fill="#fff" opacity=".35"/>`).join('')}${foglia('M60 42 C48 30 36 32 30 38 C42 40 50 42 60 44 C70 42 78 40 90 38 C84 32 72 30 60 42Z')}`;
+        case 'ciliegia': return `<path d="M58 60 C60 40 70 22 86 12" stroke="#7d9a62" stroke-width="3.5" fill="none" stroke-linecap="round"/>${foglia('M84 14 C96 10 108 16 110 26 C98 30 88 24 84 14Z')}<circle cx="56" cy="78" r="30" fill="${g('c')}" filter="${g('acq')}"/>${lucina(44, 68, 8, 6)}`;
+        case 'fico': return `<path d="M60 16 C64 16 66 26 70 34 C92 50 96 92 60 106 C24 92 28 50 50 34 C54 26 56 16 60 16Z" fill="${g('c')}" filter="${g('acq')}"/><path d="M58 16 C58 10 62 8 64 6" stroke="#7d9a62" stroke-width="3" fill="none"/>${lucina(46, 66, 6, 12)}`;
+        case 'limone': return `<ellipse cx="60" cy="62" rx="42" ry="33" fill="${g('c')}" filter="${g('acq')}"/><ellipse cx="16" cy="62" rx="6" ry="5" fill="${g('c')}"/><ellipse cx="104" cy="62" rx="6" ry="5" fill="${g('c')}"/>${foglia('M62 30 C70 18 84 16 92 20 C86 30 74 32 62 30Z')}${lucina(44, 50, 14, 6)}`;
+        case 'pesca': return `<circle cx="60" cy="66" r="42" fill="${g('c')}" filter="${g('acq')}"/><path d="M60 26 C52 50 54 84 64 106" stroke="#d98466" stroke-width="2.5" fill="none" opacity=".45"/>${foglia('M62 26 C70 12 86 10 94 14 C88 26 74 28 62 26Z')}${lucina(42, 52, 10, 8)}`;
+        case 'mela': return `<path d="M60 34 C70 24 98 26 100 56 C102 86 82 106 66 102 C62 100 58 100 54 102 C38 106 18 86 20 56 C22 26 50 24 60 34Z" fill="${g('c')}" filter="${g('acq')}"/><path d="M60 36 C60 26 62 18 66 12" stroke="#8a6a45" stroke-width="3.5" fill="none" stroke-linecap="round"/>${foglia('M66 20 C76 10 90 12 94 18 C86 26 74 26 66 20Z')}${lucina(38, 54, 9, 12)}`;
+        case 'pera': return `<path d="M60 16 C68 16 70 32 72 40 C92 56 96 96 60 106 C24 96 28 56 48 40 C50 32 52 16 60 16Z" fill="${g('c')}" filter="${g('acq')}"/><path d="M60 18 C60 12 62 8 66 4" stroke="#8a6a45" stroke-width="3" fill="none" stroke-linecap="round"/>${lucina(44, 76, 8, 14)}`;
+        case 'peperone': return `<path d="M28 42 C28 28 50 26 60 32 C70 26 92 28 92 42 C98 70 88 104 72 104 C66 104 64 98 60 98 C56 98 54 104 48 104 C32 104 22 70 28 42Z" fill="${g('c')}" filter="${g('acq')}"/><path d="M60 34 C60 24 64 18 70 14" stroke="#7d9a62" stroke-width="6" fill="none" stroke-linecap="round"/>${foglia('M44 34 C52 26 68 26 76 34 C68 38 52 38 44 34Z')}${lucina(40, 56, 6, 14)}`;
+        case 'mango': return `<path d="M28 52 C28 24 70 12 94 34 C110 50 102 94 70 104 C38 112 28 82 28 52Z" fill="${g('c')}" filter="${g('acq')}"/><ellipse cx="84" cy="44" rx="14" ry="10" fill="#b7cf7f" opacity=".5" filter="${g('sf')}"/>${lucina(46, 52, 12, 7)}`;
+        case 'carota': return `${foglia('M60 30 C54 16 46 8 40 6 C46 16 52 24 56 32Z')}${foglia('M62 30 C66 14 74 6 82 4 C76 16 70 24 64 32Z', '#86ad78')}${foglia('M60 30 C60 16 62 8 64 2 C66 14 64 24 62 32Z')}<path d="M40 32 C52 26 72 28 80 34 C76 62 66 92 58 112 C50 90 42 62 40 32Z" fill="${g('c')}" filter="${g('acq')}"/><g stroke="#d9773c" stroke-width="2" opacity=".4"><path d="M48 50 L58 50 M62 64 L72 64 M50 78 L58 78 M60 92 L66 92"/></g>`;
+        case 'papaya': return `<ellipse cx="60" cy="62" rx="32" ry="48" transform="rotate(-12 60 62)" fill="${g('c')}" filter="${g('acq')}"/><ellipse cx="70" cy="30" rx="12" ry="9" fill="#a8c27a" opacity=".55" filter="${g('sf')}"/>${lucina(46, 56, 7, 16)}`;
+        case 'pompelmo': return `<circle cx="60" cy="62" r="46" fill="${g('c')}" filter="${g('acq')}"/><circle cx="60" cy="18" r="3" fill="#a7bf78"/>${lucina(40, 44, 14, 9)}`;
+        case 'lattuga': case 'verza': {
+            const sc = k === 'verza' ? ['#cfe3b8', '#9dbd82', '#7fa56a'] : ['#e5f0c4', '#bcd896', '#9cc37a'];
+            return `<circle cx="60" cy="64" r="48" fill="${sc[2]}" filter="${g('acq')}"/><circle cx="60" cy="64" r="36" fill="${sc[1]}" filter="${g('acq')}"/><circle cx="60" cy="64" r="22" fill="${sc[0]}" filter="${g('acq')}"/>
+                <g stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"><path d="M60 64 L30 34 M60 64 L92 36 M60 64 L24 80 M60 64 L96 84 M60 64 L60 112"/></g>`;
+        }
+        case 'cavolo': return `<circle cx="60" cy="62" r="46" fill="${g('c')}" filter="${g('acq')}"/><g stroke="#e9f2ea" stroke-opacity=".55" stroke-width="2.4" fill="none"><path d="M60 106 C58 80 50 50 28 30 M60 106 C62 80 72 50 94 30 M60 106 L60 20"/></g>${lucina(42, 44, 12, 8)}`;
+        case 'melanzana': return `${foglia('M48 22 C56 12 72 12 80 22 C74 30 56 30 48 22Z')}<path d="M64 10 L64 22" stroke="#7d9a62" stroke-width="5" stroke-linecap="round"/><path d="M50 28 C70 20 84 34 84 54 C84 80 100 106 68 110 C40 114 30 90 38 64 C42 50 36 34 50 28Z" fill="${g('c')}" filter="${g('acq')}"/>${lucina(52, 52, 6, 14)}`;
+        case 'butternut': return `<path d="M50 16 C58 12 66 14 68 22 C70 40 66 52 80 66 C96 82 88 108 60 108 C32 108 24 82 40 66 C54 52 50 40 50 22Z" fill="${g('c')}" filter="${g('acq')}"/><path d="M58 16 L60 6" stroke="#8a6a45" stroke-width="5" stroke-linecap="round"/>${lucina(50, 80, 8, 10)}`;
+        case 'cocco': return `<circle cx="60" cy="62" r="44" fill="${g('c')}" filter="${g('acq')}"/><g fill="#5f4433" opacity=".6"><circle cx="50" cy="40" r="4"/><circle cx="66" cy="38" r="4"/><circle cx="58" cy="52" r="4"/></g><g stroke="#5f4433" stroke-opacity=".25" stroke-width="1.5"><path d="M30 60 l8 2 M84 80 l8 -3 M40 90 l6 -4 M80 46 l7 1"/></g>`;
+        case 'sedano': return `${foglia('M40 30 C32 16 36 6 44 4 C48 14 46 24 44 32Z')}${foglia('M60 28 C56 12 62 4 70 4 C70 14 66 22 64 30Z', '#86ad78')}${foglia('M78 32 C80 18 88 10 96 12 C92 22 86 28 80 34Z')}
+            ${[[38, 30], [52, 26], [66, 26], [80, 30]].map(([x, y]) => `<rect x="${x}" y="${y}" width="13" height="${84 - (y - 26)}" rx="6" fill="${g('c')}" filter="${g('acq')}"/>`).join('')}`;
+        case 'melone': return `<circle cx="60" cy="62" r="47" fill="${g('c')}" filter="${g('acq')}"/><g stroke="#c9a46c" stroke-opacity=".45" stroke-width="1.4" fill="none"><path d="M20 40 Q60 70 100 40 M16 62 Q60 92 104 62 M24 86 Q60 108 96 86 M40 18 Q30 60 44 106 M80 18 Q90 60 76 106 M60 15 L60 109"/></g>${lucina(40, 42, 12, 8)}`;
+        case 'melonegiallo': return `<ellipse cx="60" cy="62" rx="50" ry="42" fill="${g('c')}" filter="${g('acq')}"/><circle cx="108" cy="62" r="3" fill="#b9a462"/>${lucina(38, 44, 14, 8)}`;
+        case 'bietola': return `${[[-22, '#9cc37a'], [0, '#8fb874'], [22, '#a9cc86']].map(([r, c]) => `<g transform="rotate(${r} 60 110)"><path d="M60 110 C30 90 30 40 60 12 C90 40 90 90 60 110Z" fill="${c}" filter="${g('acq')}"/><path d="M60 110 L60 26" stroke="#d9707a" stroke-width="5" stroke-linecap="round"/></g>`).join('')}`;
+        case 'zucca': return `${[[38, 30], [82, 30], [60, 40]].map(([x, rx]) => `<ellipse cx="${x}" cy="68" rx="${rx}" ry="40" fill="${g('c')}" filter="${g('acq')}"/>`).join('')}<path d="M60 30 C60 20 64 14 70 10" stroke="#7d9a62" stroke-width="6" fill="none" stroke-linecap="round"/>${lucina(44, 54, 7, 14)}`;
+    }
+    return '';
+}
+const FRUTTI_COLORI = { seme: ['#d8b48a', '#a97c55'], sesamo: ['#f7ead0', '#dcc395'], lenticchia: ['#f3c08c', '#d9925a'], lampone: ['#f7a3ad', '#d9606f'],
+    ciliegia: ['#f39a9a', '#c9505c'], fico: ['#c9a0c0', '#85577f'], limone: ['#fcefb0', '#f0cb55'], pesca: ['#fcd3b4', '#efa080'], mela: ['#f7aaa2', '#d9666e'],
+    pera: ['#ecefb0', '#c2cc72'], peperone: ['#f6a596', '#d85d52'], mango: ['#fcd789', '#f0a35c'], carota: ['#f9c07e', '#ec9244'], papaya: ['#f9cd8a', '#e89a58'],
+    pompelmo: ['#fbcdb0', '#ef9a7c'], cavolo: ['#d5e6d0', '#98bba4'], melanzana: ['#b9a0d0', '#6e5590'], butternut: ['#f8e1b2', '#e5b671'], cocco: ['#c49d7e', '#83604a'],
+    sedano: ['#e2efc1', '#b8d28d'], melone: ['#f3deb0', '#d9b47c'], melonegiallo: ['#f7eab0', '#dfc96f'], zucca: ['#f9c98a', '#ea9548'],
+    lattuga: ['#e5f0c4', '#9cc37a'], verza: ['#cfe3b8', '#7fa56a'], bietola: ['#a9cc86', '#8fb874'],
+    papavero: ['#8c879a', '#5d5868'], mirtillo: ['#a7b6e6', '#6574b0'], fragola: ['#f6aaa6', '#d9666e'], lime: ['#d6e6a8', '#94b86c'],
+    avocado: ['#eef0b8', '#c8d58a'], banana: ['#fbe7a2', '#ecc064'], pannocchia: ['#f9de86', '#e9b955'], cavolfiore: ['#fbf4e0', '#e6d6b0'],
+    ananas: ['#f8d48a', '#e2a457'], anguria: ['#b9d9a4', '#6f9e62'] };
+let fruttoSeq = 0;
+function fruttoSvg(k, cm) {
+    const u = 'f' + (++fruttoSeq);
+    const px = fruttoPx(cm);
+    const [c1, c2] = FRUTTI_COLORI[k] || FRUTTI_COLORI.mirtillo;
+    return `<svg class="nb-frutto" data-frutto="${k}" width="${px}" height="${px}" viewBox="0 0 120 120" role="img" aria-label="Illustrazione del frutto della settimana" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <radialGradient id="c-${u}" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${c1}"/><stop offset=".65" stop-color="${c2}" stop-opacity=".92"/><stop offset="1" stop-color="${c2}" stop-opacity=".75"/></radialGradient>
+            <filter id="acq-${u}" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter>
+            <filter id="sf-${u}"><feGaussianBlur stdDeviation="2.4"/></filter>
+            <filter id="al-${u}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <g opacity=".28" filter="url(#al-${u})" transform="translate(3 4)">${fruttoForme(k, u)}</g>
+        ${fruttoForme(k, u)}
+    </svg>`;
+}
+function fruttoSettimana(w) {
+    const t = settimana(w);
+    return { k: t.frutto, cm: cmNumero(t.cm), nome: t.paragone, misura: t.cm, peso: t.g };
+}
+
+// Pannelli che si aprono al tocco (chiusi all'avvio; restano come li lasci mentre usi l'app)
+const homeAperti = { sapere: false, allarme: false, calendario: false };
+const PANNELLI = { sapere: 'avvertenze-settimana', allarme: 'avvertenze-allarme', calendario: 'folico-calendario' };
+const TASTI = { sapere: 'sapere-btn', allarme: 'allarmi-btn', calendario: 'folico-freccia' };
+function apriChiudi(k, forza) {
+    homeAperti[k] = forza === undefined ? !homeAperti[k] : !!forza;
+    const p = document.getElementById(PANNELLI[k]), t = document.getElementById(TASTI[k]);
+    if (p) { p.classList.toggle('aperto', homeAperti[k]); p.classList.remove('anima'); if (homeAperti[k]) { void p.offsetWidth; p.classList.add('anima'); } }
+    if (t) t.setAttribute('aria-expanded', homeAperti[k] ? 'true' : 'false');
+}
+function apriAllarmi() {
+    homeAperti.allarme = true;
+    switchTab('home');
+    setTimeout(() => document.getElementById('avvertenze-allarme')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+}
+function pannello(k) { return `class="nb-pannello${homeAperti[k] ? ' aperto' : ''}"`; }
+function tasto(k) { return `aria-expanded="${homeAperti[k] ? 'true' : 'false'}" aria-controls="${PANNELLI[k]}" onclick="apriChiudi('${k}')"`; }
+
+// Acido folico: state.folicoGiorni = { 'YYYY-MM-DD': true (preso) | false (tolto) }.
+// Il «false» resta come segno di cancellazione, così la sincronizzazione voce per voce non lo fa ricomparire.
+let folicoMese = null;   // 'YYYY-MM' mostrato nel calendario (null = mese di oggi)
+const ISO_GIORNO = /^\d{4}-\d{2}-\d{2}$/;
+function migraFolico(st) {
+    if (!st || typeof st !== 'object') return;
+    if (!st.folicoGiorni || typeof st.folicoGiorni !== 'object' || Array.isArray(st.folicoGiorni)) st.folicoGiorni = {};
+    if (!Array.isArray(st.bigliettini)) st.bigliettini = [];   // v3.1: bigliettini (campo nuovo)
+    // versione di prima: momLogs['YYYY-MM-DD'].supplementTaken (solo lettura, non viene toccato)
+    if (st.momLogs && typeof st.momLogs === 'object' && !Array.isArray(st.momLogs)) {
+        for (const [d, l] of Object.entries(st.momLogs)) {
+            if (ISO_GIORNO.test(d) && l && l.supplementTaken === true && !(d in st.folicoGiorni)) st.folicoGiorni[d] = true;
+        }
+    }
+}
+function folicoPreso(iso) { return !!(state.folicoGiorni && state.folicoGiorni[iso] === true); }
+function segnaFolico(iso) {
+    const oggi = formatDateISO(new Date());
+    if (!ISO_GIORNO.test(String(iso || '')) || iso > oggi) return;   // i giorni futuri non si segnano
+    migraFolico(state);
+    const ora = !folicoPreso(iso);
+    state.folicoGiorni[iso] = ora;
+    const quando = iso === oggi ? 'oggi' : 'il ' + formatDateIT(iso);
+    saveState(ora ? `Acido folico preso ${quando}` : `Acido folico tolto ${quando}`, 'home');
+    renderApp();
+}
+function cambiaMeseFolico(delta) {
+    const oggi = formatDateISO(new Date());
+    const [y, m] = (folicoMese || oggi.slice(0, 7)).split('-').map(Number);
+    const d = new Date(y, m - 1 + delta, 1);
+    const nuovo = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    if (nuovo > oggi.slice(0, 7)) return;
+    folicoMese = nuovo;
+    const corpo = document.getElementById('folico-cal-corpo');
+    if (corpo) corpo.innerHTML = renderCalendarioFolico();
+}
+const MESI_IT = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+function renderCalendarioFolico() {
+    const oggi = formatDateISO(new Date());
+    const mese = folicoMese || oggi.slice(0, 7);
+    const [y, m] = mese.split('-').map(Number);
+    const giorni = new Date(y, m, 0).getDate();
+    const vuoti = (new Date(y, m - 1, 1).getDay() + 6) % 7;   // la settimana parte dal lunedì
+    let presi = 0, celle = '';
+    for (let i = 0; i < vuoti; i++) celle += '<span></span>';
+    for (let d = 1; d <= giorni; d++) {
+        const iso = mese + '-' + String(d).padStart(2, '0');
+        const futuro = iso > oggi, preso = folicoPreso(iso);
+        if (preso) presi++;
+        celle += `<button type="button" data-giorno="${iso}" ${futuro ? 'disabled' : ''} onclick="segnaFolico('${iso}')" class="${preso ? 'preso' : ''}${iso === oggi ? ' oggi' : ''}" aria-pressed="${preso}" aria-label="${d} ${MESI_IT[m - 1]}${preso ? ': preso' : ''}">${d}</button>`;
+    }
+    const ultimo = mese >= oggi.slice(0, 7);
+    return `<div class="flex items-center justify-between mb-2">
+            <button type="button" id="folico-mese-prec" class="nb-mese-btn" onclick="cambiaMeseFolico(-1)" aria-label="Mese prima"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+            <p id="folico-mese-titolo" class="text-sm font-bold text-main capitalize">${MESI_IT[m - 1]} ${y}</p>
+            <button type="button" id="folico-mese-succ" class="nb-mese-btn" onclick="cambiaMeseFolico(1)" ${ultimo ? 'disabled' : ''} aria-label="Mese dopo"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+        </div>
+        <div class="nb-cal">${['lu', 'ma', 'me', 'gi', 've', 'sa', 'do'].map(x => `<span class="nb-dow">${x}</span>`).join('')}${celle}</div>
+        <p id="folico-conteggio" class="text-[11px] text-muted mt-2 text-center">${presi === 1 ? 'Preso 1 giorno' : `Preso ${presi} giorni`} a ${MESI_IT[m - 1]}. Tocca un giorno passato per segnarlo o toglierlo.</p>`;
+}
+function renderFolicoCard() {
+    const oggi = formatDateISO(new Date());
+    const preso = folicoPreso(oggi);
+    return `<div id="folic-card" class="glass-card p-4 space-y-3">
+        <div class="flex items-center gap-3">
+            <button type="button" id="folico-spunta" onclick="segnaFolico('${oggi}')" class="nb-spunta bubble-btn${preso ? ' preso' : ''}" aria-pressed="${preso}" aria-label="Acido folico preso oggi"><i class="fa-solid fa-check text-base"></i></button>
+            <div class="min-w-0 flex-1" onclick="segnaFolico('${oggi}')">
+                <p class="text-sm font-bold text-main"><i class="fa-solid fa-capsules text-emerald-400 mr-1.5"></i>Acido folico</p>
+                <p id="folico-stato" class="text-xs text-muted">${preso ? 'Preso oggi, fatto!' : 'Da prendere oggi'}</p>
+            </div>
+            <button type="button" id="folico-freccia" class="nb-tasto-discreto" ${tasto('calendario')} aria-label="Calendario dell'acido folico"><i class="fa-regular fa-calendar"></i><i class="fa-solid fa-chevron-down nb-giro"></i></button>
+        </div>
+        <div id="folico-calendario" ${pannello('calendario')}>
+            <div id="folico-cal-corpo" class="pt-1">${renderCalendarioFolico()}</div>
+        </div>
+        <button type="button" id="folico-promemoria-btn" onclick="apriNotifiche()" class="nb-tasto-discreto"><i class="fa-regular fa-bell"></i>${esc(testoPromemoriaFolico())}</button>
+        ${confirmLineHtml()}
+    </div>`;
+}
+
 function renderHome() {
     const stats = getPregnancyStats();
     const shownWeek = viewWeekOffset !== null ? viewWeekOffset : stats.week;
@@ -1978,112 +2889,140 @@ function renderHome() {
     const nextEvent = [...state.events]
         .filter(e => e && !e.done && (e.date || '') >= todayIso)
         .sort((a,b) => ((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||'')))[0];
+    const fr = fruttoSettimana(shownWeek);
+    const tw = settimana(shownWeek);
+    const giorni = stats.daysLeft;
+    const conto = giorni > 0
+        ? `<p class="text-xs text-muted">${giorni === 1 ? 'manca' : 'mancano'}</p>
+           <p id="countdown-giorni" class="nb-conto">${giorni}</p>
+           <p class="text-xs text-muted">${giorni === 1 ? 'giorno' : 'giorni'} alla data presunta del parto</p>`
+        : `<p id="countdown-giorni" class="text-lg font-bold text-main">Ci siamo</p>
+           <p class="text-xs text-muted">La data presunta è arrivata: ogni giorno può essere quello buono.</p>`;
 
     return `<div class="space-y-4 fade-in">
         ${isPostPartoActive() ? renderPostParto() : ''}
-        <!-- Card Settimana -->
-        <div class="glass-card p-5 space-y-4">
+        ${renderBustaInArrivo()}
+        <!-- Card della settimana: frutto, conto alla rovescia, novità -->
+        <div id="week-card" class="glass-card p-5 space-y-4">
             <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-purple-500/20 border border-purple-400/35 text-sec">${esc(info.trim)} • ${shownWeek === stats.week ? 'Questa settimana' : 'Anteprima'}</span>
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold glass-surface text-sec whitespace-nowrap">${esc(info.trim)}${shownWeek === stats.week ? '' : ' • Anteprima'}</span>
                 <div class="flex items-center gap-1.5">
-                    <button onclick="shiftWeek(-1)" class="bubble-btn w-8 h-8 rounded-full glass-surface text-main flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                    <button onclick="viewWeekOffset=null;renderApp()" class="bubble-btn px-3 py-1 rounded-full glass-surface text-xs font-extrabold text-main">${shownWeek === stats.week ? `${stats.week}+${stats.extraDays}` : `Sett. ${shownWeek}`}</button>
-                    <button onclick="shiftWeek(1)" class="bubble-btn w-8 h-8 rounded-full glass-surface text-main flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                    <button onclick="shiftWeek(-1)" aria-label="Settimana prima" class="bubble-btn w-8 h-8 rounded-full glass-surface text-main flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                    <button onclick="viewWeekOffset=null;renderApp()" class="bubble-btn px-3 py-1 rounded-full glass-surface text-xs font-bold text-main">${shownWeek === stats.week ? `${stats.week}+${stats.extraDays}` : `Sett. ${shownWeek}`}</button>
+                    <button onclick="shiftWeek(1)" aria-label="Settimana dopo" class="bubble-btn w-8 h-8 rounded-full glass-surface text-main flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
                 </div>
             </div>
-            <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-3xl glass-surface flex items-center justify-center text-4xl shrink-0">${info.emoji}</div>
-                <div class="min-w-0">
-                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-muted">Dimensione indicativa</p>
-                    <h2 class="text-lg font-extrabold text-main leading-snug">${esc(info.size)}</h2>
-                    <p class="text-xs text-muted mt-1 leading-relaxed">${esc(info.desc)}</p>
+            <div class="grid grid-cols-2 items-center gap-2">
+                <div id="frutto-settimana" class="flex flex-col items-center justify-end text-center" style="min-height:170px">
+                    <div class="flex-1 flex items-center justify-center rounded-full" style="width:156px;min-height:156px;background:radial-gradient(circle, var(--nb-tenue) 0%, transparent 68%)">${fruttoSvg(fr.k, fr.cm)}</div>
+                    <p class="text-[11px] text-muted mt-1">Grande come</p>
+                    <p id="frutto-nome" class="text-sm font-bold text-main leading-snug">${esc(fr.nome)}</p>
+                    ${fr.misura ? `<p id="frutto-misura" class="text-[11px] text-muted">circa ${esc(fr.misura)}${fr.peso ? ' • ' + esc(fr.peso) : ''}</p>` : ''}
                 </div>
+                <div id="countdown" class="text-center space-y-1">${conto}</div>
             </div>
-            ${info.news ? `<div id="week-news" class="p-3 rounded-2xl glass-surface space-y-1">
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-sec"><i class="fa-solid fa-star mr-1"></i>Novità della settimana ${shownWeek}</p>
-                <p class="text-xs text-main leading-relaxed">${esc(info.news)}</p>
-                <p id="week-news-alarm" class="text-[11px] text-rose-300 font-semibold leading-relaxed pt-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i>In qualsiasi settimana, per perdite di sangue, dolore forte alla pancia, febbre o mal di testa forte con disturbi alla vista, chiamate subito il ginecologo o l'ospedale.</p>
-            </div>` : ''}
             <div class="space-y-1.5">
-                <div class="flex justify-between text-[11px] font-bold">
-                    <span class="text-sec">Progresso gravidanza (${stats.pct}%)</span>
-                    <span class="text-muted">DPP: ${formatDateIT(state.dueDate)}</span>
+                <div class="flex justify-between text-[11px] font-semibold">
+                    <span class="text-sec">Il vostro viaggio: ${stats.pct}%</span>
+                    <span class="text-muted">DPP ${formatDateIT(state.dueDate)}</span>
                 </div>
-                <div class="h-2.5 rounded-full glass-surface overflow-hidden">
-                    <div class="h-full rounded-full btn-primary transition-all duration-500" style="width:${stats.pct}%"></div>
+                <div class="h-2 rounded-full glass-surface overflow-hidden">
+                    <div class="h-full rounded-full btn-primary transition-all duration-700" style="width:${stats.pct}%"></div>
+                </div>
+            </div>
+            <div id="week-news" class="p-3.5 rounded-2xl glass-surface space-y-2.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-sec"><i class="fa-regular fa-star mr-1"></i>Novità della settimana ${shownWeek}</p>
+                ${tw.voci.map((v, i) => `<div class="nb-voce" data-voce="${i}"><span class="nb-punto" style="background:${['var(--nb-pesca)', 'var(--nb-rosa)', 'var(--nb-salvia)', 'var(--nb-pesca)'][i] || 'var(--nb-rosa)'}"></span><p class="text-sm text-main leading-relaxed">${esc(v)}</p></div>`).join('')}
+                ${info.news ? `<div class="nb-voce" data-voce="pratica"><span class="nb-punto" style="background:var(--nb-salvia)"></span><p class="text-sm text-main leading-relaxed">${esc(info.news)}</p></div>` : ''}
+            </div>
+            <div>
+                <button type="button" id="sapere-btn" class="nb-tasto-discreto" ${tasto('sapere')}><i class="fa-solid fa-circle-info"></i>Da sapere<i class="fa-solid fa-chevron-down nb-giro"></i></button>
+                <div id="avvertenze-settimana" ${pannello('sapere')}>
+                    <div class="mt-2 p-3 rounded-2xl glass-surface space-y-2">
+                        <p id="week-news-alarm" class="text-[11px] text-rose-300 font-semibold leading-relaxed"><i class="fa-solid fa-triangle-exclamation mr-1"></i>In qualsiasi settimana, per perdite di sangue, dolore forte alla pancia, febbre o mal di testa forte con disturbi alla vista, chiamate subito il ginecologo o l'ospedale.</p>
+                        <p id="fans-line" class="text-xs text-muted leading-relaxed"><i class="fa-solid fa-pills mr-1"></i>Niente FANS (ibuprofene e simili) senza il parere del medico.</p>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Consigli Empatici -->
-        <div class="glass-card p-5 space-y-3">
+        <!-- Come puoi aiutarla? -->
+        <div id="aiuto-card" class="glass-card p-5 space-y-3">
             <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-xl btn-primary flex items-center justify-center text-xs"><i class="fa-solid fa-heart-pulse"></i></span>
-                <h3 class="text-sm font-extrabold text-main">Come aiutare ${esc(momName())} (Sett. ${shownWeek})</h3>
+                <span class="w-8 h-8 rounded-xl btn-primary flex items-center justify-center text-xs"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                <div><h3 class="text-sm font-bold text-main">Come puoi aiutarla?</h3><p class="text-[11px] text-muted">Settimana ${shownWeek} • piccoli gesti per ${esc(momName())}</p></div>
             </div>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-main">Cosa può sentire lei:</strong> ${esc(info.mom)}</p>
-            <div class="p-3 rounded-2xl glass-surface flex items-start gap-2.5">
-                <i class="fa-solid fa-wand-magic-sparkles text-fuchsia-400 mt-0.5 text-xs"></i>
-                <p class="text-xs text-main font-medium">${esc(info.dad)}</p>
-            </div>
+            ${tw.aiuti.map(a => `<div class="nb-voce nb-aiuto"><span class="nb-punto" style="background:var(--nb-salvia)"></span><p class="text-sm text-main leading-relaxed">${esc(a)}</p></div>`).join('')}
         </div>
 
-        ${stats.week <= 12 ? `
-        <!-- Lumi 9: acido folico -->
-        <div id="folic-card" class="glass-card p-4 space-y-1.5">
-            <p class="text-xs font-extrabold text-main"><i class="fa-solid fa-capsules text-emerald-400 mr-1.5"></i>Acido folico</p>
-            <p class="text-xs text-muted">Continuate a prenderlo ogni giorno fino alla 12ª settimana. Niente FANS (ibuprofene e simili) senza il parere del medico.</p>
-            ${confirmLineHtml()}
-        </div>` : ''}
+        ${renderFraseDelGiorno()}
+        ${renderBigliettiniCard()}
+
+        ${isPostPartoActive() ? '' : renderFolicoCard()}
         ${stats.week >= 28 ? `
         <!-- Lumi 8: movimenti fetali -->
         <div id="kicks-card" class="glass-card p-4 space-y-1.5">
-            <p class="text-xs font-extrabold text-main"><i class="fa-solid fa-shoe-prints text-fuchsia-400 mr-1.5"></i>Promemoria movimenti del bambino</p>
+            <p class="text-sm font-bold text-main"><i class="fa-solid fa-shoe-prints text-fuchsia-400 mr-1.5"></i>Promemoria movimenti del bambino</p>
             <p class="text-xs text-muted">Dalla 28ª settimana fate caso ogni giorno ai movimenti del bambino. Se si muove meno del solito, chiamate subito l'ospedale o il pronto soccorso ostetrico.</p>
             ${confirmLineHtml()}
         </div>` : ''}
 
-        ${renderAlarmCard()}
-
         <!-- Prossimo Appuntamento -->
         <div class="glass-card p-4 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-                <span class="w-10 h-10 rounded-2xl bg-purple-500/20 text-sec flex items-center justify-center shrink-0"><i class="fa-solid fa-calendar-day"></i></span>
+                <span class="w-10 h-10 rounded-2xl bg-purple-500/20 text-sec flex items-center justify-center shrink-0"><i class="fa-regular fa-calendar"></i></span>
                 <div class="min-w-0">
                     <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Prossimo impegno</p>
                     ${nextEvent
-                        ? `<p class="text-xs font-extrabold text-main truncate">${esc(nextEvent.title)}</p><p class="text-[11px] text-sec">${formatDateIT(nextEvent.date)} alle ${esc(nextEvent.time || '09:30')}</p>`
-                        : `<p class="text-xs font-bold text-muted">Nessuna visita futura in agenda</p>`}
+                        ? `<p class="text-sm font-bold text-main truncate">${esc(nextEvent.title)}</p><p class="text-[11px] text-sec">${formatDateIT(nextEvent.date)} alle ${esc(nextEvent.time || '09:30')}</p>`
+                        : `<p class="text-xs font-semibold text-muted">Nessuna visita futura in agenda</p>`}
                 </div>
             </div>
             <button onclick="switchTab('agenda')" class="bubble-btn px-3 py-2 rounded-xl glass-surface text-xs font-bold text-sec shrink-0">Agenda</button>
         </div>
+
+        <!-- Segnali di allarme: chiusi in un tasto discreto -->
+        <div class="text-center">
+            <button type="button" id="allarmi-btn" class="nb-tasto-discreto" ${tasto('allarme')}><i class="fa-solid fa-shield-heart"></i>Segnali di allarme<i class="fa-solid fa-chevron-down nb-giro"></i></button>
+        </div>
+        <div id="avvertenze-allarme" ${pannello('allarme')}>
+            <div class="space-y-3">
+                ${renderAlarmCard()}
+                <div class="glass-card p-4 space-y-1.5 border border-rose-500/40">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-rose-300">Dopo la nascita</p>
+                    <p id="pp-safety-note" class="text-[11px] text-muted leading-relaxed"><i class="fa-solid fa-user-doctor mr-1"></i>Se il neonato ha febbre (38 °C o più), non mangia, è molto sonnolento o bagna pochi pannolini, chiamate subito il pediatra; se fa fatica a respirare, diventa bluastro o non si sveglia, chiamate il 112. Per dubbi su poppate e sonno sentite il pediatra o l'ostetrica.</p>
+                </div>
+            </div>
+        </div>
+
+        ${renderTastiAppHome()}
 
         <!-- Calcolatore Data Futura + Convertitore Mesi -->
         <div class="glass-card p-5 space-y-3.5">
             <div class="flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-xl btn-primary flex items-center justify-center text-xs"><i class="fa-solid fa-calendar-week"></i></span>
                 <div>
-                    <h3 class="text-sm font-extrabold text-main">A che settimana saremo il...?</h3>
+                    <h3 class="text-sm font-bold text-main">A che settimana saremo il...?</h3>
                     <p class="text-[11px] text-muted">Scegli una data (vacanza, visita, evento)</p>
                 </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-                <input type="date" value="${esc(futureCalcDate)}" onchange="futureCalcDate=this.value;renderApp()" class="w-full px-3.5 py-2.5 glass-input text-sm font-bold">
+                <input type="date" value="${esc(futureCalcDate)}" onchange="futureCalcDate=this.value;renderApp()" class="w-full px-3.5 py-2.5 glass-input text-sm font-semibold">
                 <div class="p-3 rounded-2xl bg-purple-500/15 border border-purple-400/30">
                     <p class="text-[10px] font-bold uppercase text-sec">${formatDateIT(futureCalcDate)}</p>
-                    <p class="text-sm font-extrabold text-main">Settimana ${fStats.week}+${fStats.extraDays}</p>
+                    <p class="text-sm font-bold text-main">Settimana ${fStats.week}+${fStats.extraDays}</p>
                     <p class="text-[11px] text-muted">${fStats.month}° Mese • ${fStats.trim}° Trimestre</p>
                 </div>
             </div>
-            <button onclick="showMonthsTable=!showMonthsTable;renderApp()" class="w-full py-2 px-3 rounded-xl glass-surface text-xs font-bold text-sec flex items-center justify-between">
+            <button onclick="showMonthsTable=!showMonthsTable;renderApp()" class="w-full py-2 px-3 rounded-xl glass-surface text-xs font-semibold text-sec flex items-center justify-between">
                 <span><i class="fa-solid fa-table-list mr-1.5"></i>Convertitore Settimane ↔ Mesi</span>
                 <i class="fa-solid fa-chevron-${showMonthsTable?'up':'down'} text-[10px]"></i>
             </button>
-            ${showMonthsTable ? `<div class="grid grid-cols-3 gap-2 pt-1">${MONTHS_TABLE.map(r => `<div class="p-2 rounded-xl glass-surface text-center"><p class="text-[11px] font-extrabold text-main">${r.m}</p><p class="text-[10px] text-sec">Sett. ${r.w}</p></div>`).join('')}</div>` : ''}
+            ${showMonthsTable ? `<div class="grid grid-cols-3 gap-2 pt-1">${MONTHS_TABLE.map(r => `<div class="p-2 rounded-xl glass-surface text-center"><p class="text-[11px] font-bold text-main">${r.m}</p><p class="text-[10px] text-sec">Sett. ${r.w}</p></div>`).join('')}</div>` : ''}
         </div>
     </div>`;
 }
+
 function shiftWeek(delta) {
     const cur = viewWeekOffset !== null ? viewWeekOffset : getPregnancyStats().week;
     viewWeekOffset = Math.max(1, Math.min(40, cur + delta));
@@ -2196,7 +3135,7 @@ function renderMamma() {
             ${seriousSelected.length ? `<div id="serious-symptom-alert" class="p-3 rounded-2xl bg-rose-500/20 border border-rose-500/50 space-y-2">
                 <p class="text-xs font-extrabold text-rose-100"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${esc(seriousSelected.join(', '))}: è un segnale d'allarme. Non aspettate la prossima visita: chiamate subito il 112 o il pronto soccorso ostetrico.</p>
                 <div class="flex gap-2"><a href="tel:112" class="bubble-btn px-3 py-1.5 rounded-xl bg-rose-600 text-white text-[11px] font-extrabold"><i class="fa-solid fa-phone mr-1"></i>Chiama 112</a>
-                <button onclick="switchTab('home');setTimeout(()=>document.getElementById('alarm-card')?.scrollIntoView({behavior:'smooth'}),150)" class="bubble-btn px-3 py-1.5 rounded-xl glass-surface text-[11px] font-bold text-sec">Vedi segnali d'allarme</button></div>
+                <button onclick="apriAllarmi()" class="bubble-btn px-3 py-1.5 rounded-xl glass-surface text-[11px] font-bold text-sec">Vedi segnali d'allarme</button></div>
                 ${confirmLineHtml()}
             </div>` : ''}
             <div class="flex gap-2">
@@ -3547,7 +4486,7 @@ function openSettingsModal() {
     document.getElementById('input-current-week').value = st.week;
     document.getElementById('input-current-days').value = st.extraDays;
     setSettingsCalcMode(state.calcMode || 'dpp');
-    setTheme(safeGet(THEME_KEY, 'dark'));
+    setTheme(safeGet(THEME_KEY, 'light'));
     document.getElementById('settings-modal').classList.replace('hidden', 'flex');
 }
 function closeSettingsModal() { document.getElementById('settings-modal').classList.replace('flex', 'hidden'); }
@@ -3627,10 +4566,12 @@ function downloadPwaManifest() {
         name: 'Noi & Bebè', short_name: 'Noi & Bebè',
         description: 'La vostra guida in gravidanza sincronizzata',
         start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
-        background_color: '#07060d', theme_color: '#07060d',
+        background_color: '#fbf4ec', theme_color: '#fbf4ec',
         icons: [
             { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-            { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }
+            { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: './icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+            { src: './icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
     };
     downloadTextFile(JSON.stringify(m, null, 2), 'manifest.json', 'application/manifest+json');
@@ -3643,28 +4584,36 @@ async function downloadPwaServiceWorker() {
     const sw = `self.addEventListener('install', e => self.skipWaiting());\nself.addEventListener('activate', e => self.clients.claim());\nself.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));`;
     downloadTextFile(sw, 'sw.js', 'application/javascript');
 }
-function downloadPwaIcon(size) {
+// v3.1: icona nei colori nuovi. maskable = sfondo pieno e disegno nella zona sicura (80%)
+function disegnaIcona(size, maskable) {
     const c = document.createElement('canvas'); c.width = size; c.height = size;
     const ctx = c.getContext('2d');
     const g = ctx.createLinearGradient(0, 0, size, size);
-    g.addColorStop(0, '#9333ea'); g.addColorStop(0.55, '#d946ef'); g.addColorStop(1, '#ec4899');
+    g.addColorStop(0, '#f4c2c2'); g.addColorStop(1, '#f7d2b0');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.roundRect(0, 0, size, size, size * 0.24); ctx.fill();
+    ctx.beginPath(); if (maskable) ctx.rect(0, 0, size, size); else ctx.roundRect(0, 0, size, size, size * 0.24); ctx.fill();
+    const alone = ctx.createRadialGradient(size * .35, size * .3, 0, size * .35, size * .3, size * .7);
+    alone.addColorStop(0, 'rgba(255,255,255,0.45)'); alone.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = alone; ctx.fill();
     ctx.save();
     ctx.translate(size / 2, size / 2);
     ctx.rotate(24 * Math.PI / 180);
-    const s = size / 64;
-    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    const s = size / 64 * (maskable ? 0.78 : 1);
+    ctx.fillStyle = '#fffaf3';
     ctx.beginPath(); ctx.roundRect(-4.5*s, -26*s, 9*s, 9*s, 4.5*s); ctx.fill();
-    ctx.fillStyle = '#f5d0fe';
+    ctx.fillStyle = '#a9c4a4';
     ctx.beginPath(); ctx.roundRect(-10*s, -17*s, 20*s, 6.5*s, 3.2*s); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.24)'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.6*s;
+    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.strokeStyle = '#fffaf3'; ctx.lineWidth = 2.6*s;
     ctx.beginPath(); ctx.roundRect(-12*s, -10.5*s, 24*s, 33.5*s, 9*s); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.86)';
+    ctx.fillStyle = 'rgba(255,250,243,0.92)';
     ctx.beginPath(); ctx.roundRect(-9.5*s, 5*s, 19*s, 15.5*s, 6*s); ctx.fill();
     ctx.restore();
+    return c;
+}
+function downloadPwaIcon(size, maskable) {
+    const c = disegnaIcona(size, maskable);
     c.toBlob(blob => {
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `icon-${size}.png`; a.click();
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = maskable ? `icon-maskable-${size}.png` : `icon-${size}.png`; a.click();
     }, 'image/png');
 }
 function downloadAllPwaFiles() {
@@ -3672,14 +4621,11 @@ function downloadAllPwaFiles() {
     setTimeout(downloadPwaServiceWorker, 250);
     setTimeout(() => downloadPwaIcon(192), 500);
     setTimeout(() => downloadPwaIcon(512), 750);
-    showToast('Download 4 file PWA avviato!');
+    setTimeout(() => downloadPwaIcon(192, true), 1000);
+    setTimeout(() => downloadPwaIcon(512, true), 1250);
+    showToast('Download dei file PWA avviato!');
 }
-function triggerPwaInstall() {
-    if (!deferredPwaPrompt) return;
-    deferredPwaPrompt.prompt();
-    deferredPwaPrompt = null;
-    document.getElementById('pwa-install-btn')?.classList.add('hidden');
-}
+function triggerPwaInstall() { aggiungiAllaHome(); }
 
 // ======================================================
 // BOOTSTRAP INIZIALE
@@ -3706,9 +4652,17 @@ async function tryOfflineEntry(err) {
     return true;
 }
 window.addEventListener('online', () => { if (appBootstrapped) pushStateToCloud(); });
+// v3.1: a mezzanotte (ora del telefono) e quando l'app torna davanti, la home si ridisegna col giorno nuovo
+let ultimoGiornoVisto = formatDateISO(new Date());
+function controllaCambioGiorno() { const g = formatDateISO(new Date()); if (g !== ultimoGiornoVisto) { ultimoGiornoVisto = g; folicoMese = null; if (appBootstrapped) renderApp(); } }
+function pianificaMezzanotte() { const d = new Date(); const prossima = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 2); setTimeout(() => { controllaCambioGiorno(); pianificaMezzanotte(); }, Math.max(1000, prossima - d)); }
+pianificaMezzanotte();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') controllaCambioGiorno(); });
+setInterval(() => { controllaCambioGiorno(); controllaNotificheLocali(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') controllaNotificheLocali(); });
 
 async function initSupabaseAndAuth() {
-    setTheme(safeGet(THEME_KEY, 'dark'));
+    setTheme(safeGet(THEME_KEY, 'light'));
     applyNightLight();
     showAuthBox('auth-box-loading');
     try {
@@ -3744,14 +4698,12 @@ async function initSupabaseAndAuth() {
 
 window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
-    deferredPwaPrompt = e;
-    const btn = document.getElementById('pwa-install-btn');
-    if (btn) { btn.classList.remove('hidden'); btn.classList.add('inline-flex'); }
+    deferredPwaPrompt = e;   // v3.1: lo usa il tasto «Aggiungi alla Home» in home
 });
 
 window.onload = function () {
     initSupabaseAndAuth();
-    if ('serviceWorker' in navigator && window.location.protocol === 'https:' && !/usercontent\.goog/.test(window.location.hostname)) {
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) && !/usercontent\.goog/.test(window.location.hostname)) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 };
