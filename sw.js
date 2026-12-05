@@ -9,7 +9,7 @@
  *  - v3.1: riceve le notifiche push (promemoria acido folico, bigliettino nuovo) e al tocco apre l'app.
  * Per forzare un aggiornamento completo basta cambiare VERSIONE.
  */
-const VERSIONE = 'noibebe-2026-11-29-v31-b';
+const VERSIONE = 'noibebe-2026-12-05-gem5';
 const CACHE_PAGINA = VERSIONE + '-pagina';
 const CACHE_LIBRERIE = 'noibebe-librerie-1';
 

@@ -656,6 +656,36 @@
                     <button type="button" id="settings-night-btn" onclick="toggleNightLight()" class="bubble-btn px-3 py-1.5 rounded-xl glass-surface text-xs font-bold shrink-0">Spenta</button>
                 </div>
 
+                <div id="settings-gemelli-box" class="p-3.5 rounded-2xl glass-surface space-y-2.5">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-xs font-extrabold text-main"><i class="fa-solid fa-people-group mr-1.5 text-sec"></i>Aspettiamo due gemelli</p>
+                            <p class="text-[11px] text-muted">Si può spegnere quando volete: non si cancella niente.</p>
+                        </div>
+                        <button type="button" id="settings-gemelli-btn" onclick="toggleGemelliSettings()" aria-pressed="false" class="bubble-btn px-3 py-1.5 rounded-xl glass-surface text-xs font-bold shrink-0">Spento</button>
+                    </div>
+                    <div id="settings-gemelli-campi" class="hidden space-y-2.5">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-sec mb-1">Tipo di gemelli</label>
+                            <select id="input-gem-tipo" class="w-full px-4 py-2.5 glass-input text-sm">
+                                <option value="bicoriali">Bicoriali biamniotici</option>
+                                <option value="altro">Altro / non lo sappiamo ancora</option>
+                            </select>
+                            <p class="text-[10px] text-muted leading-snug mt-1">Due placente e due sacchi, così ci è stato detto: la conferma arriva dal referto dell'ecografia. Si può cambiare in ogni momento.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-sec mb-1">Primo bimbo</label>
+                                <input type="text" id="input-gem-a" maxlength="30" class="w-full px-3 py-2.5 glass-input text-sm" placeholder="Bimbo A">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-sec mb-1">Secondo bimbo</label>
+                                <input type="text" id="input-gem-b" maxlength="30" class="w-full px-3 py-2.5 glass-input text-sm" placeholder="Bimbo B">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div>
                     <label class="block text-[11px] font-bold uppercase tracking-wider text-sec mb-1.5">Nome della mamma</label>
                     <input type="text" id="input-partner-name" class="w-full px-4 py-3 glass-input text-sm font-medium" placeholder="Es. Laura">
@@ -1066,6 +1096,302 @@ function getWeekInfo(w) {
 
 function momName() { return String(state.partnerName || '').trim() || 'Mamma'; }
 function dadName() { return String(state.dadName || '').trim() || 'Papà'; }
+
+// BEGIN TESTI_GEMELLI
+const TESTI_GEMELLI = {
+    // Testi di Lumi (ostetrica), da /workspace/piani_noi_bebe/PARERE_LUMI_gemelli.md (4/12/2026).
+    // Un solo oggetto: per cambiare un testo si cambia solo questo blocco. `bic: true` = vale solo per «bicoriali».
+    fraseFissa: "Il calendario lo decide il vostro ginecologo o la vostra ostetrica.",
+    tipoGemelli: "Il tipo di gemelli si vede meglio all'ecografia del primo trimestre, di solito tra l'11ª e la 14ª settimana.",
+    crescitaNota: "Verso queste settimane i gemelli crescono un po' più piano di un bambino singolo: è normale. I numeri sono medi e indicativi.",   // home, dalla 28ª
+    finestraParto: "Il parto, se tutto è regolare, viene spesso pensato tra la 37ª e la 38ª settimana.",
+    daSapere: [
+        { bic: true, x: "Ognuno dei due ha la sua placenta e il suo sacco: è il tipo di gemelli di solito seguito con un po' più di calma." },
+        { x: "In genere ci sono più ecografie di una gravidanza singola: si guarda la crescita di entrambi, circa ogni quattro settimane dalla metà della gravidanza." },
+        { x: "Verso la fine, ciascuno può pesare un po' meno di un bambino singolo. È atteso." },
+        { bic: true, x: "Il parto, se tutto è regolare, viene spesso pensato tra la 37ª e la 38ª settimana. La data la decide il ginecologo." },
+        { x: "Pressione, ferro e curva da carico: chiedete quali controlli vi spettano e quando." },
+        { x: "Il calendario preciso lo decide sempre il vostro ginecologo o la vostra ostetrica." }
+    ],
+    agenda: {
+        titolo: "Controlli per gemelli (due placente)",
+        intro: [
+            "Queste sono indicazioni di massima, non un elenco di appuntamenti obbligatori.",
+            "Il calendario lo decide il vostro ginecologo o la vostra ostetrica.",
+            "Le date sono solo un esempio, calcolato dall'ultima mestruazione. Vanno ricalcolate dopo l'ecografia di datazione."
+        ],
+        // fisso = si può aggiungere all'Agenda col bottone; info = solo una nota (nessun impegno).
+        // wi = [settimana, giorno] da cui calcolare la data d'esempio; wi2 = fine finestra; esempi = settimane per le date d'esempio.
+        voci: [
+            { id: "gem_bic_1", tipo: "fisso", w: "11+2 – 14+1 (in Italia spesso 11+0 – 13+6)", wi: [11, 2], cat: "Visita", title: "Ecografia del primo trimestre: datazione e tipo di gemelli",
+              note: "Ecografia di datazione, corionicità e amnioticità (numero di placente, spessore delle membrane, segno lambda o T). Si dà un nome fisso ai due (A/B, sopra/sotto, destra/sinistra) e lo si tiene per tutta la gravidanza. La datazione, se i due hanno misure diverse, si fa sul gemello più grande." },
+            { id: "gem_bic_2", tipo: "info", w: "Stessa seduta, o subito intorno", title: "Screening del primo trimestre",
+              note: "Test combinato: translucenza nucale + esami del sangue. Con due placente il rischio si calcola di solito per ciascun bambino. Ne parlate con il ginecologo." },
+            { id: "gem_bic_3", tipo: "info", w: "Stesso periodo, se la coppia lo chiede", title: "NIPT (DNA fetale nel sangue)",
+              note: "Si può chiedere al ginecologo." },
+            { id: "gem_bic_4", tipo: "info", w: "circa 16", title: "Controllo a metà del secondo trimestre",
+              note: "In alcuni percorsi c'è un controllo clinico a metà del secondo trimestre." },
+            { id: "gem_bic_5", tipo: "info", w: "16 – 20", title: "Collo dell'utero",
+              note: "In alcuni centri si misura il collo dell'utero nel secondo trimestre; chiedete se è previsto." },
+            { id: "gem_bic_6", tipo: "fisso", w: "19+0 – 21+6 (spesso intorno alla 20ª)", wi: [19, 0], cat: "Visita", title: "Ecografia morfologica",
+              note: "Per tutti e due, e dura un po' di più." },
+            { id: "gem_bic_7", tipo: "fisso", w: "Dalla 20ª oppure dalla 24ª, poi circa ogni 4 settimane (in Italia a volte 4–6)", wi: [20, 0], esempi: [20, 24, 28, 32, 36], cat: "Visita", title: "Ecografia di crescita, circa ogni 4 settimane",
+              note: "Misura di ciascuno, liquido di ogni sacco, confronto tra i due pesi stimati. In Italia alcuni centri le iniziano dalla 20ª, altri dalla 24ª, e a volte lo spazio è di quattro-sei settimane." },
+            { id: "gem_bic_8", tipo: "fisso", w: "20 – 24", wi: [20, 0], cat: "Esame", title: "Emocromo",
+              note: "L'anemia è più frequente: spesso si ripete l'esame del sangue. Il ferro, se serve, lo indica il medico." },
+            { id: "gem_bic_9", tipo: "info", w: "A ogni visita", title: "Pressione",
+              note: "A ogni visita si controlla la pressione e, se serve, le urine." },
+            { id: "gem_bic_10", tipo: "info", w: "Da discutere con il medico", title: "Aspirina a basso dosaggio",
+              note: "Il ginecologo valuta se proporvi l'aspirina a basso dosaggio per la pressione. È una decisione sua." },
+            { id: "gem_bic_11", tipo: "fisso", w: "24 – 28", wi: [24, 0], cat: "Esame", title: "Curva da carico",
+              note: "Di solito tra la 24ª e la 28ª settimana; alcuni centri la anticipano. Chiedete quando farla." },
+            { id: "gem_bic_12", tipo: "fisso", w: "28", wi: [28, 0], cat: "Esame", title: "Emocromo (si ripete)",
+              note: "Si ripete l'emocromo, come nella gravidanza singola, in aggiunta a quello di 20–24 settimane." },
+            { id: "gem_bic_13", tipo: "info", w: "Terzo trimestre", title: "Visite più ravvicinate",
+              note: "Nel terzo trimestre le visite possono diventare più frequenti: ve lo dirà il ginecologo." },
+            { id: "gem_bic_14", tipo: "info", w: "37 – 38", wi: [37, 0], wi2: [38, 0], title: "Parto programmato, se la gravidanza è regolare",
+              note: "Per i bicoriali: di solito tra la 37ª e la 38ª settimana. La data la decide il ginecologo." }
+        ],
+        incertoTitolo: "Cosa resta incerto",
+        incerto: [
+            "La data presunta e le settimane esatte, finché non c'è l'eco di datazione.",
+            "Se il centro segue lo schema «ogni 4 settimane dalla 20ª» oppure «ogni 4–6 dalla 24ª».",
+            "Visita NICE alla 16ª e alla 34ª, e misurazione sistematica del collo dell'utero: non ovunque in Italia.",
+            "Aspirina e anticipo della curva da carico: decisione clinica, linee guida non identiche.",
+            "Giorno preciso del parto programmato: 37ª oppure 38ª, secondo il protocollo del centro."
+        ]
+    },
+    sapere: {
+        bottone: "Gemelli: cosa sapere",
+        titolo: "Gemelli: cosa sapere",
+        introBic: "Aspettate due bambini, ognuno con la sua placenta e il suo sacco. Si dicono gemelli bicoriali biamniotici. È il tipo più frequente e, in genere, quello seguito con un calendario un po' meno fitto rispetto ai gemelli che condividono la placenta.",
+        introAltro: "Aspettate due bambini.",
+        sezioni: [
+            { bic: true, t: "Due placente, due sacchi",
+              p: ["Ogni bambino ha il suo spazio e il suo nutrimento. Il tipo di gemelli si vede meglio all'ecografia del primo trimestre, di solito tra l'11ª e la 14ª settimana. Se avete già questa conferma, il ginecologo la scriverà sul referto. È utile dare ai due un nome fisso in cartella, per esempio «bambino A» e «bambino B», e tenerlo per tutta la gravidanza."] },
+            { t: "Perché ci sono più ecografie",
+              p: ["Con due bambini si guarda la crescita di ciascuno, il liquido di ogni sacco e che tutto proceda con calma. Non è un allarme: è il modo abituale di seguire i gemelli. Il calendario preciso lo decide il vostro ginecologo o la vostra ostetrica."] },
+            { bic: true, t: "I controlli, in genere",
+              p: ["Queste sono indicazioni di massima, non un elenco di appuntamenti obbligatori."],
+              li: [
+                "Nel primo trimestre, un'ecografia per le settimane e per confermare il tipo di gemelli. Spesso, nella stessa sede, si parla dello screening del primo trimestre (test combinato). In alcune coppie si discute anche il NIPT: con due bambini ha alcuni limiti, e non sostituisce il colloquio con il medico.",
+                "Intorno alla 20ª settimana, l'ecografia morfologica. Con i gemelli dura un po' di più.",
+                "Poi, di solito, un'ecografia di crescita circa ogni quattro settimane. In Italia alcuni centri le iniziano dalla 20ª, altri dalla 24ª, e a volte lo spazio è di quattro-sei settimane.",
+                "A ogni visita si controlla la pressione e, se serve, le urine.",
+                "L'anemia è più frequente: spesso si ripete l'esame del sangue nella seconda metà della gravidanza. Il ferro, se serve, lo indica il medico.",
+                "La curva da carico per il diabete, in molti casi, segue le stesse regole della gravidanza singola, di solito tra la 24ª e la 28ª settimana. Alcuni centri la anticipano: chiedetelo.",
+                "Il ginecologo valuta anche se proporvi l'aspirina a basso dosaggio per la pressione. È una decisione sua, non dell'app."
+              ] },
+            { t: "Come crescono",
+              p: ["Fino a circa 28–32 settimane, ciascun gemello cresce in modo molto simile a un bambino singolo. Dopo, ognuno può essere un po' più piccolo: è una cosa attesa, non un giudizio. I numeri che vedete nell'app sono medi e indicativi. A dirvi come stanno i vostri due ci pensa l'ecografia."] },
+            { bic: true, t: "Il parto",
+              p: ["Con i gemelli si arriva di rado a 40 settimane. Se tutto procede bene, con due placente il parto viene spesso programmato intorno alla 37ª o alla 38ª settimana. Le linee guida non indicano tutte lo stesso giorno: la data la decide il vostro ginecologo. Si può parlare per tempo anche del modo di nascere — parto vaginale o cesareo — a seconda di come stanno i bambini e di come sta la mamma. Molte gravidanze gemellari arrivano al travaglio prima delle 37 settimane."] },
+            { t: "Cosa chiedere al ginecologo o all'ostetrica",
+              li: [
+                "Il calendario delle visite e delle ecografie, scritto.",
+                "Se lo screening del primo trimestre o il NIPT fanno al caso vostro.",
+                "Se e quando fare l'esame del sangue per l'anemia, il ferro e la curva da carico.",
+                "Se nel vostro centro si misura il collo dell'utero.",
+                "Intorno a quale settimana si pensa al parto, e dove.",
+                "Quali segnali merita chiamare, senza allarmarsi in anticipo."
+              ] }
+        ],
+        chiusura: "Queste pagine sono informazioni generali. Non sostituiscono la visita. In caso di dubbio, sentite il ginecologo o l'ostetrica.",
+        fontiTitolo: "Fonti",
+        fontiGruppi: [
+            { g: "Linee guida e pagine ufficiali", fonti: [
+                { n: "NICE NG137 — Twin and triplet pregnancy (raccomandazioni; aggiornata il 9/4/2024)", u: "https://www.nice.org.uk/guidance/ng137/chapter/Recommendations" },
+                { n: "NICE NG137 — PDF della linea guida", u: "https://www.nice.org.uk/guidance/ng137/resources/twin-and-triplet-pregnancy-pdf-66141724389829" },
+                { n: "NICE NG133 — Hypertension in pregnancy (aspirina e fattori di rischio)", u: "https://www.nice.org.uk/guidance/ng133/chapter/Recommendations" },
+                { n: "ISS — pagina della linea guida SIEOG «Ecografia ostetrica e ginecologica» (LG 410, 9/11/2021)", u: "https://www.iss.it/-/snlg-ecografia-ostetrica-ginecologica" },
+                { n: "SIEOG — PDF della stessa linea guida ministeriale", u: "https://sieog.it/wp-content/uploads/2026/10/LINEE-GUIDA-MINISTERIALI-SIEOG-2021-compresso.pdf" },
+                { n: "SIGO — Gestione della gravidanza multipla (2016), PDF", u: "https://www.sigo.it/wp-content/uploads/2016/06/Gestione-della-Gravidanza-Multipla.pdf" },
+                { n: "SIGO — pagina della stessa linea guida", u: "https://www.sigo.it/linea-guida/gestione-della-gravidanza-multipla/" },
+                { n: "ISS — Gravidanza fisiologica (percorso di base; le gravidanze che escono dalla fisiologia seguono un percorso dedicato)", u: "https://www.iss.it/-/gravidanza-fisiologica" },
+                { n: "ISUOG Practice Guidelines (aggiornate, 2025), PDF ufficiale", u: "https://www.isuog.org/static/89db40d1-928b-49bc-be5ea200fd41130c/ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy.pdf" },
+                { n: "ISUOG 2025, testo libero su PMC", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11788470/" },
+                { n: "RCOG — informazione per le pazienti, Multiple pregnancy: having more than one baby", u: "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/multiple-pregnancy-having-more-than-one-baby/" },
+                { n: "ACOG Committee Opinion 831 — tempi del parto (late-preterm e early-term)", u: "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2021/07/medically-indicated-late-preterm-and-early-term-deliveries" },
+                { n: "AIPE / SIGO — raccomandazioni sui disordini ipertensivi in gravidanza (2024)", u: "https://www.sigo.it/wp-content/uploads/2024/05/RaccomandazioniAIPE-Disordini_Ipertensivi_Gravidanza.pdf" },
+                { n: "Regione Piemonte — profilo assistenziale per la gravidanza gemellare bicoriale (esempio di protocollo locale, non una linea guida nazionale)", u: "https://www.regione.piemonte.it/web/media/2790/download" }
+            ] },
+            { g: "Crescita", fonti: [
+                { n: "Grantz KL et al., Dichorionic twin trajectories: the NICHD Fetal Growth Studies, AJOG 2016 (testo libero)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4967402/" },
+                { n: "Hiersch L et al., Differences in fetal growth patterns between twins and singletons, J Matern Fetal Neonatal Med 2020", u: "https://pubmed.ncbi.nlm.nih.gov/30501543/" },
+                { n: "INTERGROWTH-21st — curve alla nascita per i gemelli", u: "https://www.cambridge.org/core/journals/twin-research-and-human-genetics/article/international-normative-charts-for-twin-weight-length-and-head-circumference-at-birth-by-gestational-age-and-sex-the-twin-neonatal-crosssectional-study-of-the-intergrowth21st-project/C2A903C551440465042D0667937EAC33" }
+            ] }
+        ]
+    }
+};
+// END TESTI_GEMELLI
+// BEGIN PROVVISORIO_LUMI
+// Testi provvisori al plurale per la home e le novità della settimana.
+// Base: testi v3.1, adattati con cautela a partire da ciò che Lumi ha già convalidato
+// (pesi come da singolo fino alla 28ª; dalla 32ª la nota «crescono un po' più piano»; niente allarmi nuovi).
+// Per sostituirli: cambiare la frase a destra, oppure aggiungere TESTI_GEMELLI.plurali[settimana] = { voci, news }.
+const PLURALI_LUMI = {
+    "Questa settimana il bebè non c'è ancora: le settimane si contano dal primo giorno dell'ultimo ciclo.": "Questa settimana i bebè non ci sono ancora: le settimane si contano dal primo giorno dell'ultimo ciclo.",
+    "Il bebè non c'è ancora, ma verso la fine di questa settimana di solito avviene l'ovulazione.": "I bebè non ci sono ancora, ma verso la fine di questa settimana di solito avviene l'ovulazione.",
+    "Il bambino è più piccolo di un granello di sale: è un gruppetto di cellule che si moltiplica.": "Ognuno dei due è più piccolo di un granello di sale: è un gruppetto di cellule che si moltiplica.",
+    "Già da ora il bambino ha tutte le informazioni che lo renderanno unico.": "Già da ora ciascuno ha le informazioni che ne faranno una persona a sé.",
+    "Il bambino è grande come un seme di papavero, uno o due millimetri. In queste settimane si parla di embrione.": "Ognuno dei due è grande come un seme di papavero, uno o due millimetri. In queste settimane si parla di embrioni.",
+    "L'embrione si è annidato nell'utero e si sta formando la placenta, che lo nutrirà.": "Gli embrioni si sono annidati nell'utero e si stanno formando le placente, una per ciascuno, che li nutriranno.",
+    "Il bambino è grande come un seme di sesamo, circa 2 millimetri.": "Ognuno dei due è grande come un seme di sesamo, circa 2 millimetri.",
+    "Il bambino è grande come una lenticchia, circa mezzo centimetro.": "Ognuno dei due è grande come una lenticchia, circa mezzo centimetro.",
+    "Il cuoricino ha iniziato a battere e si abbozzano occhi, orecchie e i bottoncini di braccia e gambe.": "I loro cuoricini hanno iniziato a battere e si abbozzano occhi, orecchie e i bottoncini di braccia e gambe.",
+    "In questa fase l'embrione ha una piccola coda, che poi scomparirà.": "In questa fase ogni embrione ha una piccola coda, che poi scomparirà.",
+    "Il bambino è grande come un mirtillo e il cuoricino batte veloce, più del doppio del vostro.": "Ognuno dei due è grande come un mirtillo e i loro cuoricini battono veloci, più del doppio del vostro.",
+    "Il bambino è grande come un lampone, circa 1,6 cm.": "Ognuno dei due è grande come un lampone, circa 1,6 cm.",
+    "Le dita delle mani e dei piedi cominciano a separarsi e l'embrione fa i primi movimenti, anche se lei non li sente.": "Le dita delle mani e dei piedi cominciano a separarsi e gli embrioni fanno i primi movimenti, anche se lei non li sente.",
+    "Il cuore del bambino batte circa 150 volte al minuto.": "Il cuore di ciascuno batte circa 150 volte al minuto.",
+    "Il bambino è grande come una ciliegia, circa 2,3 cm e un paio di grammi.": "Ognuno dei due è grande come una ciliegia, circa 2,3 cm e un paio di grammi.",
+    "Il cuore del bambino ora ha le sue quattro cavità.": "Il cuore di ciascuno ora ha le sue quattro cavità.",
+    "Il bambino è grande come una fragola, circa 3 cm e 4 grammi.": "Ognuno dei due è grande come una fragola, circa 3 cm e 4 grammi.",
+    "Ora il bambino ha tutti gli organi: da qui in poi devono crescere e maturare.": "Ora ciascuno ha tutti gli organi: da qui in poi devono crescere e maturare.",
+    "Il bambino è grande come un fico, circa 4 cm e 7 grammi.": "Ognuno dei due è grande come un fico, circa 4 cm e 7 grammi.",
+    "Il bambino può già avere il singhiozzo, ma è troppo piccolo perché la mamma lo senta.": "Ciascuno può già avere il singhiozzo, ma è ancora presto perché la mamma lo senta.",
+    "Il bambino è grande come un lime, circa 5,5 cm e 14 grammi.": "Ognuno dei due è grande come un lime, circa 5,5 cm e 14 grammi.",
+    "Ha i primi riflessi e i reni cominciano a lavorare.": "Hanno i primi riflessi e i reni cominciano a lavorare.",
+    "Il bambino è grande come un limone, circa 7 cm e 23 grammi.": "Ognuno dei due è grande come un limone, circa 7 cm e 23 grammi.",
+    "Il bambino riesce già a portarsi il pollice alla bocca.": "Ciascuno riesce già a portarsi il pollice alla bocca.",
+    "Il bambino è grande come una pesca, circa 8,5 cm e 43 grammi.": "Ognuno dei due è grande come una pesca, circa 8,5 cm e 43 grammi.",
+    "Sul corpo compare una peluria sottilissima, la lanugine, che lo tiene al caldo.": "Sul corpo di ciascuno compare una peluria sottilissima, la lanugine, che lo tiene al caldo.",
+    "Il bambino si muove, ma ancora non si sente.": "I bambini si muovono, ma ancora non si sentono.",
+    "Il bambino è grande come una mela, circa 10 cm e 70 grammi.": "Ognuno dei due è grande come una mela, circa 10 cm e 70 grammi.",
+    "Muove gambe e braccia e può percepire la luce attraverso la pancia.": "Muovono gambe e braccia e possono percepire la luce attraverso la pancia.",
+    "Il bambino è grande come un avocado, circa 11,5 cm e 100 grammi.": "Ognuno dei due è grande come un avocado, circa 11,5 cm e 100 grammi.",
+    "Il bambino riesce già a stringere il cordone ombelicale con la mano.": "Ciascuno riesce già a stringere con la mano il proprio cordone ombelicale.",
+    "Il bambino è grande come una pera, circa 13 cm e 140 grammi.": "Ognuno dei due è grande come una pera, circa 13 cm e 140 grammi.",
+    "Sotto la pelle si forma il primo grasso, che lo terrà al caldo dopo la nascita.": "Sotto la pelle di ciascuno si forma il primo grasso, che lo terrà al caldo dopo la nascita.",
+    "Si stanno formando le impronte delle dita, uniche solo sue.": "Si stanno formando le impronte delle dita, uniche per ciascuno.",
+    "Il bambino è grande come un peperone, circa 14 cm e 190 grammi.": "Ognuno dei due è grande come un peperone, circa 14 cm e 190 grammi.",
+    "Il bambino sbadiglia e fa il singhiozzo.": "I bambini sbadigliano e fanno il singhiozzo.",
+    "Parlategli pure. Se non l'avete fatto, prenotate l'ecografia morfologica.": "Parlate pure con loro. Se non l'avete fatto, prenotate l'ecografia morfologica.",
+    "Il bambino è grande come un mango, circa 15 cm e 240 grammi.": "Ognuno dei due è grande come un mango, circa 15 cm e 240 grammi.",
+    "Il bambino ha già dei ritmi: momenti in cui si muove e momenti in cui riposa.": "I bambini hanno già dei ritmi: momenti in cui si muovono e momenti in cui riposano.",
+    "La pelle del bambino è protetta da una cremina bianca (vernice caseosa). Per il mal di schiena: scarpe comode e pause.": "La pelle dei bambini è protetta da una cremina bianca (vernice caseosa). Per il mal di schiena: scarpe comode e pause.",
+    "Il bambino è lungo come una banana, circa 25 cm dalla testa ai piedi, e pesa circa 300 grammi.": "Ognuno dei due è lungo come una banana, circa 25 cm dalla testa ai piedi, e pesa circa 300 grammi.",
+    "Ingoia un po' di liquido amniotico e così allena l'intestino.": "Ingoiano un po' di liquido amniotico e così allenano l'intestino.",
+    "Il bambino è lungo come una carota, circa 27 cm, e pesa circa 360 grammi.": "Ognuno dei due è lungo come una carota, circa 27 cm, e pesa circa 360 grammi.",
+    "Muove braccia e gambe con più forza e le sopracciglia si stanno formando.": "Muovono braccia e gambe con più forza e le sopracciglia si stanno formando.",
+    "Il bambino è lungo come una papaya, circa 28 cm, e pesa circa 430 grammi.": "Ognuno dei due è lungo come una papaya, circa 28 cm, e pesa circa 430 grammi.",
+    "Sente bene il tatto: si tocca il viso, le mani e i piedi.": "Sentono bene il tatto: ognuno si tocca il viso, le mani e i piedi.",
+    "Sente il mondo di fuori ovattato, un po' come sott'acqua.": "Sentono il mondo di fuori ovattato, un po' come sott'acqua.",
+    "Il bambino è grande come un pompelmo, circa 29 cm e mezzo chilo.": "Ognuno dei due è grande come un pompelmo, circa 29 cm e mezzo chilo.",
+    "I movimenti seguono spesso dei ritmi: dopo i pasti o la sera può essere più vivace.": "I movimenti seguono spesso dei ritmi: dopo i pasti o la sera possono essere più vivaci.",
+    "Il bambino sente i rumori forti e può sobbalzare. Bevete spesso durante il giorno.": "I bambini sentono i rumori forti e possono sobbalzare. Bevete spesso durante il giorno.",
+    "Il bambino è lungo come una pannocchia, circa 30 cm, e pesa circa 600 grammi.": "Ognuno dei due è lungo come una pannocchia, circa 30 cm, e pesa circa 600 grammi.",
+    "La pelle del bambino è ancora sottile e un po' trasparente.": "La pelle dei bambini è ancora sottile e un po' trasparente.",
+    "Il bambino è grande come un cavolfiore, circa 34 cm e 660 grammi.": "Ognuno dei due è grande come un cavolfiore, circa 34 cm e 660 grammi.",
+    "Mette su peso, la pelle diventa più liscia e i capelli prendono colore.": "Mettono su peso, la pelle diventa più liscia e i capelli prendono colore.",
+    "Il bambino può reagire alla voce dei genitori muovendosi.": "I bambini possono reagire alla voce dei genitori muovendosi.",
+    "Il bambino è grande come un cespo di lattuga, circa 35 cm e 760 grammi.": "Ognuno dei due è grande come un cespo di lattuga, circa 35 cm e 760 grammi.",
+    "Fa movimenti simili al respiro, per allenare i polmoni, e il cervello cresce in fretta.": "Fanno movimenti simili al respiro, per allenare i polmoni, e il cervello di ciascuno cresce in fretta.",
+    "Il singhiozzo del bambino si sente come piccoli colpetti regolari.": "Il singhiozzo di ciascuno si sente come piccoli colpetti regolari.",
+    "Il bambino è grande come un cavolo cappuccio, circa 36 cm e 875 grammi.": "Ognuno dei due è grande come un cavolo cappuccio, circa 36 cm e 875 grammi.",
+    "Il cervello è molto attivo e il bambino alterna sonno e veglia in modo più regolare.": "Il cervello di ciascuno è molto attivo e alternano sonno e veglia in modo più regolare.",
+    "Nel sonno del bambino compaiono fasi simili alle nostre.": "Nel sonno dei bambini compaiono fasi simili alle nostre.",
+    "Il bambino è grande come una melanzana, circa 37 cm e un chilo.": "Ognuno dei due è grande come una melanzana, circa 37 cm e un chilo.",
+    "Il bambino passa gran parte del tempo dormendo.": "I bambini passano gran parte del tempo dormendo.",
+    "Da ora fate caso ogni giorno ai movimenti: se si muove meno del solito, chiamate l'ospedale.": "Da ora fate caso ogni giorno ai movimenti: se vi sembra che uno dei due si muova meno del solito, chiamate l'ospedale.",
+    "Il bambino è grande come una zucca butternut, circa 38 cm e 1,2 chili.": "Ognuno dei due è grande come una zucca butternut, circa 38 cm e 1,2 chili.",
+    "Il bambino cresce in fretta e i movimenti si sentono forti. Quando riposate, stare sul fianco è spesso più comodo.": "I movimenti si sentono forti. Quando riposate, stare sul fianco è spesso più comodo.",
+    "Il bambino è grande come una verza, circa 40 cm e 1,3 chili.": "Ognuno dei due è grande come una verza, circa 40 cm e 1,3 chili.",
+    "Il bambino distingue la luce dal buio attraverso la pancia.": "I bambini distinguono la luce dal buio attraverso la pancia.",
+    "Il bambino è grande come una noce di cocco, circa 41 cm e 1,5 chili.": "Ognuno dei due è grande come una noce di cocco, circa 41 cm e 1,5 chili.",
+    "Gira la testa da un lato all'altro e i sensi sono tutti attivi.": "Girano la testa da un lato all'altro e i sensi sono tutti attivi.",
+    "Negli ultimi mesi il bambino mette su grasso e diventa sempre più paffuto.": "Negli ultimi mesi i bambini mettono su grasso e diventano sempre più paffuti.",
+    "Il bambino è lungo come un cespo di sedano, circa 42 cm, e pesa circa 1,7 chili.": "Ognuno dei due è lungo come un cespo di sedano, circa 42 cm, e pesa circa 1,7 chili.",
+    "Lo spazio diminuisce, ma il bambino continua a muoversi ogni giorno.": "Lo spazio diminuisce, ma i bambini continuano a muoversi ogni giorno.",
+    "Il bambino è grande come un ananas, circa 44 cm e 1,9 chili.": "Ognuno dei due è grande come un ananas, circa 44 cm e 1,9 chili.",
+    "Le sue difese si rinforzano grazie agli anticorpi che arrivano dalla mamma.": "Le loro difese si rinforzano grazie agli anticorpi che arrivano dalla mamma.",
+    "Il bambino riconosce già la voce della mamma.": "I bambini riconoscono già la voce della mamma.",
+    "Il bambino è grande come un melone, circa 45 cm e 2,1 chili.": "Ognuno dei due è grande come un melone, circa 45 cm e 2,1 chili.",
+    "I polmoni sono quasi maturi e il bambino continua a mettere peso.": "I polmoni sono quasi maturi e i bambini continuano a mettere peso.",
+    "Il bambino è grande come un melone giallo, circa 46 cm e 2,4 chili.": "Ognuno dei due è grande come un melone giallo, circa 46 cm e 2,4 chili.",
+    "Reni e fegato funzionano e il bambino si prepara alla vita di fuori.": "Reni e fegato funzionano e i bambini si preparano alla vita di fuori.",
+    "Fa la pipì più spesso, perché il bambino scende e preme sulla vescica.": "Fa la pipì più spesso, perché i bambini premono sulla vescica.",
+    "Il bambino passa molte ore a dormire, con un ritmo tutto suo.": "I bambini passano molte ore a dormire, ciascuno con un ritmo suo.",
+    "Il bambino è lungo come un mazzo di bietole, circa 47 cm, e pesa circa 2,6 chili.": "Ognuno dei due è lungo come un mazzo di bietole, circa 47 cm, e pesa circa 2,6 chili.",
+    "Quando il bambino scende si respira meglio, ma il bacino si fa sentire di più.": "Quando uno dei due scende si respira meglio, ma il bacino si fa sentire di più.",
+    "Il bambino è grande come una zucca, circa 48 cm e 2,9 chili.": "Ognuno dei due è grande come una zucca, circa 48 cm e 2,8 chili.",
+    "È «a termine»: continua a crescere e a fare scorta di grasso.": "Continuano a crescere e a fare scorta di grasso. Siete nella finestra in cui di solito si fissa la nascita: l'ospedale vi dirà giorno e modo.",
+    "Il bambino si allena: succhia, deglutisce, apre e chiude gli occhi.": "I bambini si allenano: succhiano, deglutiscono, aprono e chiudono gli occhi.",
+    "Il bambino è grande come una piccola anguria, circa 49 cm e 3,1 chili.": "Ognuno dei due è grande come una piccola anguria, circa 49 cm e 3 chili.",
+    "Gli organi sono pronti: il bambino aspetta solo il suo momento.": "Gli organi sono pronti: i bambini aspettano solo il loro momento.",
+    "Il bambino continua a prendere peso. Contrazioni regolari, acque rotte o perdite di sangue: chiamate l'ospedale.": "I bambini continuano a prendere peso. Contrazioni regolari, acque rotte o perdite di sangue: chiamate l'ospedale.",
+    "Il bambino è grande come un'anguria, circa 50 cm e 3,3 chili.": "Ognuno dei due è grande come un'anguria, circa 50 cm. Con i gemelli la nascita di solito è già avvenuta o programmata: se siete ancora in attesa, seguite le indicazioni dell'ospedale.",
+    "Alla nascita il bambino riconoscerà le vostre voci.": "Alla nascita i bambini riconosceranno le vostre voci.",
+    "Il bambino è grande come un'anguria grande, circa 51 cm e 3,4 chili.": "Ognuno dei due è grande come un'anguria grande, circa 51 cm.",
+    "È pronto per conoscervi: ha tutto quello che gli serve.": "Sono pronti per conoscervi: hanno tutto quello che serve.",
+    "Appena nato, il bambino vede meglio a 20-30 cm: proprio la distanza del vostro viso quando lo tenete in braccio.": "Appena nati, i bambini vedono meglio a 20-30 cm: proprio la distanza del vostro viso quando li tenete in braccio.",
+    "Il bambino è ancora grande come un'anguria, circa 51 cm e 3,5 chili: si sta solo prendendo il suo tempo.": "Se siete ancora in attesa, i controlli dell'ospedale sono ravvicinati: chiedete quando vedervi. Ognuno dei due è grande come un'anguria, circa 51 cm.",
+    "Il bambino è grande come un'anguria grande, circa 51 cm e 3,5 chili, ed è pronto per nascere.": "Ognuno dei due è grande come un'anguria grande, circa 51 cm. Se siete ancora in attesa, l'ospedale ha già deciso con voi come procedere: chiedete se avete dubbi.",
+    "Si forma il tubo da cui nasceranno cervello e midollo spinale, e prende forma un cuore piccolissimo.": "In ciascuno si forma il tubo da cui nasceranno cervello e midollo spinale, e prendono forma due cuori piccolissimi.",
+    "Il cuore è uno dei primi organi a formarsi.": "Il cuore è uno dei primi organi a formarsi, in tutti e due.",
+    "Il cervello cresce molto in fretta in queste settimane.": "Il cervello di ciascuno cresce molto in fretta in queste settimane.",
+    "Il feto apre e chiude le mani, e la testa è ancora grande rispetto al corpo.": "I feti aprono e chiudono le mani, e la testa è ancora grande rispetto al corpo.",
+    "All'ecografia il profilo del viso è già riconoscibile.": "All'ecografia il profilo del viso di ciascuno è già riconoscibile.",
+    "Il feto fa smorfie con i muscoli del viso e il corpo ora cresce più in fretta della testa.": "I feti fanno smorfie con i muscoli del viso e il corpo ora cresce più in fretta della testa.",
+    "Le orecchie si stanno formando: presto sentirà i primi suoni.": "Le orecchie si stanno formando: presto sentiranno i primi suoni.",
+    "Il cuore lavora sodo e gli occhi si muovono, anche se le palpebre restano chiuse.": "I cuori lavorano sodo e gli occhi si muovono, anche se le palpebre restano chiuse.",
+    "L'udito si sta sviluppando: inizia a percepire i suoni, come il battito e la voce della mamma.": "L'udito si sta sviluppando: iniziano a percepire i suoni, come il battito e la voce della mamma.",
+    "Apre e chiude gli occhi e i polmoni continuano a prepararsi.": "Aprono e chiudono gli occhi e i polmoni continuano a prepararsi.",
+    "Molti bambini sono già a testa in giù; se non ancora, c'è tempo. Se ne parla al controllo.": "Con due bambini la posizione può cambiare fino alla fine: se ne parla al controllo.",
+    "Gli occhi reagiscono alla luce e si chiudono quando dorme.": "Gli occhi reagiscono alla luce e si chiudono quando dormono.",
+    "Molti bambini si sistemano a testa in giù, pronti per il parto.": "Con due bambini la posizione conta soprattutto per il primo a nascere: se ne parla al controllo.",
+    "Nascere dopo la data presunta capita a tanti bambini.": "Se siete ancora in attesa, i controlli dell'ospedale vi dicono cosa fare.",
+    "Se i farfallii non si sentono ancora è normale, soprattutto al primo figlio.": "Se i farfallii non si sentono ancora è normale, soprattutto alla prima gravidanza.",
+    "Si apre la finestra della curva da carico (OGTT, 24–28 settimane), solo se il medico la prescrive.": "Si apre la finestra della curva da carico (OGTT, 24–28 settimane), solo se il medico la prescrive. Con i gemelli, chiedete al ginecologo se e quando farla.",
+    "Gli occhi iniziano ad aprirsi. Informatevi sul corso preparto del vostro ospedale o consultorio.": "Gli occhi iniziano ad aprirsi. Informatevi sul corso preparto del vostro ospedale o consultorio. Con i gemelli conviene iniziare prima, già intorno alla 24ª settimana: chiedete al consultorio se c'è un corso dedicato.",
+    "Spesso c'è l'ecografia del terzo trimestre. Chiedete al ginecologo della protezione contro il virus RSV.": "Spesso c'è l'ecografia del terzo trimestre. Chiedete al ginecologo della protezione contro il virus RSV. Vale anche per i gemelli: chiedete al ginecologo se vaccinarvi o proteggere i bambini dopo la nascita.",
+    "Le ossa si induriscono, tranne quelle della testa. Iniziate a preparare la borsa per l'ospedale.": "Le ossa si induriscono, tranne quelle della testa. Con i gemelli la nascita può arrivare prima: se non lo avete ancora fatto, preparate la borsa adesso.",
+    "Lo spazio si riduce: i movimenti cambiano, ma non devono diminuire. Chiedete quando fare il tampone per lo streptococco.": "Lo spazio si riduce: i movimenti di ciascuno cambiano, ma non devono diminuire. Chiedete quando fare il tampone per lo streptococco.",
+    "Ultimi controlli prima del termine. Tenete a portata di mano documenti, esami e numeri utili.": "Ultimi controlli prima della nascita. Tenete a portata di mano documenti, esami e numeri utili.",
+    "Pochi bambini nascono proprio quel giorno. Il ginecologo vi dirà quando fare i controlli.": "Con i gemelli è raro arrivare fin qui: di solito la nascita viene pianificata prima. Se siete ancora in attesa, seguite le indicazioni dell'ospedale.",
+    "Oltre la data presunta i controlli diventano più frequenti (tracciato e liquido). Seguite le indicazioni dell'ospedale.": "Se siete ancora in attesa, i controlli sono ravvicinati. Chiamate l'ospedale per sapere quando vedervi.",
+    "Di solito l'ospedale propone di indurre il parto entro questa settimana. Chiedete pure tutto quello che non vi è chiaro.": "Se siete ancora in attesa, l'ospedale avrà già deciso con voi come procedere. Chiedete se avete dubbi.",
+    "Nel corpo matura l'ovulo che potrebbe diventare il vostro bambino.": "Nel corpo matura ciò che potrebbe dare vita ai vostri bambini.",
+    "Se state cercando un bambino, chiedete insieme al medico dell'acido folico: di solito si consiglia di iniziarlo già prima.": "Se state cercando una gravidanza, chiedete insieme al medico dell'acido folico: di solito si consiglia di iniziarlo già prima.",
+    "Un ovulo è pronto a partire: se incontra uno spermatozoo, può iniziare tutto.": "In questi giorni può avvenire il concepimento: quando un ovulo incontra uno spermatozoo, inizia tutto.",
+    "Da questa settimana si parla di feto. Buon momento per chiedere degli esami del primo trimestre.": "Da questa settimana si parla di feti. Buon momento per chiedere degli esami del primo trimestre.",
+    "Fate caso insieme ai suoi movimenti: è un bel momento da condividere.": "Fate caso insieme ai movimenti di tutti e due: è un bel momento da condividere.",
+    "Scegliete insieme la musica da far ascoltare al bambino.": "Scegliete insieme la musica da far ascoltare ai bambini.",
+    "Muscoli e polmoni maturano e la testa cresce per fare spazio al cervello.": "Muscoli e polmoni maturano e la testa di ciascuno cresce per fare spazio al cervello.",
+    "Il cervello cresce molto. Buon momento per scegliere l'ospedale e chiedere se si può visitare.": "Il cervello di ciascuno cresce molto. Buon momento per scegliere l'ospedale e chiedere se si può visitare.",
+    "Porta in tavola verdura, frutta e acqua: fa bene a tutti e due.": "Porta in tavola verdura, frutta e acqua: fa bene a lei e ai bimbi.",
+};
+function testiHomeGemelli(w, voci, news, aiuti) {
+    const override = (TESTI_GEMELLI.plurali && TESTI_GEMELLI.plurali[w]) || {};
+    const conv = s => {
+        if (s == null || s === '') return s;
+        if (override.mappa && override.mappa[s]) return override.mappa[s];
+        return (PLURALI_LUMI[s] != null) ? PLURALI_LUMI[s] : s;
+    };
+    return {
+        voci: (override.voci || voci).map((v, i) => (override.voci ? override.voci[i] : conv(v))),
+        news: override.news !== undefined ? override.news : conv(news),
+        aiuti: (aiuti || []).map(conv)
+    };
+}
+// END PROVVISORIO_LUMI
+
+// --- Gemelli (tappa 1): state.bambini = { numero: 1|2, tipo: 'bicoriali'|'altro', A: {nome}, B: {nome} } — campo nuovo e facoltativo.
+// Se manca (o numero ≠ 2) l'app si comporta come prima, con un solo bambino. Spegnere l'interruttore non cancella nulla.
+function bambini() { return (state.bambini && typeof state.bambini === 'object' && !Array.isArray(state.bambini)) ? state.bambini : null; }
+function gemelliAttivi() { const b = bambini(); return !!b && Number(b.numero) === 2; }
+function tipoGemelli() { const b = bambini(); return b && b.tipo === 'bicoriali' ? 'bicoriali' : 'altro'; }
+function nomeBimbo(k) {
+    const b = bambini();
+    const n = b && b[k] && typeof b[k] === 'object' ? String(b[k].nome || '').trim() : '';
+    return n || ('Bimbo ' + k);
+}
+function dataSettimanaISO(w, g = 0) {   // data approssimativa di «w+g» settimane, dall'ultima mestruazione (DPP − 280 giorni)
+    const d = new Date((state.dueDate || defaultDueDate()) + 'T00:00:00');
+    d.setDate(d.getDate() - 280 + w * 7 + g);
+    return formatDateISO(d);
+}
+const GEMELLI_ESAMI = () => TESTI_GEMELLI.agenda.voci.filter(v => v.tipo === 'fisso');   // solo quelle che si possono aggiungere all'Agenda
 
 function getDefaultState() {
     return {
@@ -1813,12 +2139,20 @@ function switchTab(tab) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function etichettaGiorniAlParto(n, corto) {
+    n = Math.max(0, Math.round(Number(n) || 0));
+    if (n === 1) return '1 giorno al parto';
+    return (corto ? n + ' gg al parto' : n + ' giorni al parto');
+}
 function renderHeader() {
     const stats = getPregnancyStats();
     const who = currentActor === 'L' ? momName() : dadName();
     document.getElementById('header-greeting').textContent = `Ciao, ${who}`;
     document.getElementById('actor-header-pill').textContent = currentActor;
-    document.getElementById('header-subtitle').textContent = `Settimana ${stats.week}+${stats.extraDays} • ${stats.month}° Mese • ${stats.daysLeft}g al parto`;
+    const testa = `Settimana ${stats.week}+${stats.extraDays} • ${stats.month}° Mese • `;
+    const sub = document.getElementById('header-subtitle');
+    sub.textContent = testa + etichettaGiorniAlParto(stats.daysLeft, false);
+    if (sub.scrollWidth > sub.clientWidth + 1 && stats.daysLeft !== 1) sub.textContent = testa + etichettaGiorniAlParto(stats.daysLeft, true);
     ['mamma','agenda','home','checklist','altro'].forEach(t => {
         document.getElementById('nav-' + t)?.classList.toggle('is-active', activeTab === t);
     });
@@ -1888,7 +2222,8 @@ function updateNightButton() {
         else b.innerHTML = `<i class="fa-solid fa-moon mr-1"></i>${on ? 'Luce notturna: accesa' : 'Luce notturna'}`;
     });
 }
-function ppRunning(tipo) { return babyLogs().find(l => l.tipo === tipo && l.inizio && !l.fine) || null; }
+const PP_LATO = { sinistro: 'Seno sinistro', destro: 'Seno destro', biberon: 'Biberon' };
+const PP_PANN = { pipi: 'Pipì', cacca: 'Cacca', entrambi: 'Pipì e cacca' };
 function fmtDur(sec) {
     sec = Math.max(0, Math.round(sec));
     const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s2 = sec % 60;
@@ -1904,13 +2239,38 @@ function fmtAgo(ts) {
     if (min < 60) return `da ${min} min`;
     return `da ${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
 }
-const PP_LATO = { sinistro: 'Seno sinistro', destro: 'Seno destro', biberon: 'Biberon' };
-const PP_PANN = { pipi: 'Pipì', cacca: 'Cacca', entrambi: 'Pipì e cacca' };
+let ppBimbo = 'A';
+let ppNotaBozza = '';
+function ppBimboScelto() { return gemelliAttivi() ? (ppBimbo === 'B' ? 'B' : 'A') : null; }
+function setPpBimbo(k) { ppNotaVal(); ppBimbo = (k === 'B') ? 'B' : 'A'; renderApp(); }
+function ppNotaVal() {
+    const el = document.getElementById('pp-nota');
+    if (el) ppNotaBozza = (el.value || '').trim().slice(0, 200);
+    return ppNotaBozza;
+}
+function ppRunning(tipo, k) {
+    const logs = babyLogs();
+    if (gemelliAttivi()) {
+        const b = k || ppBimboScelto();
+        return logs.find(l => l.tipo === tipo && l.bimbo === b && l.inizio && !l.fine) || null;
+    }
+    return logs.find(l => l.tipo === tipo && l.inizio && !l.fine) || null;
+}
+function ppVoceNuova(extra) {
+    const o = Object.assign({ id: uid(), inizio: Date.now(), actor: currentActor }, extra);
+    const b = ppBimboScelto();
+    if (b) o.bimbo = b;
+    const n = ppNotaVal();
+    if (n) o.nota = n;
+    ppNotaBozza = '';
+    return o;
+}
 function ppStartFeed(lato) {
     if (ppRunning('poppata')) return;
     ppBottleMl = null;
-    babyLogs().unshift({ id: uid(), tipo: 'poppata', lato, inizio: Date.now(), fine: null, durataSec: null, ml: null, actor: currentActor });
-    saveState(`Poppata iniziata (${PP_LATO[lato]})`, 'home');
+    babyLogs().unshift(ppVoceNuova({ tipo: 'poppata', lato, fine: null, durataSec: null, ml: null }));
+    const chi = gemelliAttivi() ? ' · ' + nomeBimbo(ppBimboScelto()) : '';
+    saveState(`Poppata iniziata (${PP_LATO[lato]}${chi})`, 'home');
     renderApp();
 }
 function ppSetMl(v) {
@@ -1930,20 +2290,24 @@ function ppStopFeed() {
         const typed = inp && parseInt(inp.value, 10);
         run.ml = (Number.isFinite(typed) && typed > 0) ? typed : (ppBottleMl || run.ml || null);
     }
+    const n = ppNotaVal();
+    if (n) run.nota = n;
     ppBottleMl = null;
-    saveState(`Poppata: ${PP_LATO[run.lato]}${run.ml ? ' ' + run.ml + ' ml' : ''}, ${Math.max(1, Math.round(run.durataSec / 60))} min`, 'home');
+    const chi = run.bimbo ? ' · ' + nomeBimbo(run.bimbo) : '';
+    saveState(`Poppata: ${PP_LATO[run.lato]}${run.ml ? ' ' + run.ml + ' ml' : ''}, ${Math.max(1, Math.round(run.durataSec / 60))} min${chi}`, 'home');
     renderApp();
     showToast('Poppata salvata');
 }
 function ppDiaper(tipo) {
-    babyLogs().unshift({ id: uid(), tipo: 'pannolino', pannolino: tipo, inizio: Date.now(), actor: currentActor });
-    saveState(`Pannolino: ${PP_PANN[tipo]}`, 'home');
+    babyLogs().unshift(ppVoceNuova({ tipo: 'pannolino', pannolino: tipo }));
+    const chi = gemelliAttivi() ? ' · ' + nomeBimbo(ppBimboScelto()) : '';
+    saveState(`Pannolino: ${PP_PANN[tipo]}${chi}`, 'home');
     renderApp();
     showToast(`Pannolino segnato: ${PP_PANN[tipo]}`);
 }
 function ppStartSleep() {
     if (ppRunning('sonno')) return;
-    babyLogs().unshift({ id: uid(), tipo: 'sonno', inizio: Date.now(), fine: null, actor: currentActor });
+    babyLogs().unshift(ppVoceNuova({ tipo: 'sonno', fine: null }));
     saveState('Sonno iniziato', 'home');
     renderApp();
 }
@@ -1961,9 +2325,17 @@ function ppDelete(id) {
     saveState('Voce post-parto cancellata', 'home');
     renderApp();
 }
-function ppSummary24h() {
+function ppMidnight() {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+}
+function ppLogsDi(k) {
+    return babyLogs().filter(l => !k || l.bimbo === k);
+}
+function ppSummary24h(k) {
     const now = Date.now(), from = now - 86400000;
-    const logs = babyLogs();
+    const logs = k ? ppLogsDi(k) : babyLogs();
     const feeds = logs.filter(l => l.tipo === 'poppata' && l.inizio >= from);
     const diapers = logs.filter(l => l.tipo === 'pannolino' && l.inizio >= from);
     let sleepSec = 0;
@@ -1984,20 +2356,43 @@ function ppSummary24h() {
         sleepSec
     };
 }
-function ppLastFeedText() {
-    const last = babyLogs().filter(l => l.tipo === 'poppata').sort((a, b) => b.inizio - a.inizio)[0];
+function ppSummaryOggi(k) {
+    const from = ppMidnight();
+    const logs = k ? ppLogsDi(k) : babyLogs();
+    return {
+        feeds: logs.filter(l => l.tipo === 'poppata' && l.inizio >= from).length,
+        diapers: logs.filter(l => l.tipo === 'pannolino' && l.inizio >= from).length,
+        sleep: logs.filter(l => l.tipo === 'sonno' && l.inizio >= from).length
+    };
+}
+function ppLastFeedText(k) {
+    const logs = k ? ppLogsDi(k) : babyLogs();
+    const last = logs.filter(l => l.tipo === 'poppata').sort((a, b) => b.inizio - a.inizio)[0];
     if (!last) return 'Nessuna poppata segnata';
     if (!last.fine) return `Poppata in corso (${PP_LATO[last.lato] || ''})`;
     return `Ultima poppata ${fmtAgo(last.inizio)} • ${PP_LATO[last.lato] || ''}${last.ml ? ' ' + last.ml + ' ml' : ''}`;
 }
 function ppTick() {
-    const f = ppRunning('poppata'), sl = ppRunning('sonno');
-    const ft = document.getElementById('pp-feed-timer'); if (ft && f) ft.textContent = fmtDur((Date.now() - f.inizio) / 1000);
-    const st = document.getElementById('pp-sleep-timer'); if (st && sl) st.textContent = fmtDur((Date.now() - sl.inizio) / 1000);
-    const lf = document.getElementById('pp-last-feed'); if (lf) lf.textContent = ppLastFeedText();
+    const keys = gemelliAttivi() ? ['A', 'B'] : [null];
+    keys.forEach(k => {
+        const f = ppRunning('poppata', k || undefined), sl = ppRunning('sonno', k || undefined);
+        const suf = k ? '-' + k : '';
+        const ft = document.getElementById('pp-feed-timer' + suf); if (ft && f) ft.textContent = fmtDur((Date.now() - f.inizio) / 1000);
+        const st = document.getElementById('pp-sleep-timer' + suf); if (st && sl) st.textContent = fmtDur((Date.now() - sl.inizio) / 1000);
+        const lf = document.getElementById('pp-last-feed' + suf); if (lf) lf.textContent = ppLastFeedText(k || undefined);
+    });
+    const lf = document.getElementById('pp-last-feed');
+    if (lf && !gemelliAttivi()) lf.textContent = ppLastFeedText();
+    const ft = document.getElementById('pp-feed-timer');
+    const f = ppRunning('poppata');
+    if (ft && f) ft.textContent = fmtDur((Date.now() - f.inizio) / 1000);
+    const st = document.getElementById('pp-sleep-timer');
+    const sl = ppRunning('sonno');
+    if (st && sl) st.textContent = fmtDur((Date.now() - sl.inizio) / 1000);
 }
 function startPostPartoTicker() { if (!ppTicker) ppTicker = setInterval(ppTick, 1000); }
 function renderPostParto() {
+    if (gemelliAttivi()) return renderPostPartoGemelli();
     const feed = ppRunning('poppata'), sleep = ppRunning('sonno');
     const sm = ppSummary24h();
     const big = 'bubble-btn pp-big rounded-3xl font-extrabold text-base flex flex-col items-center justify-center gap-1';
@@ -2057,6 +2452,101 @@ function renderPostParto() {
             <span class="text-main min-w-0 truncate">${hhmm(l.inizio)} • ${esc(line(l))} <span class="text-muted">• ${esc(who(l.actor))}</span></span>
             <button onclick="ppDelete(${jsArg(l.id)})" class="bubble-btn w-8 h-8 rounded-full glass-surface text-muted shrink-0" title="Cancella"><i class="fa-solid fa-xmark"></i></button>
         </div>`).join('')}</div>` : ''}
+
+        <p class="text-[11px] text-muted leading-relaxed"><i class="fa-solid fa-shield-heart mr-1"></i>I segnali di allarme del neonato sono in Home, nel tasto «Segnali di allarme».</p>
+    </div>`;
+}
+function renderPostPartoGemelli() {
+    const scelto = ppBimboScelto();
+    const feed = ppRunning('poppata'), sleep = ppRunning('sonno');
+    const big = 'bubble-btn pp-big rounded-3xl font-extrabold text-base flex flex-col items-center justify-center gap-1';
+    const hhmm = ts => new Date(ts).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+    const who = a => a === 'L' ? momName() : dadName();
+    const line = l => {
+        const base = l.tipo === 'poppata' ? `🍼 ${PP_LATO[l.lato] || 'Poppata'}${l.ml ? ' • ' + l.ml + ' ml' : ''}${l.fine ? ' • ' + fmtDur(l.durataSec || 0) : ' • in corso'}`
+            : l.tipo === 'pannolino' ? `🧷 Pannolino: ${PP_PANN[l.pannolino] || ''}`
+            : `😴 Sonno${l.fine ? ' • ' + fmtSleep((l.fine - l.inizio) / 1000) : ' • in corso'}`;
+        return base + (l.nota ? ' • ' + l.nota : '');
+    };
+    const chip = k => `<button type="button" id="pp-bimbo-${k}" onclick="setPpBimbo('${k}')" class="bubble-btn px-3 py-2 rounded-2xl text-xs font-bold ${scelto===k?'btn-primary':'glass-surface text-muted'}">${esc(nomeBimbo(k))}</button>`;
+    const oggiBox = k => {
+        const o = ppSummaryOggi(k);
+        return `<div class="pp-oggi p-3 rounded-2xl glass-surface space-y-1 text-xs text-main" data-bimbo="${k}">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-sec">${esc(nomeBimbo(k))}</p>
+            <p id="pp-last-feed-${k}" class="font-extrabold">${esc(ppLastFeedText(k))}</p>
+            <p>Oggi: <strong>${o.feeds} poppate</strong>, <strong>${o.diapers} pannolini</strong></p>
+        </div>`;
+    };
+    const lista = k => {
+        const from = ppMidnight();
+        const items = ppLogsDi(k).slice().sort((a, b) => b.inizio - a.inizio);
+        const oggi = items.filter(l => l.inizio >= from);
+        const resto = items.filter(l => l.inizio < from).slice(0, 6);
+        const righe = [...oggi, ...resto];
+        if (!righe.length) return `<p class="text-[11px] text-muted">Nessuna voce per ${esc(nomeBimbo(k))}.</p>`;
+        return `<div class="space-y-1.5" data-lista="${k}">${righe.map(l => `<div class="p-2.5 rounded-xl glass-surface flex items-center justify-between gap-2 text-xs">
+            <span class="text-main min-w-0 truncate">${hhmm(l.inizio)} • ${esc(line(l))} <span class="text-muted">• ${esc(who(l.actor))}</span></span>
+            <button onclick="ppDelete(${jsArg(l.id)})" class="bubble-btn w-8 h-8 rounded-full glass-surface text-muted shrink-0" title="Cancella"><i class="fa-solid fa-xmark"></i></button>
+        </div>`).join('')}</div>`;
+    };
+    const altroFeed = ['A','B'].filter(k => k !== scelto && ppRunning('poppata', k));
+    return `<div id="postparto-card" class="glass-card p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-sec">Modalità Post-Parto</p>
+                <p class="text-sm font-extrabold text-main">Registro di ${esc(nomeBimbo(scelto))}</p>
+            </div>
+            <button id="pp-night-btn" onclick="toggleNightLight()" class="bubble-btn px-3 py-2 rounded-2xl glass-surface text-[11px] font-bold text-sec shrink-0"><i class="fa-solid fa-moon mr-1"></i>${isNightLight() ? 'Luce notturna: accesa' : 'Luce notturna'}</button>
+        </div>
+        <div id="pp-scelta-bimbo" class="flex gap-2">${chip('A')}${chip('B')}</div>
+        <div id="pp-oggi-due" class="grid grid-cols-2 gap-2">${oggiBox('A')}${oggiBox('B')}</div>
+        ${altroFeed.length ? `<p class="text-[11px] text-muted">Poppata in corso anche per ${esc(nomeBimbo(altroFeed[0]))}.</p>` : ''}
+
+        <div class="space-y-2">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-muted">Poppata</p>
+            ${feed ? `<div class="p-3 rounded-3xl glass-surface space-y-3 text-center">
+                <p class="text-xs text-muted">${esc(PP_LATO[feed.lato] || '')} • ${esc(nomeBimbo(scelto))} • iniziata alle ${hhmm(feed.inizio)}</p>
+                <p id="pp-feed-timer" class="text-4xl font-extrabold text-main tabular-nums">${fmtDur((Date.now() - feed.inizio) / 1000)}</p>
+                ${feed.lato === 'biberon' ? `<div class="grid grid-cols-5 gap-1.5">${PP_ML.map(v => `<button id="pp-ml-${v}" onclick="ppSetMl(${v})" class="bubble-btn h-12 rounded-2xl text-sm font-extrabold ${(ppBottleMl || feed.ml) === v ? 'btn-primary' : 'glass-surface text-main'}">${v}</button>`).join('')}</div>
+                <input id="pp-ml-input" type="number" inputmode="numeric" min="1" max="400" placeholder="Altri ml" value="${(ppBottleMl || feed.ml) && !PP_ML.includes(ppBottleMl || feed.ml) ? (ppBottleMl || feed.ml) : ''}" class="w-full px-4 py-3 glass-input text-base text-center font-bold">` : ''}
+                <button id="pp-feed-stop" onclick="ppStopFeed()" class="${big} w-full btn-primary"><i class="fa-solid fa-stop"></i>Fine poppata</button>
+            </div>` : `<div class="grid grid-cols-3 gap-2">
+                <button id="pp-feed-sx" onclick="ppStartFeed('sinistro')" class="${big} glass-surface text-main"><span class="text-2xl">◀︎</span>Sinistro</button>
+                <button id="pp-feed-dx" onclick="ppStartFeed('destro')" class="${big} glass-surface text-main"><span class="text-2xl">▶︎</span>Destro</button>
+                <button id="pp-feed-bib" onclick="ppStartFeed('biberon')" class="${big} glass-surface text-main"><span class="text-2xl">🍼</span>Biberon</button>
+            </div>`}
+        </div>
+
+        <div class="space-y-2">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-muted">Pannolino</p>
+            <div class="grid grid-cols-3 gap-2">
+                <button id="pp-diaper-pipi" onclick="ppDiaper('pipi')" class="${big} glass-surface text-main"><span class="text-2xl">💧</span>Pipì</button>
+                <button id="pp-diaper-cacca" onclick="ppDiaper('cacca')" class="${big} glass-surface text-main"><span class="text-2xl">💩</span>Cacca</button>
+                <button id="pp-diaper-entrambi" onclick="ppDiaper('entrambi')" class="${big} glass-surface text-main"><span class="text-2xl">💧💩</span>Entrambi</button>
+            </div>
+        </div>
+
+        <div class="space-y-2">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-muted">Nota (facoltativa)</label>
+            <input id="pp-nota" type="text" maxlength="200" placeholder="Una riga, se serve" value="${esc(ppNotaBozza)}" class="w-full px-4 py-2.5 glass-input text-sm">
+        </div>
+
+        <div class="space-y-2">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-muted">Sonno</p>
+            ${sleep ? `<button id="pp-sleep-stop" onclick="ppStopSleep()" class="${big} w-full btn-primary"><span>Si è svegliato</span><span class="text-xs font-bold opacity-80">dorme da <span id="pp-sleep-timer">${fmtDur((Date.now() - sleep.inizio) / 1000)}</span></span></button>`
+                : `<button id="pp-sleep-start" onclick="ppStartSleep()" class="${big} w-full glass-surface text-main"><span class="text-2xl">😴</span>Inizio sonno</button>`}
+        </div>
+
+        <div class="space-y-3">
+            <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-sec mb-1.5">${esc(nomeBimbo('A'))}</p>
+                ${lista('A')}
+            </div>
+            <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-sec mb-1.5">${esc(nomeBimbo('B'))}</p>
+                ${lista('B')}
+            </div>
+        </div>
 
         <p class="text-[11px] text-muted leading-relaxed"><i class="fa-solid fa-shield-heart mr-1"></i>I segnali di allarme del neonato sono in Home, nel tasto «Segnali di allarme».</p>
     </div>`;
@@ -2373,7 +2863,7 @@ const FRASI = [
     'Godetevi questi giorni: un giorno vi mancheranno.',
     'Tenersi per mano è il modo più semplice di dire «ci sono».',
     'La felicità oggi può stare in una cosa piccola: cercatela.',
-    'Avete tutto quello che serve: l\'uno l\'altra.',
+    'Avete tutto quello che serve: avete l\'un l\'altra.',
     'Ogni domanda è legittima: chiedere è prendersi cura.',
     'La fiducia si costruisce un giorno alla volta, anche quella in voi stessi.',
     'Oggi fate una cosa solo per voi due.',
@@ -2389,7 +2879,7 @@ const FRASI = [
     'Ogni giorno che vivete insieme è un ricordo da custodire.',
     'C\'è tanta forza nella dolcezza.',
     'Fermatevi un momento: sentite quanta vita c\'è in casa.',
-    'Il futuro ha già un nome: quello che sceglierete insieme.',
+    'Presto il futuro avrà un nome: quello che sceglierete insieme.',
     'Prepararsi a diventare genitori è anche imparare a volersi più bene.',
     'Oggi lasciate fuori dalla porta le preoccupazioni, almeno per un po\'.',
     'Un bambino arriva e insegna a tutti a guardare il mondo con occhi nuovi.',
@@ -2402,7 +2892,24 @@ function indiceFrase(d = new Date()) {
     const giorni = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 86400000);
     return ((giorni % FRASI.length) + FRASI.length) % FRASI.length;
 }
-function fraseDelGiorno(d = new Date()) { return FRASI[indiceFrase(d)]; }
+const FRASI_GEMELLI = {
+    "Siete già una famiglia: manca solo una persona al tavolo.": "Siete già una famiglia: mancano solo due persone al tavolo.",
+    "Un piccolo cuore batte al ritmo del vostro amore.": "Due piccoli cuori battono al ritmo del vostro amore.",
+    "Riposare è un modo di prendersi cura di tre persone insieme.": "Riposare è un modo di prendersi cura di quattro persone insieme.",
+    "Il vostro bambino sta imparando la vostra voce: usatela con dolcezza.": "I vostri bambini stanno imparando la vostra voce: usatela con dolcezza.",
+    "Siete la squadra migliore che questo bambino potesse trovare.": "Siete la squadra migliore che questi bambini potessero trovare.",
+    "Ogni calcetto è un «ci sono anch'io».": "Ogni calcetto è un «ci siamo anche noi, per tutti e due».",
+    "Oggi rallentate: anche il bambino ama la calma.": "Oggi rallentate: anche i bambini amano la calma.",
+    "L'attesa è il primo regalo che fate al vostro bambino.": "L'attesa è il primo regalo che fate ai vostri bambini.",
+    "C'è un piccolo miracolo che cresce mentre dormite.": "Ci sono due piccoli miracoli che crescono mentre dormite.",
+    "Il bambino non ha bisogno di una casa perfetta, ma di braccia felici.": "I bambini non hanno bisogno di una casa perfetta, ma di braccia felici.",
+    "Siete il primo mondo che il vostro bambino conoscerà.": "Siete il primo mondo che i vostri bambini conosceranno.",
+    "Ogni nuovo giorno porta il vostro bambino un po' più vicino.": "Ogni nuovo giorno porta i vostri bambini un po' più vicini.",
+    "Il vostro bambino è fortunato ad avervi, già da adesso.": "I vostri bambini sono fortunati ad avervi, già da adesso.",
+    "Un bambino arriva e insegna a tutti a guardare il mondo con occhi nuovi.": "I bambini arrivano e insegnano a tutti a guardare il mondo con occhi nuovi."
+};
+function fraseGemelli(f) { return (gemelliAttivi() && FRASI_GEMELLI[f]) ? FRASI_GEMELLI[f] : f; }
+function fraseDelGiorno(d = new Date()) { return fraseGemelli(FRASI[indiceFrase(d)]); }
 function renderFraseDelGiorno() {
     return `<div id="frase-giorno" class="glass-card p-5 text-center space-y-2">
         <p class="text-[11px] font-bold uppercase tracking-wider text-sec"><i class="fa-solid fa-quote-left mr-1"></i>Frase del giorno</p>
@@ -2758,9 +3265,9 @@ const FRUTTI_COLORI = { seme: ['#d8b48a', '#a97c55'], sesamo: ['#f7ead0', '#dcc3
     avocado: ['#eef0b8', '#c8d58a'], banana: ['#fbe7a2', '#ecc064'], pannocchia: ['#f9de86', '#e9b955'], cavolfiore: ['#fbf4e0', '#e6d6b0'],
     ananas: ['#f8d48a', '#e2a457'], anguria: ['#b9d9a4', '#6f9e62'] };
 let fruttoSeq = 0;
-function fruttoSvg(k, cm) {
+function fruttoSvg(k, cm, maxPx) {
     const u = 'f' + (++fruttoSeq);
-    const px = fruttoPx(cm);
+    const px = Math.min(fruttoPx(cm), maxPx || 1e9);
     const [c1, c2] = FRUTTI_COLORI[k] || FRUTTI_COLORI.mirtillo;
     return `<svg class="nb-frutto" data-frutto="${k}" width="${px}" height="${px}" viewBox="0 0 120 120" role="img" aria-label="Illustrazione del frutto della settimana" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -2779,9 +3286,46 @@ function fruttoSettimana(w) {
 }
 
 // Pannelli che si aprono al tocco (chiusi all'avvio; restano come li lasci mentre usi l'app)
-const homeAperti = { sapere: false, allarme: false, calendario: false };
-const PANNELLI = { sapere: 'avvertenze-settimana', allarme: 'avvertenze-allarme', calendario: 'folico-calendario' };
-const TASTI = { sapere: 'sapere-btn', allarme: 'allarmi-btn', calendario: 'folico-freccia' };
+const homeAperti = { sapere: false, allarme: false, calendario: false, gemelli: false };
+const PANNELLI = { sapere: 'avvertenze-settimana', allarme: 'avvertenze-allarme', calendario: 'folico-calendario', gemelli: 'gemelli-sapere' };
+const TASTI = { sapere: 'sapere-btn', allarme: 'allarmi-btn', calendario: 'folico-freccia', gemelli: 'gemelli-btn' };
+
+function renderGemelliSapere() {
+    if (!gemelliAttivi()) return '';
+    const T = TESTI_GEMELLI.sapere, bic = tipoGemelli() === 'bicoriali';
+    const sez = T.sezioni.filter(s => bic || !s.bic).map(s => `<div class="gem-sezione space-y-1">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sec">${esc(s.t)}</p>
+        ${(s.p || []).map(x => `<p class="text-sm text-main leading-relaxed">${esc(x)}</p>`).join('')}
+        ${s.li ? `<div class="space-y-1.5">${s.li.map(x => `<div class="nb-voce gem-voce"><span class="nb-punto" style="background:var(--nb-salvia)"></span><p class="text-sm text-main leading-relaxed">${esc(x)}</p></div>`).join('')}</div>` : ''}
+    </div>`).join('');
+    return `<div id="gemelli-blocco" class="mt-2">
+        <button type="button" id="gemelli-btn" class="nb-tasto-discreto" ${tasto('gemelli')}><i class="fa-solid fa-people-group"></i>${esc(T.bottone)}<i class="fa-solid fa-chevron-down nb-giro"></i></button>
+        <div id="gemelli-sapere" ${pannello('gemelli')}>
+            <div class="mt-2 p-3 rounded-2xl glass-surface space-y-3">
+                <p class="text-xs font-extrabold text-main">${esc(T.titolo)}</p>
+                <p class="text-sm text-main leading-relaxed">${esc(bic ? T.introBic : T.introAltro)}</p>
+                ${bic ? '' : `<p class="text-sm text-main leading-relaxed">${esc(TESTI_GEMELLI.tipoGemelli)}</p>`}
+                ${sez}
+                <p class="text-[11px] text-muted italic leading-relaxed">${esc(T.chiusura)}</p>
+                <div class="gem-fonti space-y-1.5 pt-1">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-sec">${esc(T.fontiTitolo)}</p>
+                    ${T.fontiGruppi.map(g => `<p class="text-[10px] font-bold text-muted pt-1">${esc(g.g)}</p>` + g.fonti.map(f => `<a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer" class="gem-fonte block text-[11px] text-sec underline leading-snug">${esc(f.n)}</a>`).join('')).join('')}
+                </div>
+            </div>
+        </div>
+    </div>`;
+}
+// Punti per gemelli dentro il pannello «Da sapere» (i testi sono di Lumi; le righe sui segnali restano quelle di sempre)
+function renderGemelliDaSapere() {
+    if (!gemelliAttivi()) return '';
+    const bic = tipoGemelli() === 'bicoriali';
+    return `<div id="gemelli-da-sapere" class="space-y-1.5 pb-1">${TESTI_GEMELLI.daSapere.filter(v => bic || !v.bic).map(v => `<div class="nb-voce gem-da-sapere"><span class="nb-punto" style="background:var(--nb-salvia)"></span><p class="text-sm text-main leading-relaxed">${esc(v.x)}</p></div>`).join('')}</div>`;
+}
+function renderGemelliChip(settimana) {
+    if (!gemelliAttivi()) return '';
+    return `<div id="gemelli-chip" class="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-sec"><i class="fa-solid fa-people-group"></i><span>${esc(nomeBimbo('A'))} e ${esc(nomeBimbo('B'))}</span></div>`
+        + (settimana >= 28 ? `<p id="gemelli-crescita-nota" class="text-[11px] text-muted text-center leading-relaxed">${esc(TESTI_GEMELLI.crescitaNota)}</p>` : '');
+}
 function apriChiudi(k, forza) {
     homeAperti[k] = forza === undefined ? !homeAperti[k] : !!forza;
     const p = document.getElementById(PANNELLI[k]), t = document.getElementById(TASTI[k]);
@@ -2876,6 +3420,68 @@ function renderFolicoCard() {
     </div>`;
 }
 
+function pesoFruttoGemelli(w, peso) {
+    if (w === 37) return '2,8 kg';
+    if (w === 38) return '3 kg';
+    if (w >= 39 && w <= 42) return '';
+    return peso;
+}
+function renderFruttiGemelli(fr, shownWeek, conto) {
+    const peso = pesoFruttoGemelli(shownWeek, fr.peso);
+    const card = (k) => `<div class="gem-frutto flex flex-col items-center justify-end text-center min-w-0" data-bimbo="${k}">
+            <div class="flex items-center justify-center rounded-full" style="width:124px;min-height:124px;background:radial-gradient(circle, var(--nb-tenue) 0%, transparent 68%)">${fruttoSvg(fr.k, fr.cm, 100)}</div>
+            <p class="gem-frutto-nome text-[11px] font-semibold text-sec mt-1 truncate max-w-full px-1">${esc(nomeBimbo(k))}</p>
+            <p class="text-[11px] text-muted">Grande come</p>
+            <p class="frutto-nome text-sm font-bold text-main leading-snug">${esc(fr.nome)}</p>
+            ${fr.misura ? `<p class="frutto-misura text-[11px] text-muted">circa ${esc(fr.misura)}${peso ? ' • ' + esc(peso) : ''}</p>` : ''}
+        </div>`;
+    const notaC = shownWeek >= 32 ? `<p id="gemelli-crescita-nota" class="text-[11px] text-muted text-center leading-relaxed">${esc(TESTI_GEMELLI.crescitaNota)}</p>` : '';
+    const notaP = (shownWeek >= 37 && shownWeek <= 42) ? `<p id="gemelli-peso-nota" class="text-[11px] text-muted text-center leading-relaxed">Con due bambini il parto di solito avviene prima della data presunta: i grammi sono una media, non un traguardo.</p>` : '';
+    return `<div id="frutti-gemelli" class="grid grid-cols-2 gap-2 items-end">${card('A')}${card('B')}</div>
+            <div id="countdown" class="text-center space-y-1">${conto}</div>${notaC}${notaP}`;
+}
+function renderBloccoFruttoHome(fr, shownWeek, conto) {
+    if (gemelliAttivi()) return renderFruttiGemelli(fr, shownWeek, conto);
+    return `${renderGemelliChip(shownWeek)}
+            <div class="grid grid-cols-2 items-center gap-2">
+                <div id="frutto-settimana" class="flex flex-col items-center justify-end text-center" style="min-height:170px">
+                    <div class="flex-1 flex items-center justify-center rounded-full" style="width:156px;min-height:156px;background:radial-gradient(circle, var(--nb-tenue) 0%, transparent 68%)">${fruttoSvg(fr.k, fr.cm)}</div>
+                    <p class="text-[11px] text-muted mt-1">Grande come</p>
+                    <p id="frutto-nome" class="text-sm font-bold text-main leading-snug">${esc(fr.nome)}</p>
+                    ${fr.misura ? `<p id="frutto-misura" class="text-[11px] text-muted">circa ${esc(fr.misura)}${fr.peso ? ' • ' + esc(fr.peso) : ''}</p>` : ''}
+                </div>
+                <div id="countdown" class="text-center space-y-1">${conto}</div>
+            </div>`;
+}
+function renderFinestraPartoGemelli() {
+    if (!gemelliAttivi() || tipoGemelli() !== 'bicoriali') return '';
+    const t = TESTI_GEMELLI.finestraParto || '';
+    if (!t) return '';
+    return `<button type="button" id="gemelli-finestra-parto" class="gem-finestra-parto text-left w-full text-[11px] text-muted leading-relaxed" onclick="apriGemelliSapere()">${esc(t)} <span class="underline text-sec">Gemelli: cosa sapere</span></button>`;
+}
+function apriGemelliSapere() {
+    homeAperti.gemelli = true;
+    switchTab('home');
+    setTimeout(() => document.getElementById('gemelli-blocco')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+}
+function testiKicksGemelli() {
+    if (!gemelliAttivi()) return { titolo: 'Promemoria movimenti del bambino', testo: 'Dalla 28ª settimana fate caso ogni giorno ai movimenti del bambino. Se si muove meno del solito, chiamate subito l\'ospedale o il pronto soccorso ostetrico.' };
+    return { titolo: 'Promemoria movimenti dei bambini', testo: 'Dalla 28ª settimana fate caso ogni giorno ai movimenti dei bambini. Se vi sembra che uno dei due si muova meno del solito, chiamate subito l\'ospedale o il pronto soccorso ostetrico.' };
+}
+function setNomePer(id, k) {
+    if (!gemelliAttivi()) return;
+    const n = (state.names || []).find(x => String(x.id) === String(id));
+    if (!n) return;
+    n.perBambino = (n.perBambino === k) ? null : k;
+    saveState();
+    renderApp();
+}
+function nomePerHtml(n) {
+    if (!gemelliAttivi()) return '';
+    const btn = k => `<button type="button" class="nome-per bubble-btn px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${n.perBambino===k?'btn-primary':'glass-surface text-muted'}" data-per="${k}" onclick="setNomePer('${esc(String(n.id))}','${k}')">Per ${esc(nomeBimbo(k))}</button>`;
+    return `<div class="nome-per-scelta flex flex-wrap items-center gap-1 mt-1.5"><span class="text-[10px] text-muted">scegli per A o B</span>${btn('A')}${btn('B')}</div>`;
+}
+
 function renderHome() {
     const stats = getPregnancyStats();
     const shownWeek = viewWeekOffset !== null ? viewWeekOffset : stats.week;
@@ -2891,6 +3497,7 @@ function renderHome() {
         .sort((a,b) => ((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||'')))[0];
     const fr = fruttoSettimana(shownWeek);
     const tw = settimana(shownWeek);
+    const homeTesti = gemelliAttivi() ? testiHomeGemelli(shownWeek, tw.voci, info.news, tw.aiuti) : { voci: tw.voci, news: info.news, aiuti: tw.aiuti };
     const giorni = stats.daysLeft;
     const conto = giorni > 0
         ? `<p class="text-xs text-muted">${giorni === 1 ? 'manca' : 'mancano'}</p>
@@ -2912,15 +3519,7 @@ function renderHome() {
                     <button onclick="shiftWeek(1)" aria-label="Settimana dopo" class="bubble-btn w-8 h-8 rounded-full glass-surface text-main flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
                 </div>
             </div>
-            <div class="grid grid-cols-2 items-center gap-2">
-                <div id="frutto-settimana" class="flex flex-col items-center justify-end text-center" style="min-height:170px">
-                    <div class="flex-1 flex items-center justify-center rounded-full" style="width:156px;min-height:156px;background:radial-gradient(circle, var(--nb-tenue) 0%, transparent 68%)">${fruttoSvg(fr.k, fr.cm)}</div>
-                    <p class="text-[11px] text-muted mt-1">Grande come</p>
-                    <p id="frutto-nome" class="text-sm font-bold text-main leading-snug">${esc(fr.nome)}</p>
-                    ${fr.misura ? `<p id="frutto-misura" class="text-[11px] text-muted">circa ${esc(fr.misura)}${fr.peso ? ' • ' + esc(fr.peso) : ''}</p>` : ''}
-                </div>
-                <div id="countdown" class="text-center space-y-1">${conto}</div>
-            </div>
+            ${renderBloccoFruttoHome(fr, shownWeek, conto)}
             <div class="space-y-1.5">
                 <div class="flex justify-between text-[11px] font-semibold">
                     <span class="text-sec">Il vostro viaggio: ${stats.pct}%</span>
@@ -2930,19 +3529,21 @@ function renderHome() {
                     <div class="h-full rounded-full btn-primary transition-all duration-700" style="width:${stats.pct}%"></div>
                 </div>
             </div>
-            <div id="week-news" class="p-3.5 rounded-2xl glass-surface space-y-2.5">
+            ${renderFinestraPartoGemelli()}<div id="week-news" class="p-3.5 rounded-2xl glass-surface space-y-2.5">
                 <p class="text-[11px] font-bold uppercase tracking-wider text-sec"><i class="fa-regular fa-star mr-1"></i>Novità della settimana ${shownWeek}</p>
-                ${tw.voci.map((v, i) => `<div class="nb-voce" data-voce="${i}"><span class="nb-punto" style="background:${['var(--nb-pesca)', 'var(--nb-rosa)', 'var(--nb-salvia)', 'var(--nb-pesca)'][i] || 'var(--nb-rosa)'}"></span><p class="text-sm text-main leading-relaxed">${esc(v)}</p></div>`).join('')}
-                ${info.news ? `<div class="nb-voce" data-voce="pratica"><span class="nb-punto" style="background:var(--nb-salvia)"></span><p class="text-sm text-main leading-relaxed">${esc(info.news)}</p></div>` : ''}
+                ${homeTesti.voci.map((v, i) => `<div class="nb-voce" data-voce="${i}"><span class="nb-punto" style="background:${['var(--nb-pesca)', 'var(--nb-rosa)', 'var(--nb-salvia)', 'var(--nb-pesca)'][i] || 'var(--nb-rosa)'}"></span><p class="text-sm text-main leading-relaxed">${esc(v)}</p></div>`).join('')}
+                ${homeTesti.news ? `<div class="nb-voce" data-voce="pratica"><span class="nb-punto" style="background:var(--nb-salvia)"></span><p class="text-sm text-main leading-relaxed">${esc(homeTesti.news)}</p></div>` : ''}
             </div>
             <div>
                 <button type="button" id="sapere-btn" class="nb-tasto-discreto" ${tasto('sapere')}><i class="fa-solid fa-circle-info"></i>Da sapere<i class="fa-solid fa-chevron-down nb-giro"></i></button>
                 <div id="avvertenze-settimana" ${pannello('sapere')}>
                     <div class="mt-2 p-3 rounded-2xl glass-surface space-y-2">
+                        ${renderGemelliDaSapere()}
                         <p id="week-news-alarm" class="text-[11px] text-rose-300 font-semibold leading-relaxed"><i class="fa-solid fa-triangle-exclamation mr-1"></i>In qualsiasi settimana, per perdite di sangue, dolore forte alla pancia, febbre o mal di testa forte con disturbi alla vista, chiamate subito il ginecologo o l'ospedale.</p>
                         <p id="fans-line" class="text-xs text-muted leading-relaxed"><i class="fa-solid fa-pills mr-1"></i>Niente FANS (ibuprofene e simili) senza il parere del medico.</p>
                     </div>
                 </div>
+                ${renderGemelliSapere()}
             </div>
         </div>
 
@@ -2952,7 +3553,7 @@ function renderHome() {
                 <span class="w-8 h-8 rounded-xl btn-primary flex items-center justify-center text-xs"><i class="fa-solid fa-hand-holding-heart"></i></span>
                 <div><h3 class="text-sm font-bold text-main">Come puoi aiutarla?</h3><p class="text-[11px] text-muted">Settimana ${shownWeek} • piccoli gesti per ${esc(momName())}</p></div>
             </div>
-            ${tw.aiuti.map(a => `<div class="nb-voce nb-aiuto"><span class="nb-punto" style="background:var(--nb-salvia)"></span><p class="text-sm text-main leading-relaxed">${esc(a)}</p></div>`).join('')}
+            ${(homeTesti.aiuti || tw.aiuti).map(a => `<div class="nb-voce nb-aiuto"><span class="nb-punto" style="background:var(--nb-salvia)"></span><p class="text-sm text-main leading-relaxed">${esc(a)}</p></div>`).join('')}
         </div>
 
         ${renderFraseDelGiorno()}
@@ -2962,8 +3563,8 @@ function renderHome() {
         ${stats.week >= 28 ? `
         <!-- Lumi 8: movimenti fetali -->
         <div id="kicks-card" class="glass-card p-4 space-y-1.5">
-            <p class="text-sm font-bold text-main"><i class="fa-solid fa-shoe-prints text-fuchsia-400 mr-1.5"></i>Promemoria movimenti del bambino</p>
-            <p class="text-xs text-muted">Dalla 28ª settimana fate caso ogni giorno ai movimenti del bambino. Se si muove meno del solito, chiamate subito l'ospedale o il pronto soccorso ostetrico.</p>
+            <p class="text-sm font-bold text-main"><i class="fa-solid fa-shoe-prints text-fuchsia-400 mr-1.5"></i>${esc(testiKicksGemelli().titolo)}</p>
+            <p class="text-xs text-muted">${esc(testiKicksGemelli().testo)}</p>
             ${confirmLineHtml()}
         </div>` : ''}
 
@@ -2990,7 +3591,7 @@ function renderHome() {
                 ${renderAlarmCard()}
                 <div class="glass-card p-4 space-y-1.5 border border-rose-500/40">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-rose-300">Dopo la nascita</p>
-                    <p id="pp-safety-note" class="text-[11px] text-muted leading-relaxed"><i class="fa-solid fa-user-doctor mr-1"></i>Se il neonato ha febbre (38 °C o più), non mangia, è molto sonnolento o bagna pochi pannolini, chiamate subito il pediatra; se fa fatica a respirare, diventa bluastro o non si sveglia, chiamate il 112. Per dubbi su poppate e sonno sentite il pediatra o l'ostetrica.</p>
+                    <p id="pp-safety-note" class="text-[11px] text-muted leading-relaxed"><i class="fa-solid fa-user-doctor mr-1"></i>${gemelliAttivi() ? 'Se uno dei neonati ha febbre (38 °C o più), non mangia, è molto sonnolento o bagna pochi pannolini, chiamate subito il pediatra; se fa fatica a respirare, diventa bluastro o non si sveglia, chiamate il 112. Per dubbi su poppate e sonno sentite il pediatra o l\'ostetrica.' : 'Se il neonato ha febbre (38 °C o più), non mangia, è molto sonnolento o bagna pochi pannolini, chiamate subito il pediatra; se fa fatica a respirare, diventa bluastro o non si sveglia, chiamate il 112. Per dubbi su poppate e sonno sentite il pediatra o l\'ostetrica.'}</p>
                 </div>
             </div>
         </div>
@@ -3040,6 +3641,26 @@ const BORSA_CONSIGLIATI = {
     papa: ['Cambio', 'Spazzolino', 'Snack', 'Monete o carta per parcheggio e macchinette', 'Power bank', 'Felpa (in sala parto fa caldo, in attesa freddo)', 'Piano del parto stampato'],
     documenti: ['Carta d\'identità di entrambi', 'Tessera sanitaria e codice fiscale di entrambi', 'Cartella della gravidanza con esami ed ecografie', 'Gruppo sanguigno', 'Referto del tampone streptococco', 'Esami dell\'ultimo mese', 'Visita anestesiologica e consenso per l\'epidurale', 'Eventuali esenzioni']
 };
+function borsaNota() {
+    return gemelliAttivi()
+        ? 'Con i gemelli conviene preparare la borsa già intorno alla 30ª settimana. Il kit preciso lo dà l\'ospedale scelto: controllatelo.'
+        : BORSA_CONSIGLIATI_NOTA;
+}
+function borsaConsigliati() {
+    if (!gemelliAttivi()) return BORSA_CONSIGLIATI;
+    const b = { ...BORSA_CONSIGLIATI, bebe: BORSA_CONSIGLIATI.bebe.slice() };
+    const map = {
+        '4 body (taglia 50-56)': '8 body (taglia 50-56)',
+        '4 tutine (taglia 50-56)': '8 tutine (taglia 50-56)',
+        'Cappellino': '2 cappellini',
+        'Calzine': '2 paia di calzine',
+        'Copertina': '2 copertine',
+        "Completo per l'uscita": "2 completi per l'uscita",
+        'Ovetto omologato già montato in auto': '2 ovetti omologati già montati in auto'
+    };
+    b.bebe = b.bebe.map(x => map[x] || x);
+    return b;
+}
 function addSuggestedBorsa(group, text) {
     if (!Array.isArray(state.checklists[group])) state.checklists[group] = [];
     const list = state.checklists[group];
@@ -3053,7 +3674,7 @@ function addAllSuggestedBorsa(group) {
     const list = state.checklists[group];
     const have = new Set(list.map(i => String(i.text || '').trim().toLowerCase()));
     let n = 0;
-    (BORSA_CONSIGLIATI[group] || []).forEach(t => { if (!have.has(t.toLowerCase())) { list.push({ id: uid(), text: t, done: false, actor: currentActor }); n++; } });
+    (borsaConsigliati()[group] || []).forEach(t => { if (!have.has(t.toLowerCase())) { list.push({ id: uid(), text: t, done: false, actor: currentActor }); n++; } });
     if (n) saveState(`Aggiunte ${n} voci consigliate in borsa`, 'checklist', 'borsa');
     renderApp();
 }
@@ -3079,13 +3700,18 @@ function isHighBp(bp) {
 }
 function jsArg(v) { return esc(JSON.stringify(String(v ?? ''))); }  // testo sicuro dentro onclick="..." (anche con apostrofi)
 function confirmLineHtml() { return `<p class="text-[11px] text-muted italic pt-1"><i class="fa-solid fa-user-doctor mr-1"></i>${CONFIRM_LINE}</p>`; }
+function segniAllarme() {
+    if (!gemelliAttivi()) return ALARM_SIGNS;
+    return ALARM_SIGNS.map(a => a === 'Dalla 28ª settimana: il bambino si muove meno del solito'
+        ? 'Dalla 28ª settimana: se vi sembra che uno dei due si muova meno del solito' : a);
+}
 function renderAlarmCard() {
     return `<div id="alarm-card" class="glass-card p-5 space-y-3 border border-rose-500/40">
         <div class="flex items-center gap-2.5">
             <span class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-triangle-exclamation"></i></span>
             <h3 class="text-sm font-extrabold text-main">Segnali d'allarme: chiama subito</h3>
         </div>
-        <ul class="space-y-1.5">${ALARM_SIGNS.map(a => `<li class="text-xs text-main flex items-start gap-2"><i class="fa-solid fa-circle-exclamation text-rose-400 mt-0.5 text-[10px]"></i><span>${esc(a)}</span></li>`).join('')}</ul>
+        <ul class="space-y-1.5">${segniAllarme().map(a => `<li class="text-xs text-main flex items-start gap-2"><i class="fa-solid fa-circle-exclamation text-rose-400 mt-0.5 text-[10px]"></i><span>${esc(a)}</span></li>`).join('')}</ul>
         <p class="text-xs text-muted">In questi casi chiamate subito il 112 o andate al pronto soccorso ostetrico.</p>
         <div class="grid grid-cols-2 gap-2">
             <a href="tel:112" class="bubble-btn py-2.5 rounded-2xl bg-rose-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5"><i class="fa-solid fa-phone"></i> Chiama 112</a>
@@ -3129,7 +3755,8 @@ function renderMamma() {
             <div class="flex flex-wrap gap-1.5">
                 ${SERIOUS_SYMPTOM_TAGS.map(s => {
                     const active = selectedSymptoms.includes(s);
-                    return `<button type="button" onclick="toggleSymptomTag(${jsArg(s)})" class="bubble-btn px-3 py-1.5 rounded-full text-xs font-bold border ${active ? 'bg-rose-600 text-white border-rose-400' : 'glass-surface text-rose-300 border-rose-500/40'}">${esc(s)}</button>`;
+                    const lab = (gemelliAttivi() && s === 'Si muove meno') ? 'Uno dei due si muove meno' : s;
+                    return `<button type="button" onclick="toggleSymptomTag(${jsArg(s)})" class="bubble-btn px-3 py-1.5 rounded-full text-xs font-bold border ${active ? 'bg-rose-600 text-white border-rose-400' : 'glass-surface text-rose-300 border-rose-500/40'}">${esc(lab)}</button>`;
                 }).join('')}
             </div>
             ${seriousSelected.length ? `<div id="serious-symptom-alert" class="p-3 rounded-2xl bg-rose-500/20 border border-rose-500/50 space-y-2">
@@ -3147,6 +3774,7 @@ function renderMamma() {
         <!-- Peso & Pressione -->
         <div class="glass-card p-5 space-y-3">
             <h3 class="text-sm font-extrabold text-main">Peso & Pressione</h3>
+            ${gemelliAttivi() ? `<p id="mamma-iom-nota" class="text-[11px] text-muted leading-relaxed">Il peso da prendere è personale. Con i gemelli le società scientifiche (IOM 2009) indicano, in modo orientativo, circa 17–25 kg se si parte da un peso nella norma, 14–23 kg se si è in sovrappeso, 11–19 kg se si è in obesità. Sono medie, non un obiettivo: il ginecologo segue la vostra curva.</p>` : ''}
             <div class="grid grid-cols-3 gap-2">
                 <input id="measure-weight" type="number" step="0.1" placeholder="Peso (kg)" class="px-3 py-2.5 glass-input text-xs font-bold">
                 <input id="measure-bp" type="text" placeholder="Press. (115/75)" class="px-3 py-2.5 glass-input text-xs font-bold">
@@ -3266,6 +3894,7 @@ function renderAgenda() {
             </div>
         ` : `
             <div class="space-y-3">
+                ${renderControlliGemelli(addedRecIds)}
                 ${[1,2,3].map(tr => `
                     <div class="glass-card p-4 space-y-2.5">
                         <h3 class="text-xs font-extrabold uppercase tracking-wider text-sec">${tr}° Trimestre — Esami Consigliati SSN</h3>
@@ -3288,10 +3917,43 @@ function renderAgenda() {
         `}
     </div>`;
 }
+
+function gemelliDataBreve(wi) { return formatDateIT(dataSettimanaISO(wi[0], wi[1])); }
+function renderControlliGemelli(addedRecIds) {
+    if (!gemelliAttivi()) return '';
+    const T = TESTI_GEMELLI.agenda;
+    if (tipoGemelli() !== 'bicoriali') {
+        return `<div id="gemelli-controlli" class="glass-card p-4 space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wider text-sec">${esc(T.titolo.replace(' (due placente)', ''))}</h3>
+            <p class="text-sm text-main leading-relaxed">${esc(TESTI_GEMELLI.tipoGemelli)}</p>
+            <p class="text-[11px] text-muted leading-relaxed">${esc(TESTI_GEMELLI.fraseFissa)}</p></div>`;
+    }
+    return `<div id="gemelli-controlli" class="glass-card p-4 space-y-2.5">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-sec">${esc(T.titolo)}</h3>
+        ${T.intro.map(x => `<p class="text-[11px] text-muted leading-relaxed">${esc(x)}</p>`).join('')}
+        ${T.voci.map(ex => {
+            const quando = ex.wi ? (ex.wi2 ? `circa ${gemelliDataBreve(ex.wi)} – ${gemelliDataBreve(ex.wi2)}` : `circa ${gemelliDataBreve(ex.wi)}`) : '';
+            const esempi = ex.esempi ? `<p class="text-[10px] text-muted">Esempio di date: ${ex.esempi.map(w => formatDateIT(dataSettimanaISO(w, 0)).replace(/ \d{4}$/, '')).join(', ')}</p>` : '';
+            const label = `<span class="text-[10px] font-extrabold text-fuchsia-400">${/^(\d|circa \d)/i.test(ex.w) ? 'Sett. ' : ''}${esc(ex.w)}${quando ? ' • ' + esc(quando) : ''}</span>`;
+            const corpo = `<div class="min-w-0">${label}<p class="text-xs font-extrabold text-main">${esc(ex.title)}</p><p class="text-[11px] text-muted">${esc(ex.note)}</p>${esempi}</div>`;
+            if (ex.tipo !== 'fisso') return `<div class="gem-esame gem-info p-3 rounded-2xl glass-surface" data-id="${esc(ex.id)}">${corpo}</div>`;
+            const isAdded = addedRecIds.has(ex.id);
+            return `<div class="gem-esame p-3 rounded-2xl glass-surface flex items-center justify-between gap-3" data-id="${esc(ex.id)}">
+                ${corpo}
+                ${isAdded
+                    ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold shrink-0"><i class="fa-solid fa-check mr-1"></i>In Agenda</span>`
+                    : `<button onclick="prefillRecommendedEvent('${esc(ex.id)}')" class="bubble-btn btn-primary px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0">+ Agenda</button>`}
+            </div>`;
+        }).join('')}
+        <div id="gemelli-incerto" class="pt-1 space-y-1">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-muted">${esc(T.incertoTitolo)}</p>
+            ${T.incerto.map(x => `<p class="text-[10px] text-muted leading-snug">• ${esc(x)}</p>`).join('')}
+        </div>
+    </div>`;
+}
 function openEventModal(prefill = null) {
     document.getElementById('event-recommended-id').value = prefill?.id || '';
     document.getElementById('event-title').value = prefill?.title || '';
-    document.getElementById('event-date').value = formatDateISO(new Date());
+    document.getElementById('event-date').value = prefill?.date || formatDateISO(new Date());
     document.getElementById('event-time').value = '09:30';
     document.getElementById('event-category').value = prefill?.cat || 'Visita';
     document.getElementById('event-notes').value = prefill?.note || '';
@@ -3299,7 +3961,9 @@ function openEventModal(prefill = null) {
 }
 function prefillRecommendedEvent(id) {
     const ex = SSN_EXAMS.find(x => x.id === id);
-    if (ex) openEventModal(ex);
+    if (ex) { openEventModal(ex); return; }
+    const g = GEMELLI_ESAMI().find(x => x.id === id);
+    if (g) openEventModal({ id: g.id, title: g.title, cat: g.cat, note: g.note, date: dataSettimanaISO(g.wi[0], g.wi[1]) });
 }
 function closeEventModal() { document.getElementById('event-modal').classList.replace('flex', 'hidden'); }
 function addEvent(e) {
@@ -3379,13 +4043,13 @@ function renderChecklist() {
             </div>
             ${activeChecklistSub === 'borsa' ? (() => {
                 const have = new Set(items.map(i => String(i.text || '').trim().toLowerCase()));
-                const sugg = BORSA_CONSIGLIATI[listKey] || [];
+                const sugg = borsaConsigliati()[listKey] || [];
                 return `<div id="borsa-consigliati" class="glass-card p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-extrabold text-main">Consigliati</h3>
                     <button onclick="addAllSuggestedBorsa(${jsArg(listKey)})" class="bubble-btn px-3 py-1.5 rounded-xl glass-surface text-[11px] font-bold text-sec">+ Aggiungi tutti</button>
                 </div>
-                <p class="text-[11px] text-muted"><i class="fa-solid fa-hospital mr-1"></i>${esc(BORSA_CONSIGLIATI_NOTA)}</p>
+                <p class="text-[11px] text-muted"><i class="fa-solid fa-hospital mr-1"></i>${esc(borsaNota())}</p>
                 <div class="space-y-1.5">${sugg.map(t => have.has(t.toLowerCase())
                     ? `<div class="p-2.5 rounded-xl glass-surface flex items-center justify-between text-xs opacity-60"><span>${esc(t)}</span><span class="text-emerald-300 font-bold text-[11px]"><i class="fa-solid fa-check mr-1"></i>In lista</span></div>`
                     : `<button onclick="addSuggestedBorsa(${jsArg(listKey)},${jsArg(t)})" class="w-full p-2.5 rounded-xl glass-surface flex items-center justify-between text-xs text-left"><span class="text-main">${esc(t)}</span><span class="text-sec font-bold text-[11px]">+ Aggiungi</span></button>`).join('')}</div>
@@ -3460,9 +4124,17 @@ function speseVere() { return (state.budgetItems || []).filter(x => !suggeriment
 function suggNascosto(id) { return (state.suggerimentiNascosti || []).some(t => String(t.id) === String(id)); }
 // Elenco dei suggerimenti da mostrare: quelli della lista, con l'eventuale voce vecchia (per il suo importo),
 // tolti quelli già portati tra le spese vere e quelli segnati «Non mi serve».
+function speseSuggeriteLista() {
+    if (!gemelliAttivi()) return SPESE_SUGGERITE;
+    return SPESE_SUGGERITE.map(g => {
+        if (g.id === 101) return { ...g, name: 'Passeggino doppio (o due) + due ovetti' };
+        if (g.id === 102) return { ...g, name: 'Culle o lettino (uno a testa, o a letto insieme nei primi mesi)' };
+        return g;
+    });
+}
 function speseSuggerimenti(nascosti = false) {
     const items = state.budgetItems || [];
-    return SPESE_SUGGERITE.map(g => {
+    return speseSuggeriteLista().map(g => {
         const vecchia = items.find(x => suggerimentoDi(x) === g);
         const giaVera = items.some(x => !suggerimentoDi(x) && (String(x.id) === String(g.id) || (x.daSuggerimento && String(x.daSuggerimento) === String(g.id))));
         return { ...g, price: vecchia ? (Number(vecchia.price) || 0) : g.price, vecchiaId: vecchia ? vecchia.id : null, giaVera };
@@ -3521,13 +4193,14 @@ function renderSuggerimenti() {
                 </div>
             </div>` : `<button onclick="apriSuggerimento('${esc(String(g.id))}')" class="sugg-aggiungi w-full bubble-btn py-2.5 rounded-2xl btn-primary text-xs font-bold"><i class="fa-solid fa-plus mr-1"></i>Aggiungi alle spese</button>`}
         </div>`;
+    const notaGem = gemelliAttivi() ? `<p id="spese-gemelli-nota" class="text-[11px] text-muted leading-relaxed">Raddoppia: ovetto per l'auto, abiti, bavaglini, ciucci, biberon, lenzuolini, spazi per dormire (più avanti), la seduta in passeggino. Non raddoppia: fasciatoio, vaschetta, sterilizzatore, tiralatte, termometro, cuscino da allattamento (uno per gemelli), borsa fasciatoio. I regali dei nonni possono coprire molto. Prima di comprare tutto, chiedete a chi ha già avuto gemelli. Il totale resta uno solo.</p>` : '';
     return `<div id="spese-suggerimenti" class="glass-card p-4 space-y-3">
         <button onclick="speseSuggAperti=!speseSuggAperti;renderApp()" class="w-full flex items-center justify-between gap-2 text-left" aria-expanded="${speseSuggAperti}">
             <span class="text-sm font-extrabold text-main"><i class="fa-solid fa-lightbulb mr-1.5 text-amber-300"></i>Suggerimenti (${lista.length})</span>
             <i class="fa-solid ${speseSuggAperti ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-muted"></i>
         </button>
         ${speseSuggAperti ? `
-        <p class="text-[11px] text-muted">Idee di cose che di solito servono. Non sono spese e non contano nei totali.</p>
+        <p class="text-[11px] text-muted">Idee di cose che di solito servono. Non sono spese e non contano nei totali.</p>${notaGem}
         <div id="sugg-lista" class="space-y-2">${lista.length ? lista.map(riga).join('') : '<p class="text-[11px] text-muted text-center py-2">Nessun suggerimento rimasto.</p>'}</div>
         ${nascosti.length ? `<div id="sugg-nascosti" class="space-y-1.5 pt-1">
             <p class="text-[11px] font-bold text-sec">Non mi servono (${nascosti.length})</p>
@@ -3935,7 +4608,7 @@ function renderGiornoX() {
             ${pretermAlert ? `<div id="preterm-alert" class="p-3 rounded-2xl bg-rose-500/20 border border-rose-500/50 text-rose-100 text-xs font-extrabold">Contrazioni regolari prima della 37ª settimana: segnalatele subito all'ospedale o al ginecologo.</div>` : ''}
             <div id="contraction-safety-note" class="p-3 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-left space-y-1">
                 <p class="text-xs font-extrabold text-main">Andate subito in ospedale, anche senza la regola 5-1-1, se:</p>
-                <ul class="text-xs text-main list-disc pl-5 space-y-0.5"><li>si rompono le acque (segnate l'ora e il colore del liquido: se è verde, marrone o con sangue, andate subito)</li><li>c'è sangue</li><li>il bambino si muove meno del solito</li></ul>
+                <ul class="text-xs text-main list-disc pl-5 space-y-0.5"><li>si rompono le acque (segnate l'ora e il colore del liquido: se è verde, marrone o con sangue, andate subito)</li><li>c'è sangue</li><li>${gemelliAttivi() ? 'se vi sembra che uno dei due si muova meno del solito' : 'il bambino si muove meno del solito'}</li></ul>
                 <p class="text-xs text-muted">Contrazioni regolari prima della 37ª settimana: segnalatele subito.</p>
                 <p class="text-xs text-main">Se non è il primo parto o l'ospedale è lontano, partite prima.</p>
                 ${confirmLineHtml()}
@@ -4081,9 +4754,19 @@ function openHospitalMaps() {
 }
 
 // --- GUIDA "SI PUÒ?" ---
+function guidaSicura() {
+    const list = SAFE_GUIDE.map(x => ({ ...x }));
+    if (!gemelliAttivi()) return list;
+    list.forEach(x => {
+        if (x.n === 'Aereo / Viaggi lunghi') x.d = 'Con i gemelli molte compagnie limitano il volo già intorno alla 32ª settimana: controllate il regolamento e parlatene col ginecologo. Alzatevi spesso e bevete.';
+    });
+    list.push({ n: 'Calorie in gravidanza gemellare', c: 'Alimentazione', s: 'yellow', d: 'Con due bambini il fabbisogno sale, ma i numeri li deve dare il ginecologo o un dietista: non usate calcolatori generici.' });
+    list.push({ n: 'Ferro e vitamina D', c: 'Farmaci', s: 'yellow', d: 'Ferro e vitamina D si prendono solo se il medico li prescrive e nelle dosi che indica lui.' });
+    return list;
+}
 function renderSiPuo() {
     const q = safeSearchQuery.toLowerCase();
-    const list = SAFE_GUIDE.filter(x => {
+    const list = guidaSicura().filter(x => {
         if (activeSafeFilter !== 'all' && x.s !== activeSafeFilter) return false;
         if (!q) return true;
         return x.n.toLowerCase().includes(q) || x.c.toLowerCase().includes(q) || x.d.toLowerCase().includes(q);
@@ -4171,13 +4854,22 @@ function renderNomi() {
         <div class="grid grid-cols-3 gap-1.5 glass-surface p-1.5 rounded-2xl">
             ${tab('aggiungi', 'Aggiungi', 0)}${tab('vota', 'Vota', daVotare)}${tab('match', 'Match', nMatch)}
         </div>
+        ${gemelliAttivi() ? `<p id="nomi-gemelli-nota" class="text-[11px] text-muted px-1">Una sola lista per i due bambini: scegli per A o B.</p>` : ''}
         ${body}
     </div>`;
 }
 function renderNomiAggiungi(me, other) {
     const miei = (state.names || []).filter(n => nameAdder(n) === me);
     const vecchi = (state.names || []).filter(n => nameAdder(n) === null);
-    const riga = n => `
+    const riga = n => gemelliAttivi() ? `
+        <div class="glass-card p-3.5 flex items-center justify-between gap-2" data-nome="${esc(n.name)}">
+            <div class="min-w-0">
+                <p class="text-sm font-extrabold text-main">${esc(n.name)} <span class="text-[10px] font-bold text-sec ml-1">${nameGenderIcon(n.gender)}</span>
+                    ${isNameMatch(n) ? '<span class="ml-1 px-2 py-0.5 rounded-full btn-primary text-[10px] font-extrabold">❤️ Match</span>' : ''}</p>
+                ${nomePerHtml(n)}
+            </div>
+            <button onclick="deleteName('${esc(String(n.id))}')" aria-label="Togli ${esc(n.name)}" class="nome-togli w-10 h-10 rounded-full glass-surface text-muted hover:text-rose-400 flex items-center justify-center text-sm"><i class="fa-solid fa-trash-can"></i></button>
+        </div>` : `
         <div class="glass-card p-3.5 flex items-center justify-between gap-2" data-nome="${esc(n.name)}">
             <p class="text-sm font-extrabold text-main">${esc(n.name)} <span class="text-[10px] font-bold text-sec ml-1">${nameGenderIcon(n.gender)}</span>
                 ${isNameMatch(n) ? '<span class="ml-1 px-2 py-0.5 rounded-full btn-primary text-[10px] font-extrabold">❤️ Match</span>' : ''}</p>
@@ -4257,7 +4949,9 @@ function renderNomiMatch() {
             <p class="text-xs font-bold text-fuchsia-300">${tot === 1 ? 'nome piace a tutti e due' : 'nomi piacciono a tutti e due'}</p>
         </div>
         ${nomiFiltroHtml()}
-        ${m.length ? `<div id="nomi-match-lista" class="flex flex-wrap gap-2">${m.map(x => `<span class="px-4 py-2.5 rounded-full btn-primary text-sm font-extrabold">❤️ ${esc(x.name)} <span class="text-[11px]">${nameGenderIcon(x.gender)}</span></span>`).join('')}</div>`
+        ${m.length ? (gemelliAttivi()
+            ? `<div id="nomi-match-lista" class="space-y-2">${m.map(x => `<div class="glass-card p-3" data-nome="${esc(x.name)}"><p class="text-sm font-extrabold text-main">❤️ ${esc(x.name)} <span class="text-[11px]">${nameGenderIcon(x.gender)}</span></p>${nomePerHtml(x)}</div>`).join('')}</div>`
+            : `<div id="nomi-match-lista" class="flex flex-wrap gap-2">${m.map(x => `<span class="px-4 py-2.5 rounded-full btn-primary text-sm font-extrabold">❤️ ${esc(x.name)} <span class="text-[11px]">${nameGenderIcon(x.gender)}</span></span>`).join('')}</div>`)
             : `<div id="nomi-match-vuoto" class="glass-card p-6 text-center text-xs text-muted">${tot ? 'Nessun match con questo filtro.' : 'Ancora nessun match. Un nome arriva qui quando piace a tutti e due.'}</div>`}
     </div>`;
 }
@@ -4470,11 +5164,38 @@ async function openDiaryBookPdf() {
 // ======================================================
 // IMPOSTAZIONI, BACKUP & FILE PWA (ICONA BIBERON 2027)
 // ======================================================
+
+let settingsGemelli = false;
+function aggiornaGemelliSettings() {
+    const b = document.getElementById('settings-gemelli-btn'); if (!b) return;
+    b.textContent = settingsGemelli ? 'Acceso' : 'Spento';
+    b.setAttribute('aria-pressed', settingsGemelli ? 'true' : 'false');
+    b.className = 'bubble-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 ' + (settingsGemelli ? 'btn-primary' : 'glass-surface text-muted');
+    document.getElementById('settings-gemelli-campi').classList.toggle('hidden', !settingsGemelli);
+}
+function toggleGemelliSettings() { settingsGemelli = !settingsGemelli; aggiornaGemelliSettings(); }
+function applicaGemelliDaImpostazioni() {   // al «Salva»: aggiunge/aggiorna state.bambini, senza toccare nient'altro
+    const prima = bambini();
+    if (!settingsGemelli && !prima) return;   // mai attivato e ancora spento: nessun campo nuovo
+    const nuovo = { ...(prima || {}) };
+    nuovo.numero = settingsGemelli ? 2 : 1;
+    if (settingsGemelli || prima) {
+        nuovo.tipo = document.getElementById('input-gem-tipo').value === 'altro' ? 'altro' : 'bicoriali';
+        nuovo.A = { ...((prima && prima.A) || {}), nome: (document.getElementById('input-gem-a').value || '').trim() };
+        nuovo.B = { ...((prima && prima.B) || {}), nome: (document.getElementById('input-gem-b').value || '').trim() };
+    }
+    state.bambini = nuovo;
+}
 function openSettingsModal() {
     document.getElementById('settings-user-label').textContent = `${currentActor==='L'?momName():dadName()} (${currentUser?.email || '—'})`;
     document.getElementById('input-partner-name').value = state.partnerName || '';
     document.getElementById('input-dad-name').value = state.dadName || '';
     document.getElementById('input-birth-date').value = state.birthDate || '';
+    { const b = bambini(); settingsGemelli = gemelliAttivi();
+      document.getElementById('input-gem-tipo').value = (b && b.tipo === 'altro') ? 'altro' : 'bicoriali';
+      document.getElementById('input-gem-a').value = (b && b.A && b.A.nome) || '';
+      document.getElementById('input-gem-b').value = (b && b.B && b.B.nome) || '';
+      aggiornaGemelliSettings(); }
     renderSettingsRoom();
     updatePostPartoButton();
     updateNightButton();
@@ -4528,6 +5249,7 @@ function saveSettings() {
     state.birthDate = document.getElementById('input-birth-date').value || '';
     state.calcMode = settingsCalcMode;
     state.dueDate = computeDueFromModal();
+    applicaGemelliDaImpostazioni();
     closeSettingsModal();
     saveState('Impostazioni aggiornate', 'home');
     renderApp();
