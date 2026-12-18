@@ -308,6 +308,50 @@
         .nb-lettera.aperta { display: block; animation: nbApri .8s cubic-bezier(0.22, 1, 0.36, 1); }
         @media (prefers-reduced-motion: reduce) { .nb-busta:not(.aperta) { animation: none; } }
         @media (prefers-reduced-motion: reduce) { .nb-frutto { animation: none; } .nb-pannello.anima { animation: none; } }
+        
+        /* ===== v4: Cornice acquerelli (armonica con 55a9c7e) ===== */
+        .nb-cornice { position: relative; display: block; width: 100%; padding: 14px 10px 12px; border-radius: 28px; text-align: center;
+            border: 2px solid rgba(232, 167, 169, .78);
+            background: radial-gradient(120% 90% at 50% 0%, rgba(255, 250, 242, .65), rgba(246, 214, 196, .24) 70%), var(--nb-tenue);
+            box-shadow: 0 0 0 3px rgba(241, 185, 143, .28), 0 12px 26px -14px rgba(150, 100, 90, .48), inset 0 0 0 1px rgba(255, 255, 255, .5); }
+        .nb-cornice::before { content: ''; position: absolute; inset: 5px; border-radius: 22px; border: 1px dashed rgba(143, 178, 140, .68); pointer-events: none; }
+        html[data-theme="dark"] .nb-cornice { border-color: rgba(231, 169, 166, .58); background: radial-gradient(120% 90% at 50% 0%, rgba(255, 228, 210, .10), rgba(255, 228, 210, .03) 70%), var(--nb-tenue);
+            box-shadow: 0 0 0 3px rgba(233, 179, 143, .14), 0 14px 28px -14px rgba(10, 4, 6, .75), inset 0 0 0 1px rgba(255, 228, 210, .10); }
+        html[data-theme="dark"] .nb-cornice::before { border-color: rgba(169, 196, 164, .45); }
+        html[data-luce="notturna"] .nb-cornice { border-color: rgba(255, 160, 50, .38); background: rgba(255, 160, 50, .05); box-shadow: 0 0 0 3px rgba(255, 160, 50, .10), inset 0 0 0 1px rgba(255, 160, 50, .12); }
+        html[data-luce="notturna"] .nb-cornice::before { border-color: rgba(255, 160, 50, .25); }
+        .nb-cornice-fregio { position: absolute; width: 34px; height: 34px; pointer-events: none; opacity: .92;
+            background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M3 31C5 18 14 8 30 4' fill='none' stroke='%238fb28c' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M10 22c-5-1-7-5-7-9 5 0 8 3 7 9z' fill='%23a9c4a4'/%3E%3Cpath d='M17 14c-4-2-5-6-4-10 5 1 7 5 4 10z' fill='%238fb28c'/%3E%3Ccircle cx='28' cy='5' r='3.2' fill='%23e8a7a9'/%3E%3Ccircle cx='28' cy='5' r='1.2' fill='%23fbf4ec'/%3E%3C/svg%3E"); }
+        .nb-fregio-a { top: -5px; left: -5px; }
+        .nb-fregio-b { bottom: -5px; right: -5px; transform: rotate(180deg); }
+        html[data-luce="notturna"] .nb-cornice-fregio { filter: sepia(.8) brightness(.6); }
+        .nb-sv-webp { display: block; margin: 0 auto; width: min(100%, 248px); height: auto; border-radius: 20px; object-fit: contain;
+            filter: drop-shadow(0 8px 14px rgba(150, 100, 90, .18)); transition: transform .3s ease; }
+        html[data-theme="dark"] .nb-sv-webp { filter: brightness(.92) drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
+        html[data-luce="notturna"] .nb-sv-webp { filter: sepia(.75) saturate(.7) brightness(.55); }
+
+        /* ===== v4: Rumori bianchi ===== */
+        .rb-play { width: 76px; height: 76px; border-radius: 999px; font-size: 26px; display: flex; align-items: center; justify-content: center; }
+        .rb-suoni { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .rb-suono { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; text-align: left; min-width: 0; }
+        .rb-suono:last-child { grid-column: 1 / -1; }
+        .rb-suono i { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+        .rb-suono-testo { display: flex; flex-direction: column; min-width: 0; }
+        .rb-suono-nome { font-size: 12px; font-weight: 800; line-height: 1.2; }
+        .rb-suono-desc { font-size: 10px; font-weight: 600; opacity: .8; line-height: 1.25; }
+        .rb-timers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .rb-timer { padding: 9px 4px; border-radius: 14px; font-size: 12px; font-weight: 800; }
+        .rb-vol { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: transparent; --v: 60%; }
+        .rb-vol::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; border: 1px solid var(--glass-border); background: linear-gradient(to right, var(--nb-rosa) var(--v), var(--glass-surface-hover) var(--v)); }
+        .rb-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: var(--nb-btn-bg); border: 2px solid var(--nb-crema); box-shadow: 0 2px 8px rgba(80, 40, 40, .3); }
+        .rb-vol::-moz-range-track { height: 8px; border-radius: 99px; border: 1px solid var(--glass-border); background: linear-gradient(to right, var(--nb-rosa) var(--v), var(--glass-surface-hover) var(--v)); }
+        .rb-vol::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--nb-btn-bg); border: 2px solid var(--nb-crema); }
+        #rb-pillola { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px); z-index: 45; display: none; align-items: center; gap: 8px;
+            padding: 6px 6px 6px 14px; border-radius: 999px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); color: var(--text-main);
+            font-size: 12px; font-weight: 700; max-width: calc(100% - 28px); white-space: nowrap; }
+        #rb-pillola.visibile { display: flex; }
+        #rb-pillola span#rb-pillola-testo { overflow: hidden; text-overflow: ellipsis; }
+        #rb-pillola button { padding: 7px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; }
         #print-sheet { display: none; }
         @media print {
             body { background: #fff !important; color: #111827 !important; }
@@ -760,7 +804,7 @@
                 <button onclick="closeEventModal()" class="bubble-btn w-8 h-8 rounded-full glass-surface text-muted flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="event-form" onsubmit="addEvent(event)" class="space-y-4">
-                <input type="hidden" id="event-recommended-id" value="">
+                <input type="hidden" id="event-recommended-id" value=""><input type="hidden" id="event-edit-id" value="">
                 <div>
                     <label class="block text-[11px] font-bold uppercase tracking-wider text-sec mb-1">Titolo</label>
                     <input type="text" id="event-title" required placeholder="Es. Ecografia Morfologica" class="w-full px-4 py-3 glass-input text-sm">
@@ -2169,6 +2213,7 @@ function renderApp() {
     else if (activeTab === 'checklist') el.innerHTML = renderChecklist();
     else if (activeTab === 'altro') el.innerHTML = renderAltro();
     hydrateSignedMedia();
+    if (typeof rbAggiornaUI === 'function') rbAggiornaUI();
 }
 
 // ======================================================
@@ -2392,6 +2437,8 @@ function ppTick() {
 }
 function startPostPartoTicker() { if (!ppTicker) ppTicker = setInterval(ppTick, 1000); }
 function renderPostParto() {
+    if (ppSubTab === 'tiralatte') return renderPostPartoShell(renderTiralattePanel());
+    if (ppSubTab === 'crescita') return renderPostPartoShell(renderCrescitaPanel());
     if (gemelliAttivi()) return renderPostPartoGemelli();
     const feed = ppRunning('poppata'), sleep = ppRunning('sonno');
     const sm = ppSummary24h();
@@ -2403,6 +2450,7 @@ function renderPostParto() {
         : l.tipo === 'pannolino' ? `🧷 Pannolino: ${PP_PANN[l.pannolino] || ''}`
         : `😴 Sonno${l.fine ? ' • ' + fmtSleep((l.fine - l.inizio) / 1000) : ' • in corso'}`;
     return `<div id="postparto-card" class="glass-card p-4 space-y-4">
+        ${renderPostPartoSubNav()}
         <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
                 <p class="text-[10px] font-extrabold uppercase tracking-wider text-sec">Modalità Post-Parto</p>
@@ -2491,6 +2539,7 @@ function renderPostPartoGemelli() {
     };
     const altroFeed = ['A','B'].filter(k => k !== scelto && ppRunning('poppata', k));
     return `<div id="postparto-card" class="glass-card p-4 space-y-4">
+        ${renderPostPartoSubNav()}
         <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
                 <p class="text-[10px] font-extrabold uppercase tracking-wider text-sec">Modalità Post-Parto</p>
@@ -3441,9 +3490,28 @@ function renderFruttiGemelli(fr, shownWeek, conto) {
             <div id="countdown" class="text-center space-y-1">${conto}</div>${notaC}${notaP}`;
 }
 function renderBloccoFruttoHome(fr, shownWeek, conto) {
-    if (gemelliAttivi()) return renderFruttiGemelli(fr, shownWeek, conto);
-    return `${renderGemelliChip(shownWeek)}
-            <div class="grid grid-cols-2 items-center gap-2">
+    const due = gemelliAttivi();
+    const isSvil = corniceVista === 'sviluppo';
+    const switcher = `<div class="inline-flex items-center gap-1 p-1 rounded-full glass-surface mb-2.5" onclick="event.stopPropagation()">
+        <button type="button" id="nb-mode-frutti" onclick="setCorniceVista('frutti')" class="bubble-btn px-3 py-1 rounded-full text-[11px] font-bold ${!isSvil ? 'btn-primary' : 'text-muted'}">Frutti</button>
+        <button type="button" id="nb-mode-sviluppo" onclick="setCorniceVista('sviluppo')" class="bubble-btn px-3 py-1 rounded-full text-[11px] font-bold ${isSvil ? 'btn-primary' : 'text-muted'}">Sviluppo</button>
+    </div>`;
+    let bodyHtml = '';
+    if (isSvil) {
+        const imgSrc = svImgPathV4(shownWeek, due);
+        const cap = svDicituraV4(shownWeek, due);
+        const nomiRow = due ? `<div class="grid grid-cols-2 gap-2 max-w-[248px] mx-auto mt-1 text-[11px] font-bold text-sec"><span>${esc(nomeBimbo('A'))}</span><span>${esc(nomeBimbo('B'))}</span></div>` : '';
+        bodyHtml = `<div id="nb-sviluppo-stage" class="cursor-pointer" onclick="toggleCorniceVista()" title="Tocca per alternare Frutti e Sviluppo">
+            <img src="${imgSrc}" alt="Sviluppo settimana ${shownWeek}" class="nb-sv-webp" loading="eager">
+            ${nomiRow}
+            <p id="nb-sviluppo-dicitura" class="text-xs font-semibold text-main leading-relaxed mt-2 px-2">${esc(cap)}</p>
+            <p class="text-[10.5px] text-muted mt-1">Tocca per vedere ${due ? 'i frutti' : 'il frutto'}</p>
+        </div>
+        <div id="countdown" class="text-center space-y-1 mt-3 pt-2.5 border-t border-white/20">${conto}</div>`;
+    } else {
+        bodyHtml = due
+            ? `<div class="cursor-pointer" onclick="toggleCorniceVista()" title="Tocca per vedere l'acquerello">${renderFruttiGemelli(fr, shownWeek, conto)}<p class="text-[10.5px] text-muted mt-1">Tocca per vedere come crescono</p></div>`
+            : `<div class="cursor-pointer" onclick="toggleCorniceVista()" title="Tocca per vedere l'acquerello"><div class="grid grid-cols-2 items-center gap-2">
                 <div id="frutto-settimana" class="flex flex-col items-center justify-end text-center" style="min-height:170px">
                     <div class="flex-1 flex items-center justify-center rounded-full" style="width:156px;min-height:156px;background:radial-gradient(circle, var(--nb-tenue) 0%, transparent 68%)">${fruttoSvg(fr.k, fr.cm)}</div>
                     <p class="text-[11px] text-muted mt-1">Grande come</p>
@@ -3451,7 +3519,15 @@ function renderBloccoFruttoHome(fr, shownWeek, conto) {
                     ${fr.misura ? `<p id="frutto-misura" class="text-[11px] text-muted">circa ${esc(fr.misura)}${fr.peso ? ' • ' + esc(fr.peso) : ''}</p>` : ''}
                 </div>
                 <div id="countdown" class="text-center space-y-1">${conto}</div>
-            </div>`;
+            </div><p class="text-[10.5px] text-muted mt-1">Tocca per vedere come cresce</p></div>`;
+    }
+    return `${due ? '' : renderGemelliChip(shownWeek)}
+        <div id="cornice-frutti" class="nb-cornice">
+            <span class="nb-cornice-fregio nb-fregio-a" aria-hidden="true"></span>
+            <span class="nb-cornice-fregio nb-fregio-b" aria-hidden="true"></span>
+            ${switcher}
+            ${bodyHtml}
+        </div>`;
 }
 function renderFinestraPartoGemelli() {
     if (!gemelliAttivi() || tipoGemelli() !== 'bicoriali') return '';
@@ -3626,7 +3702,7 @@ function renderHome() {
 
 function shiftWeek(delta) {
     const cur = viewWeekOffset !== null ? viewWeekOffset : getPregnancyStats().week;
-    viewWeekOffset = Math.max(1, Math.min(40, cur + delta));
+    viewWeekOffset = Math.max(1, Math.min(42, cur + delta));
     renderApp();
 }
 
@@ -3785,13 +3861,14 @@ function renderMamma() {
                 <p class="text-xs text-rose-100/90">Ricontrollatela dopo 10-15 minuti a riposo, seduta, con il braccio all'altezza del cuore. Se resta 140/90 o più, oppure c'è mal di testa, disturbi della vista o gonfiore improvviso, chiamate subito ginecologo o pronto soccorso ostetrico.</p>
                 ${confirmLineHtml()}
             </div>` : ''}
+            ${renderMammaChartSvg(measures)}
             ${measures.length ? `<div class="space-y-1.5 pt-1">${measures.slice(0,5).map(m => `
                 <div class="p-2.5 rounded-xl glass-surface flex items-center justify-between text-xs ${isHighBp(m.bp) ? 'border border-rose-500/60' : ''}">
                     <span><strong class="text-main">${formatDateIT(m.date)}</strong> (Sett. ${m.week})${m._old ? ' <span class="text-[10px] text-muted">• versione precedente</span>' : ''}</span>
                     <div class="flex items-center gap-3">
                         ${m.weight ? `<span class="text-sec font-bold">${esc(m.weight)} kg</span>` : ''}
                         ${m.bp ? `<span class="${isHighBp(m.bp) ? 'text-rose-300' : 'text-fuchsia-300'} font-bold">${isHighBp(m.bp) ? '⚠ ' : ''}${esc(m.bp)}</span>` : ''}
-                        ${m._old ? '' : `<button onclick="deleteMammaMeasure(${m.id})" class="text-muted hover:text-rose-400"><i class="fa-solid fa-trash-can"></i></button>`}
+                        ${m._old ? '' : `<button onclick="deleteMammaMeasure(${jsArg(m.id)})" class="text-muted hover:text-rose-400"><i class="fa-solid fa-trash-can"></i></button>`}
                     </div>
                 </div>`).join('')}</div>` : ''}
         </div>
@@ -3803,7 +3880,7 @@ function renderMamma() {
                 <div class="p-3 rounded-2xl glass-surface space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-bold text-sec">${formatDateIT(l.date)} • Sett. ${l.week} • <span class="opacity-80">${esc(l.actor||'L')}</span></span>
-                        <button onclick="deleteMammaLog(${l.id})" class="text-muted hover:text-rose-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
+                        <button onclick="deleteMammaLog(${jsArg(l.id)})" class="text-muted hover:text-rose-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
                     </div>
                     ${l.tags?.length ? `<div class="flex flex-wrap gap-1">${l.tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-sec text-[10px] font-bold">${esc(t)}</span>`).join('')}</div>` : ''}
                     ${l.note ? `<p class="text-xs text-main">${esc(l.note)}</p>` : ''}
@@ -3834,7 +3911,7 @@ function addMammaLog() {
     renderApp();
     showToast('Salvato nel diario Mamma');
 }
-function deleteMammaLog(id) { state.mammaLogs = state.mammaLogs.filter(x => x.id !== id); saveState(); renderApp(); }
+function deleteMammaLog(id) { state.mammaLogs = state.mammaLogs.filter(x => String(x.id) !== String(id)); saveState(); renderApp(); }
 function addMammaMeasure() {
     const weight = (document.getElementById('measure-weight')?.value || '').trim();
     const bp = (document.getElementById('measure-bp')?.value || '').trim();
@@ -3846,19 +3923,20 @@ function addMammaMeasure() {
     if (isHighBp(bp)) showToast('Pressione 140/90 o più: leggi l’avviso qui sotto', 'error');
     else showToast('Misura salvata');
 }
-function deleteMammaMeasure(id) { state.mammaMeasures = state.mammaMeasures.filter(x => x.id !== id); saveState(); renderApp(); }
+function deleteMammaMeasure(id) { state.mammaMeasures = state.mammaMeasures.filter(x => String(x.id) !== String(id)); saveState(); renderApp(); }
 
 // ======================================================
 // TAB 3: AGENDA & ESAMI CONSIGLIATI SSN
 // ======================================================
 function renderAgenda() {
-    const sorted = [...state.events].sort((a,b) => ((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||'')));
-    const addedRecIds = new Set(state.events.map(e => e.recommendedId).filter(Boolean));
+    const sorted = [...(state.events || [])].sort((a,b) => ((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||'')));
+    const visitDiary = Array.isArray(state.visitDiary) ? state.visitDiary : [];
+    const diaryByEvent = new Map(visitDiary.map(d => [String(d.eventId || ''), d]));
     return `<div class="space-y-4 fade-in">
         <div class="flex items-center justify-between gap-2">
             <div>
                 <h2 class="text-lg font-extrabold text-main">Agenda & Visite</h2>
-                <p class="text-xs text-muted">Sincronizzata tra voi due con promemoria .ics</p>
+                <p class="text-xs text-muted">Impegni sincronizzati e percorso visite SSN</p>
             </div>
             <button onclick="openEventModal()" class="bubble-btn btn-primary px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5">
                 <i class="fa-solid fa-plus"></i> Nuovo
@@ -3866,97 +3944,78 @@ function renderAgenda() {
         </div>
 
         <div class="grid grid-cols-2 gap-1.5 glass-surface p-1.5 rounded-2xl">
-            <button onclick="activeAgendaSub='impegni';renderApp()" class="bubble-btn py-2 rounded-xl text-xs font-bold ${activeAgendaSub==='impegni'?'btn-primary':'text-muted'}">I nostri impegni (${sorted.length})</button>
-            <button onclick="activeAgendaSub='ssn';renderApp()" class="bubble-btn py-2 rounded-xl text-xs font-bold ${activeAgendaSub==='ssn'?'btn-primary':'text-muted'}">Esami SSN Italia</button>
+            <button id="agenda-tab-impegni" onclick="activeAgendaSub='impegni';renderApp()" class="bubble-btn py-2 rounded-xl text-xs font-bold ${activeAgendaSub==='impegni'?'btn-primary':'text-muted'}">I miei impegni (${sorted.length})</button>
+            <button id="agenda-tab-percorso" onclick="activeAgendaSub='ssn';renderApp()" class="bubble-btn py-2 rounded-xl text-xs font-bold ${activeAgendaSub==='ssn'?'btn-primary':'text-muted'}">Percorso SSN</button>
         </div>
 
         ${activeAgendaSub === 'impegni' ? `
             <div class="space-y-2.5">
-                ${sorted.length ? sorted.map(ev => `
-                    <div class="glass-card p-4 flex items-start gap-3 ${ev.done ? 'opacity-60' : ''}">
-                        <button onclick="toggleEventDone(${ev.id})" class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${ev.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-purple-400/60'}">
-                            ${ev.done ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
-                        </button>
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-sec text-[10px] font-bold">${esc(ev.category || 'Visita')}</span>
-                                <span class="text-[11px] font-bold text-sec">${formatDateIT(ev.date)} • ${esc(ev.time || '09:30')}</span>
-                                ${ev.actor ? `<span class="text-[10px] text-muted">(${esc(ev.actor)})</span>` : ''}
-                            </div>
-                            <p class="text-sm font-extrabold text-main mt-1 ${ev.done ? 'line-through' : ''}">${esc(ev.title)}</p>
-                            ${ev.notes ? `<p class="text-xs text-muted mt-0.5">${esc(ev.notes)}</p>` : ''}
-                            <div class="flex items-center gap-2 mt-2.5">
-                                <button onclick="downloadEventIcs(${ev.id})" class="bubble-btn px-2.5 py-1 rounded-xl glass-surface text-[11px] font-bold text-sec"><i class="fa-regular fa-bell mr-1"></i>Avviso (.ics)</button>
-                                <button onclick="deleteEvent(${ev.id})" class="bubble-btn px-2.5 py-1 rounded-xl glass-surface text-[11px] font-bold text-rose-400"><i class="fa-solid fa-trash-can mr-1"></i>Elimina</button>
+                ${sorted.length ? sorted.map(ev => {
+                    const vd = diaryByEvent.get(String(ev.id));
+                    const isDiaryOpen = String(visitDiaryOpenEventId || '') === String(ev.id);
+                    return `
+                    <div class="glass-card p-4 space-y-2.5 ${ev.done ? 'opacity-65' : ''}">
+                        <div class="flex items-start gap-3">
+                            <button onclick="toggleEventDone(${jsArg(ev.id)})" class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${ev.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-purple-400/60'}">
+                                ${ev.done ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+                            </button>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-sec text-[10px] font-bold">${esc(ev.category || 'Visita')}</span>
+                                    <span class="text-[11px] font-bold text-sec">${formatDateIT(ev.date)}${ev.time ? ' • ' + esc(ev.time) : ''}</span>
+                                    ${ev.actor ? `<span class="text-[10px] text-muted">(${esc(ev.actor)})</span>` : ''}
+                                </div>
+                                <p class="text-sm font-extrabold text-main mt-1 ${ev.done ? 'line-through' : ''}">${esc(ev.title)}</p>
+                                ${ev.notes ? `<p class="text-xs text-muted mt-0.5">${esc(ev.notes)}</p>` : ''}
+                                ${vd && vd.text ? `<p class="text-[11px] text-sec mt-1.5 p-2 rounded-xl glass-surface"><i class="fa-solid fa-book-medical mr-1"></i><strong>Diario visita:</strong> ${esc(vd.text)}</p>` : ''}
+                                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                                    <button onclick="openEventEditModal(${jsArg(ev.id)})" class="bubble-btn px-2.5 py-1 rounded-xl glass-surface text-[11px] font-bold text-main"><i class="fa-solid fa-pen mr-1"></i>Modifica</button>
+                                    <button onclick="toggleVisitDiaryForm(${jsArg(ev.id)})" class="bubble-btn px-2.5 py-1 rounded-xl glass-surface text-[11px] font-bold text-sec"><i class="fa-solid fa-feather mr-1"></i>${vd ? 'Diario' : 'Diario visita'}</button>
+                                    <button onclick="downloadEventIcs(${jsArg(ev.id)})" class="bubble-btn px-2.5 py-1 rounded-xl glass-surface text-[11px] font-bold text-sec"><i class="fa-regular fa-calendar-plus mr-1"></i>.ics</button>
+                                    <button onclick="deleteEvent(${jsArg(ev.id)})" class="bubble-btn px-2.5 py-1 rounded-xl glass-surface text-[11px] font-bold text-rose-400"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
                             </div>
                         </div>
-                    </div>`).join('') : `<div class="glass-card p-8 text-center text-xs text-muted">Nessun appuntamento ancora. Clicca <strong>+ Nuovo</strong> oppure aggiungili dalla scheda <strong>Esami SSN Italia</strong>!</div>`}
+                        ${isDiaryOpen ? `<div class="p-3 rounded-2xl glass-surface space-y-2">
+                            <p class="text-[11px] font-bold text-sec">Diario dopo la visita</p>
+                            <textarea id="vd-text-${esc(String(ev.id))}" rows="2" placeholder="Cosa vi ha detto il medico, come è andata, emozioni..." class="w-full px-3 py-2 glass-input text-xs">${esc(vd?.text || '')}</textarea>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="saveVisitDiary(${jsArg(ev.id)}, ${jsArg(ev.title)}, ${jsArg(ev.date || '')})" class="bubble-btn btn-primary px-3.5 py-1.5 rounded-xl text-xs font-bold">Salva diario</button>
+                                <button type="button" onclick="visitDiaryOpenEventId=null;renderApp()" class="bubble-btn glass-surface px-3 py-1.5 rounded-xl text-xs font-bold text-muted">Chiudi</button>
+                            </div>
+                        </div>` : ''}
+                    </div>`;
+                }).join('') : `
+                    <div class="glass-card p-8 text-center space-y-2">
+                        <i class="fa-regular fa-calendar text-3xl text-muted opacity-50"></i>
+                        <p class="text-sm font-bold text-main">Nessun impegno ancora</p>
+                        <p class="text-xs text-muted">Aggiungi una visita o imposta la data reale dal <strong>Percorso SSN</strong>.</p>
+                    </div>`}
             </div>
-        ` : `
-            <div class="space-y-3">
-                ${renderControlliGemelli(addedRecIds)}
-                ${[1,2,3].map(tr => `
-                    <div class="glass-card p-4 space-y-2.5">
-                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-sec">${tr}° Trimestre — Esami Consigliati SSN</h3>
-                        ${SSN_EXAMS.filter(x => x.trim === tr).map(ex => {
-                            const isAdded = addedRecIds.has(ex.id);
-                            return `<div class="p-3 rounded-2xl glass-surface flex items-center justify-between gap-3">
-                                <div class="min-w-0">
-                                    <span class="text-[10px] font-extrabold text-fuchsia-400">${/^\d/.test(ex.w) ? 'Sett. ' : ''}${esc(ex.w)}</span>
-                                    <p class="text-xs font-extrabold text-main">${esc(ex.title)}</p>
-                                    <p class="text-[11px] text-muted">${esc(ex.note)}</p>
-                                </div>
-                                ${isAdded
-                                    ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold shrink-0"><i class="fa-solid fa-check mr-1"></i>In Agenda</span>`
-                                    : `<button onclick="prefillRecommendedEvent('${ex.id}')" class="bubble-btn btn-primary px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0">+ Agenda</button>`}
-                            </div>`;
-                        }).join('')}
-                    </div>`).join('')}
-                <div class="glass-card p-4">${confirmLineHtml()}</div>
-            </div>
-        `}
+        ` : renderPercorsoSsn()}
     </div>`;
 }
 
-function gemelliDataBreve(wi) { return formatDateIT(dataSettimanaISO(wi[0], wi[1])); }
-function renderControlliGemelli(addedRecIds) {
-    if (!gemelliAttivi()) return '';
-    const T = TESTI_GEMELLI.agenda;
-    if (tipoGemelli() !== 'bicoriali') {
-        return `<div id="gemelli-controlli" class="glass-card p-4 space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wider text-sec">${esc(T.titolo.replace(' (due placente)', ''))}</h3>
-            <p class="text-sm text-main leading-relaxed">${esc(TESTI_GEMELLI.tipoGemelli)}</p>
-            <p class="text-[11px] text-muted leading-relaxed">${esc(TESTI_GEMELLI.fraseFissa)}</p></div>`;
-    }
-    return `<div id="gemelli-controlli" class="glass-card p-4 space-y-2.5">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-sec">${esc(T.titolo)}</h3>
-        ${T.intro.map(x => `<p class="text-[11px] text-muted leading-relaxed">${esc(x)}</p>`).join('')}
-        ${T.voci.map(ex => {
-            const quando = ex.wi ? (ex.wi2 ? `circa ${gemelliDataBreve(ex.wi)} – ${gemelliDataBreve(ex.wi2)}` : `circa ${gemelliDataBreve(ex.wi)}`) : '';
-            const esempi = ex.esempi ? `<p class="text-[10px] text-muted">Esempio di date: ${ex.esempi.map(w => formatDateIT(dataSettimanaISO(w, 0)).replace(/ \d{4}$/, '')).join(', ')}</p>` : '';
-            const label = `<span class="text-[10px] font-extrabold text-fuchsia-400">${/^(\d|circa \d)/i.test(ex.w) ? 'Sett. ' : ''}${esc(ex.w)}${quando ? ' • ' + esc(quando) : ''}</span>`;
-            const corpo = `<div class="min-w-0">${label}<p class="text-xs font-extrabold text-main">${esc(ex.title)}</p><p class="text-[11px] text-muted">${esc(ex.note)}</p>${esempi}</div>`;
-            if (ex.tipo !== 'fisso') return `<div class="gem-esame gem-info p-3 rounded-2xl glass-surface" data-id="${esc(ex.id)}">${corpo}</div>`;
-            const isAdded = addedRecIds.has(ex.id);
-            return `<div class="gem-esame p-3 rounded-2xl glass-surface flex items-center justify-between gap-3" data-id="${esc(ex.id)}">
-                ${corpo}
-                ${isAdded
-                    ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold shrink-0"><i class="fa-solid fa-check mr-1"></i>In Agenda</span>`
-                    : `<button onclick="prefillRecommendedEvent('${esc(ex.id)}')" class="bubble-btn btn-primary px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0">+ Agenda</button>`}
-            </div>`;
-        }).join('')}
-        <div id="gemelli-incerto" class="pt-1 space-y-1">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-muted">${esc(T.incertoTitolo)}</p>
-            ${T.incerto.map(x => `<p class="text-[10px] text-muted leading-snug">• ${esc(x)}</p>`).join('')}
-        </div>
-    </div>`;
-}
 function openEventModal(prefill = null) {
+    document.getElementById('event-edit-id').value = '';
     document.getElementById('event-recommended-id').value = prefill?.id || '';
     document.getElementById('event-title').value = prefill?.title || '';
     document.getElementById('event-date').value = prefill?.date || formatDateISO(new Date());
-    document.getElementById('event-time').value = '09:30';
-    document.getElementById('event-category').value = prefill?.cat || 'Visita';
-    document.getElementById('event-notes').value = prefill?.note || '';
+    document.getElementById('event-time').value = prefill?.time || '09:30';
+    document.getElementById('event-category').value = prefill?.cat || prefill?.category || 'Visita';
+    document.getElementById('event-notes').value = prefill?.note || prefill?.notes || '';
+    document.getElementById('event-modal').classList.replace('hidden', 'flex');
+}
+function openEventEditModal(id) {
+    const ev = (state.events || []).find(x => String(x.id) === String(id));
+    if (!ev) return;
+    document.getElementById('event-edit-id').value = String(ev.id);
+    document.getElementById('event-recommended-id').value = ev.recommendedId || '';
+    document.getElementById('event-title').value = ev.title || '';
+    document.getElementById('event-date').value = ev.date || formatDateISO(new Date());
+    document.getElementById('event-time').value = ev.time || '';
+    document.getElementById('event-category').value = ev.category || 'Visita';
+    document.getElementById('event-notes').value = ev.notes || '';
     document.getElementById('event-modal').classList.replace('hidden', 'flex');
 }
 function prefillRecommendedEvent(id) {
@@ -3968,12 +4027,28 @@ function prefillRecommendedEvent(id) {
 function closeEventModal() { document.getElementById('event-modal').classList.replace('flex', 'hidden'); }
 function addEvent(e) {
     e.preventDefault();
+    const editId = (document.getElementById('event-edit-id')?.value || '').trim();
     const title = document.getElementById('event-title').value.trim();
     const date = document.getElementById('event-date').value;
-    const time = document.getElementById('event-time').value || '09:30';
+    const time = document.getElementById('event-time').value || '';
     const category = document.getElementById('event-category').value;
     const notes = document.getElementById('event-notes').value.trim();
     const recommendedId = document.getElementById('event-recommended-id').value || null;
+    if (editId) {
+        const ev = (state.events || []).find(x => String(x.id) === editId);
+        if (ev) {
+            ev.title = title; ev.date = date; ev.time = time; ev.category = category; ev.notes = notes;
+            if (ev.percorsoId && state.percorso && state.percorso[ev.percorsoId]) {
+                state.percorso[ev.percorsoId].dataPrenotata = date;
+                state.percorso[ev.percorsoId].oraPrenotata = time;
+            }
+        }
+        closeEventModal();
+        saveState(`Aggiornato impegno: ${title}`, 'agenda');
+        renderApp();
+        showToast('Appuntamento aggiornato');
+        return;
+    }
     state.events.push({ id: uid(), title, date, time, category, notes, recommendedId, done: false, actor: currentActor });
     closeEventModal();
     activeAgendaSub = 'impegni';
@@ -3982,12 +4057,19 @@ function addEvent(e) {
     showToast('Appuntamento aggiunto');
 }
 function toggleEventDone(id) {
-    const ev = state.events.find(x => x.id === id);
-    if (ev) { ev.done = !ev.done; saveState(); renderApp(); }
+    const ev = state.events.find(x => String(x.id) === String(id));
+    if (ev) {
+        ev.done = !ev.done;
+        if (ev.percorsoId && state.percorso && state.percorso[ev.percorsoId]) {
+            state.percorso[ev.percorsoId].stato = ev.done ? 'fatta' : 'prenotata';
+            if (ev.done && !state.percorso[ev.percorsoId].dataFatta) state.percorso[ev.percorsoId].dataFatta = ev.date || formatDateISO(new Date());
+        }
+        saveState(); renderApp();
+    }
 }
-function deleteEvent(id) { state.events = state.events.filter(x => x.id !== id); saveState(); renderApp(); }
+function deleteEvent(id) { state.events = state.events.filter(x => String(x.id) !== String(id)); saveState(); renderApp(); }
 function downloadEventIcs(id) {
-    const ev = state.events.find(x => x.id === id);
+    const ev = state.events.find(x => String(x.id) === String(id));
     if (!ev || !ev.date) return;
     const dt = ev.date.replace(/-/g,'') + 'T' + (ev.time||'09:30').replace(':','') + '00';
     const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:${ev.title}\r\nDTSTART:${dt}\r\nDESCRIPTION:${(ev.notes||'').replace(/\n/g,' ')}\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Promemoria domani\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
@@ -4033,11 +4115,11 @@ function renderChecklist() {
                 <div class="space-y-2">
                     ${items.map(it => `
                         <div class="p-3 rounded-2xl glass-surface flex items-center gap-3">
-                            <button onclick="toggleCheckItem('${listKey}', ${it.id})" class="w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 ${it.done?'bg-emerald-500 border-emerald-500 text-white':'border-purple-400/60'}">
+                            <button onclick="toggleCheckItem('${listKey}', ${jsArg(it.id)})" class="w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 ${it.done?'bg-emerald-500 border-emerald-500 text-white':'border-purple-400/60'}">
                                 ${it.done ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
                             </button>
                             <span class="text-xs font-semibold flex-1 ${it.done?'line-through text-muted':'text-main'}">${esc(it.text)}</span>
-                            <button onclick="deleteCheckItem('${listKey}', ${it.id})" class="text-muted hover:text-rose-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
+                            <button onclick="deleteCheckItem('${listKey}', ${jsArg(it.id)})" class="text-muted hover:text-rose-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
                         </div>`).join('')}
                 </div>
             </div>
@@ -4084,11 +4166,11 @@ function addCheckItem(key) {
     renderApp();
 }
 function toggleCheckItem(key, id) {
-    const it = (state.checklists[key] || []).find(x => x.id === id);
+    const it = (state.checklists[key] || []).find(x => String(x.id) === String(id));
     if (it) { it.done = !it.done; saveState(); renderApp(); }
 }
 function deleteCheckItem(key, id) {
-    state.checklists[key] = (state.checklists[key] || []).filter(x => x.id !== id);
+    state.checklists[key] = (state.checklists[key] || []).filter(x => String(x.id) !== String(id));
     saveState(); renderApp();
 }
 // --- SPESE: stato di ogni spesa ---
@@ -4345,6 +4427,7 @@ function renderAltro() {
         { k:'giornox', l:'Giorno X', i:'fa-hospital' },
         { k:'sipuo', l:'Si può?', i:'fa-utensils' },
         { k:'nomi', l:'Nomi', i:'fa-heart' },
+        { k:'rumori', l:'Rumori bianchi', i:'fa-wind' },
         { k:'medico', l:'Voglie & Medico', i:'fa-stethoscope' }
     ];
     return `<div class="space-y-4 fade-in">
@@ -4355,6 +4438,7 @@ function renderAltro() {
           activeAltroSub === 'giornox' ? renderGiornoX() :
           activeAltroSub === 'sipuo' ? renderSiPuo() :
           activeAltroSub === 'nomi' ? renderNomi() :
+          activeAltroSub === 'rumori' ? renderRumori() :
           renderVoglieMedico()}
     </div>`;
 }
@@ -4398,7 +4482,7 @@ function renderDiarioFoto() {
                     <div class="glass-card p-4 space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-[11px] font-bold text-sec">${formatDateIT(en.date)} • Sett. ${en.week} • Da ${en.actor==='L'?momName():dadName()}</span>
-                            <button onclick="deleteDiaryEntry(${en.id})" class="text-muted hover:text-rose-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
+                            <button onclick="deleteDiaryEntry(${jsArg(en.id)})" class="text-muted hover:text-rose-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
                         </div>
                         <h4 class="text-sm font-extrabold text-main">${esc(en.title)}</h4>
                         <p class="text-xs text-main/90 whitespace-pre-line leading-relaxed">${esc(en.body)}</p>
@@ -4428,7 +4512,7 @@ function renderDiarioFoto() {
                         <div class="relative aspect-square bg-black/30">
                             <img data-storage-path="${esc(p.path)}" onclick="openLightboxByPath(${jsArg(p.path)},${jsArg(p.caption)},${jsArg((p.category || '') + ' • Sett. ' + p.week)})" class="w-full h-full object-cover cursor-pointer" alt="${esc(p.caption)}">
                             <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-[10px] font-bold text-white">${esc(p.category||'Foto')}</span>
-                            <button onclick="deleteMediaItem(${p.id})" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/65 text-rose-300 flex items-center justify-center text-[11px]"><i class="fa-solid fa-trash-can"></i></button>
+                            <button onclick="deleteMediaItem(${jsArg(p.id)})" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/65 text-rose-300 flex items-center justify-center text-[11px]"><i class="fa-solid fa-trash-can"></i></button>
                         </div>
                         <div class="p-2.5">
                             <p class="text-xs font-bold text-main truncate">${esc(p.caption || 'Senza titolo')}</p>
@@ -4436,33 +4520,7 @@ function renderDiarioFoto() {
                         </div>
                     </div>`).join('') : `<div class="col-span-full glass-card p-6 text-center text-xs text-muted">Nessuna foto caricata ancora.</div>`}
             </div>
-        ` : `
-            <div class="glass-card p-5 space-y-3">
-                <h3 class="text-sm font-extrabold text-main">Archivio Referti & Impegnative (PDF / Foto)</h3>
-                <input id="doc-caption" type="text" placeholder="Titolo documento (es. Esami Sangue Ottobre)" class="w-full px-3.5 py-2.5 glass-input text-xs">
-                <label class="bubble-btn btn-primary w-full py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-solid ${isUploadingMedia?'fa-circle-notch fa-spin':'fa-file-arrow-up'}"></i>
-                    <span>${isUploadingMedia ? 'Caricamento...' : 'Carica Referto PDF o Foto'}</span>
-                    <input type="file" accept="application/pdf,image/*" onchange="uploadMediaFile(event, 'doc')" class="hidden" ${isUploadingMedia?'disabled':''}>
-                </label>
-            </div>
-            <div class="space-y-2">
-                ${docs.length ? docs.map(d => `
-                    <div class="glass-card p-3.5 flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-10 h-10 rounded-2xl bg-purple-500/20 text-sec flex items-center justify-center shrink-0"><i class="fa-solid ${d.mime==='application/pdf'?'fa-file-pdf':'fa-file-image'}"></i></span>
-                            <div class="min-w-0">
-                                <p class="text-xs font-extrabold text-main truncate">${esc(d.caption || d.fileName)}</p>
-                                <p class="text-[10px] text-muted">${formatDateIT(d.date)} • Sett. ${d.week}</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="openMediaDocument(${jsArg(d.path)})" class="bubble-btn px-3 py-1.5 rounded-xl btn-primary text-[11px] font-bold">Apri</button>
-                            <button onclick="deleteMediaItem(${d.id})" class="bubble-btn w-8 h-8 rounded-xl glass-surface text-rose-400 flex items-center justify-center text-xs"><i class="fa-solid fa-trash-can"></i></button>
-                        </div>
-                    </div>`).join('') : `<div class="glass-card p-6 text-center text-xs text-muted">Nessun referto salvato ancora.</div>`}
-            </div>
-        `}
+        ` : renderRefertiOrdinati(docs)}
     </div>`;
 }
 
@@ -4509,13 +4567,17 @@ async function uploadMediaFile(e, kind) {
         ? ((document.getElementById('photo-caption')?.value || '').trim() || file.name)
         : ((document.getElementById('doc-caption')?.value || '').trim() || file.name);
     const category = kind === 'photo' ? (document.getElementById('photo-cat')?.value || 'Ecografia') : 'Referto';
+    const docType = kind === 'doc' ? (document.getElementById('doc-type')?.value || 'Altro') : undefined;
+    const docDate = kind === 'doc' ? (document.getElementById('doc-date')?.value || formatDateISO(new Date())) : formatDateISO(new Date());
+    const docWeekRaw = kind === 'doc' ? parseInt(document.getElementById('doc-week')?.value || '', 10) : NaN;
+    const docWeek = isFinite(docWeekRaw) && docWeekRaw >= 1 && docWeekRaw <= 42 ? docWeekRaw : getPregnancyStats().week;
     isUploadingMedia = true;
     renderApp();
     try {
         const path = await uploadToBucket(file, kind === 'photo' ? 'photos' : 'referti');
         state.mediaItems.unshift({
             id: uid(), kind, path, fileName: file.name, mime: file.type || '',
-            caption, category, date: formatDateISO(new Date()), week: getPregnancyStats().week, actor: currentActor
+            caption, category, docType, date: docDate, week: docWeek, actor: currentActor
         });
         saveState(kind === 'photo' ? `Nuova foto: ${caption}` : `Nuovo referto: ${caption}`, 'altro', 'diario');
         showToast('Caricato nel Cloud privato!');
@@ -4550,11 +4612,11 @@ async function openMediaDocument(path) {
 
 async function deleteMediaItem(id) {
     if (!confirm('Eliminare definitivamente questo file dall’archivio di coppia?')) return;
-    const item = state.mediaItems.find(m => m.id === id);
+    const item = state.mediaItems.find(m => String(m.id) === String(id));
     if (item?.path) {
         try { ensureSupabaseClient(); await supabaseClient.storage.from(MEDIA_BUCKET).remove([item.path]); } catch (_) {}
     }
-    state.mediaItems = state.mediaItems.filter(m => m.id !== id);
+    state.mediaItems = state.mediaItems.filter(m => String(m.id) !== String(id));
     saveState(); renderApp();
 }
 
@@ -4579,7 +4641,7 @@ async function addDiaryEntry() {
     renderApp();
     showToast('Lettera salvata nella Capsula!');
 }
-function deleteDiaryEntry(id) { if (!confirm('Eliminare questa lettera dalla Capsula del Tempo?')) return; state.diaryEntries = state.diaryEntries.filter(x => x.id !== id); saveState(); renderApp(); }
+function deleteDiaryEntry(id) { if (!confirm('Eliminare questa lettera dalla Capsula del Tempo?')) return; state.diaryEntries = state.diaryEntries.filter(x => String(x.id) !== String(id)); saveState(); renderApp(); }
 
 // --- STEP 3: GIORNO X (TIMER CONTRAZIONI + PIANO DEL PARTO + CONTATTI) ---
 function renderGiornoX() {
@@ -4688,7 +4750,7 @@ function renderGiornoX() {
                         </div>
                         <div class="flex items-center gap-1.5">
                             <a href="tel:${esc(c.phone)}" class="bubble-btn w-8 h-8 rounded-full btn-primary flex items-center justify-center text-xs"><i class="fa-solid fa-phone"></i></a>
-                            <button onclick="deleteContact(${c.id})" class="w-8 h-8 rounded-full glass-surface text-rose-400 flex items-center justify-center text-xs"><i class="fa-solid fa-trash-can"></i></button>
+                            <button onclick="deleteContact(${jsArg(c.id)})" class="w-8 h-8 rounded-full glass-surface text-rose-400 flex items-center justify-center text-xs"><i class="fa-solid fa-trash-can"></i></button>
                         </div>
                     </div>`).join('') : `<p class="text-xs text-muted text-center py-2">Aggiungi il numero di ginecologo, ostetrica e nonni.</p>`}
             </div>
@@ -4747,7 +4809,7 @@ function addContact(e) {
     saveState('Nuovo contatto rapido aggiunto', 'altro', 'giornox');
     renderApp();
 }
-function deleteContact(id) { state.contacts = state.contacts.filter(c => c.id !== id); saveState(); renderApp(); }
+function deleteContact(id) { state.contacts = state.contacts.filter(c => String(c.id) !== String(id)); saveState(); renderApp(); }
 function openHospitalMaps() {
     const q = (state.hospitalAddress || state.birthPlan?.hospital || 'Pronto Soccorso Ostetrico').trim();
     window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q), '_blank', 'noopener');
@@ -4849,10 +4911,10 @@ function renderNomi() {
     const daVotare = nomiDaVotare().length;
     const nMatch = nomiMatch().length;
     const tab = (k, l, badge) => `<button id="nomi-tab-${k}" onclick="activeNomiSub='${k}';renderApp()" class="bubble-btn py-2.5 rounded-xl text-xs font-bold ${activeNomiSub===k?'btn-primary':'text-muted'}">${l}${badge ? ` <span class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] ${activeNomiSub===k?'bg-white/25':'bg-fuchsia-500/30 text-fuchsia-200'}">${badge}</span>` : ''}</button>`;
-    const body = activeNomiSub === 'vota' ? renderNomiVota(me, other) : activeNomiSub === 'match' ? renderNomiMatch() : renderNomiAggiungi(me, other);
+    const body = activeNomiSub === 'vota' ? renderNomiVota(me, other) : activeNomiSub === 'match' ? renderNomiMatch() : activeNomiSub === 'catalogo' ? renderNomiCatalogo() : renderNomiAggiungi(me, other);
     return `<div class="space-y-4 fade-in">
-        <div class="grid grid-cols-3 gap-1.5 glass-surface p-1.5 rounded-2xl">
-            ${tab('aggiungi', 'Aggiungi', 0)}${tab('vota', 'Vota', daVotare)}${tab('match', 'Match', nMatch)}
+        <div class="grid grid-cols-4 gap-1 glass-surface p-1.5 rounded-2xl">
+            ${tab('aggiungi', 'Aggiungi', 0)}${tab('catalogo', '66 Nomi', 0)}${tab('vota', 'Vota', daVotare)}${tab('match', 'Match', nMatch)}
         </div>
         ${gemelliAttivi() ? `<p id="nomi-gemelli-nota" class="text-[11px] text-muted px-1">Una sola lista per i due bambini: scegli per A o B.</p>` : ''}
         ${body}
@@ -5045,9 +5107,9 @@ function renderVoglieMedico() {
             <div class="space-y-2">
                 ${(state.doctorQuestions || []).map(q => `
                     <div class="p-3 rounded-2xl glass-surface flex items-center gap-2.5">
-                        <button onclick="toggleDoctorQ(${q.id})" class="w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 ${(q.done ?? q.asked)?'bg-emerald-500 border-emerald-500 text-white':'border-purple-400/60'}">${(q.done ?? q.asked)?'<i class="fa-solid fa-check text-[10px]"></i>':''}</button>
+                        <button onclick="toggleDoctorQ(${jsArg(q.id)})" class="w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 ${(q.done ?? q.asked)?'bg-emerald-500 border-emerald-500 text-white':'border-purple-400/60'}">${(q.done ?? q.asked)?'<i class="fa-solid fa-check text-[10px]"></i>':''}</button>
                         <span class="text-xs flex-1 ${(q.done ?? q.asked)?'line-through text-muted':'text-main font-medium'}">${esc(q.text || q.question || '')}${q.answer ? `<br><span class="text-[11px] text-sec">Risposta: ${esc(q.answer)}</span>` : ''}</span>
-                        <button onclick="deleteDoctorQ(${q.id})" class="text-muted hover:text-rose-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
+                        <button onclick="deleteDoctorQ(${jsArg(q.id)})" class="text-muted hover:text-rose-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
                     </div>`).join('') || `<p class="text-xs text-muted text-center py-2">Nessuna domanda in sospeso.</p>`}
             </div>
         </div>
@@ -5065,7 +5127,7 @@ function renderVoglieMedico() {
                 ${(state.cravings || []).map(c => `
                     <span class="px-3 py-1.5 rounded-full glass-surface text-xs font-bold flex items-center gap-2">
                         <span>${c.type==='voglia'?'😋':'🤢'} ${esc(c.text)}</span>
-                        <button onclick="deleteCraving(${c.id})" class="text-muted hover:text-rose-400"><i class="fa-solid fa-xmark"></i></button>
+                        <button onclick="deleteCraving(${jsArg(c.id)})" class="text-muted hover:text-rose-400"><i class="fa-solid fa-xmark"></i></button>
                     </span>`).join('') || `<p class="text-xs text-muted">Nessuna nota ancora.</p>`}
             </div>
         </div>
@@ -5077,8 +5139,8 @@ function addDoctorQ() {
     state.doctorQuestions.unshift({ id: uid(), text: t, done: false, actor: currentActor });
     saveState(`Nuova domanda medico`, 'altro', 'medico'); renderApp();
 }
-function toggleDoctorQ(id) { const q = state.doctorQuestions.find(x => x.id === id); if (q) { q.done = !(q.done ?? q.asked); if ('asked' in q) q.asked = q.done; saveState(); renderApp(); } }
-function deleteDoctorQ(id) { state.doctorQuestions = state.doctorQuestions.filter(x => x.id !== id); saveState(); renderApp(); }
+function toggleDoctorQ(id) { const q = state.doctorQuestions.find(x => String(x.id) === String(id)); if (q) { q.done = !(q.done ?? q.asked); if ('asked' in q) q.asked = q.done; saveState(); renderApp(); } }
+function deleteDoctorQ(id) { state.doctorQuestions = state.doctorQuestions.filter(x => String(x.id) !== String(id)); saveState(); renderApp(); }
 function addCraving() {
     const text = (document.getElementById('craving-input')?.value || '').trim();
     const type = document.getElementById('craving-type')?.value || 'voglia';
@@ -5086,7 +5148,7 @@ function addCraving() {
     state.cravings.unshift({ id: uid(), text, type, actor: currentActor });
     saveState(`${type==='voglia'?'Nuova voglia':'Nuovo fastidio'}: ${text}`, 'altro', 'medico'); renderApp();
 }
-function deleteCraving(id) { state.cravings = state.cravings.filter(x => x.id !== id); saveState(); renderApp(); }
+function deleteCraving(id) { state.cravings = state.cravings.filter(x => String(x.id) !== String(id)); saveState(); renderApp(); }
 
 // ======================================================
 // ANTEPRIMA & STAMPA PDF (PIANO PARTO, VISITA, LIBRO DIARIO)
@@ -5126,8 +5188,10 @@ function openBirthPlanPdf() {
 function openVisitPdfPreview() {
     const stats = getPregnancyStats();
     const openQs = (state.doctorQuestions || []).filter(q => !(q.done ?? q.asked)).map(q => ({ ...q, text: q.text || q.question || '' }));
-    const logs = (state.mammaLogs || []).slice(0, 10);
-    const measures = (state.mammaMeasures || []).slice(0, 5);
+    const oldLogs = (state.momLogs && typeof state.momLogs === 'object' && !Array.isArray(state.momLogs)) ? Object.entries(state.momLogs).map(([d, v]) => ({ date: d, tags: Array.isArray(v?.symptoms) ? v.symptoms : [], note: v?.notes || '' })) : [];
+    const logs = [...(state.mammaLogs || []), ...oldLogs].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 10);
+    const oldMeasures = (Array.isArray(state.momMeasurements) ? state.momMeasurements : []).map(m => ({ ...m, weight: m.weight ?? m.weightKg ?? '', bp: m.bp || (m.sys && m.dia ? m.sys + '/' + m.dia : ''), week: m.week || '' }));
+    const measures = [...(state.mammaMeasures || []), ...oldMeasures].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 8);
     const html = `
         <div style="font-family:sans-serif;color:#111827;line-height:1.5;">
             <h1 style="font-size:20px;font-weight:800;color:#6d28d9;margin-bottom:4px;">Riepilogo Visita Ginecologica</h1>
@@ -5423,6 +5487,1050 @@ window.addEventListener('beforeinstallprompt', (e) => {
     deferredPwaPrompt = e;   // v3.1: lo usa il tasto «Aggiungi alla Home» in home
 });
 
+
+// ======================================================
+// v4 MODULI INNESTATI SU 55a9c7e (100% retrocompatibili)
+// ======================================================
+
+// --- 1. ACQUERELLI SVILUPPO (13 fasce, 26 WebP, diciture esatte verificate da Lumi) ---
+let corniceVista = 'sviluppo';
+const SVILUPPO_FASCE_V4 = [
+  { id: '01', da: 1,  a: 2,  s: "L'ovulo e lo spermatozoo: qui comincia tutto", p: "Qui comincia il vostro doppio viaggio" },
+  { id: '02', da: 3,  a: 4,  s: "Impianto: la blastocisti si annida nell'utero e nasce il piccolo sacco gestazionale", p: "Impianto: le due piccole vite si annidano nell'utero e cominciano a crescere" },
+  { id: '03', da: 5,  a: 5,  s: "Piccolo embrione a virgola, con il sacco vitellino", p: "Piccoli embrioni a virgola, con il sacco vitellino" },
+  { id: '04', da: 6,  a: 7,  s: "Embrione a C: testa, gemme degli arti e un cuoricino che comincia a battere", p: "Embrioni a C: testa, gemme degli arti e cuoricini che cominciano a battere" },
+  { id: '05', da: 8,  a: 9,  s: "Piccolo embrione con cuoricino e abbozzi di mani e piedi, che si distende", p: "Piccoli embrioni con cuoricini e abbozzi di mani e piedi, che si distendono" },
+  { id: '06', da: 10, a: 12, s: "Profilo definito, dita accennate, raccolto nel suo sacco", p: "Profili definiti, dita accennate, raccolti al sicuro" },
+  { id: '07', da: 13, a: 16, s: "Più slanciato, con un profilo dolce e le braccia vicino al viso", p: "Più slanciati, con profili dolci e le braccia vicino al viso" },
+  { id: '08', da: 17, a: 20, s: "Lineamenti dolci, mani vicino al volto, si muove nel sacco", p: "Lineamenti dolci, mani vicino al volto, si muovono insieme" },
+  { id: '09', da: 21, a: 24, s: "Più proporzionato: orecchie e profilo ben visibili, cordone morbido", p: "Più proporzionati: orecchie e profili ben visibili, cordoni morbidi" },
+  { id: '10', da: 25, a: 28, s: "Guance più piene, occhi chiusi mentre riposa, in una posizione comoda", p: "Guance più piene, occhi chiusi mentre riposano, ognuno in una posizione comoda" },
+  { id: '11', da: 29, a: 32, s: "Occupa più spazio nel sacco e comincia a girarsi a testa in giù", p: "Occupano più spazio e cercano la posizione più comoda per nascere" },
+  { id: '12', da: 33, a: 36, s: "A testa in giù, con le guance piene, tutto rannicchiato", p: "Con le guance piene, stretti e rannicchiati l'uno accanto all'altro" },
+  { id: '13', da: 37, a: 42, s: "Pronto a nascere: testa in giù, raccolto e sereno", p: "Pronti a nascere: stretti, raccolti e sereni" }
+];
+function svFasciaV4(w) {
+  w = Math.max(1, Math.min(42, Math.round(Number(w) || 1)));
+  return SVILUPPO_FASCE_V4.find(f => w >= f.da && w <= f.a) || SVILUPPO_FASCE_V4[0];
+}
+function svImgPathV4(w, due) { return './sviluppo/' + (due ? 'gem_' : 'sin_') + svFasciaV4(w).id + '.webp'; }
+function svDicituraV4(w, due) { const f = svFasciaV4(w); return due ? f.p : f.s; }
+function setCorniceVista(mode) { corniceVista = (mode === 'frutti') ? 'frutti' : 'sviluppo'; renderApp(); }
+function toggleCorniceVista() { corniceVista = (corniceVista === 'sviluppo') ? 'frutti' : 'sviluppo'; renderApp(); }
+
+// --- 2. PERCORSO VISITE ED ESAMI SSN + GEMELLI (30 tappe esatte da TAPPE_PERCORSO_SSN_LUMI.md) ---
+const PERCORSO_TAPPE_LUMI = [
+  { id:'p01', trim:1, finestra:'Sett. 6–10', sett_rif:8, titolo:'Prima visita ostetrica o ginecologica', tipo:'Visita', esenzione:'M06–M10', nota:"Porta tessera sanitaria, data dell'ultimo ciclo ed eventuali esami o terapie in corso.", per_chi:'tutti' },
+  { id:'p02', trim:1, finestra:'Sett. 6–10', sett_rif:8, titolo:'Primi esami del sangue e delle urine', tipo:'Esame', esenzione:'M06–M10', nota:"Gruppo sanguigno e Rh, Coombs, emocromo, glicemia, rosolia, toxoplasma, HIV, sifilide, epatite C, urine e urinocoltura. Porta impegnativa e tessera sanitaria; chiedi al laboratorio per il digiuno.", per_chi:'tutti' },
+  { id:'p03', trim:1, finestra:'Sett. 7–10', sett_rif:9, titolo:'Prima ecografia ostetrica (datazione)', tipo:'Ecografia', esenzione:'M07–M10', nota:"Conferma le settimane e la data presunta. Porta tessera sanitaria, impegnativa ed esami già eseguiti.", per_chi:'tutti' },
+  { id:'p04', trim:1, finestra:'Sett. 11–13+6', sett_rif:12, titolo:'Test combinato (translucenza nucale + prelievo)', tipo:'Ecografia', esenzione:'M11–M13', nota:"Screening facoltativo del 1° trimestre; per il DNA fetale (NIPT) costi ed esenzioni variano da regione a regione. Chiedete al ginecologo o al consultorio.", per_chi:'tutti' },
+  { id:'p05', trim:1, finestra:'Sett. 11–13+6', sett_rif:12, titolo:'Ecografia di corionicità e datazione gemelli', tipo:'Ecografia', esenzione:'M11–M13 / M50', nota:"Conferma numero di placente e sacchi e assegna un nome fisso in cartella (A e B); la datazione si fa sul gemello più grande. Porta i referti precedenti.", per_chi:'gemelli (generale)' },
+  { id:'p06', trim:1, finestra:'Sett. 12–13', sett_rif:12, titolo:'Controllo mensile toxoplasmosi (se non immune)', tipo:'Esame', esenzione:'M12–M13', nota:"Solo se il primo esame mostra che non c'è immunità; in quel caso si ripete ogni mese. Porta impegnativa e tessera sanitaria.", per_chi:'tutti' },
+  { id:'p07', trim:1, finestra:'Ott–Feb (qualsiasi sett.)', sett_rif:null, titolo:'Vaccino antinfluenzale', tipo:'Visita', esenzione:'Gratuito SSN', nota:"Consigliato e gratuito in qualsiasi trimestre durante la stagione influenzale. Chiedete al medico o al centro vaccinale; porta tessera sanitaria.", per_chi:'tutti' },
+  { id:'p08', trim:2, finestra:'Sett. 14–18', sett_rif:16, titolo:'Visita ostetrica di controllo (2° trimestre)', tipo:'Visita', esenzione:'M14–M18', nota:"Controllo di pressione, peso e andamento generale. Porta la cartella della gravidanza e gli ultimi referti.", per_chi:'tutti' },
+  { id:'p09', trim:2, finestra:'Sett. 14–18', sett_rif:16, titolo:'Esami di controllo del 2° trimestre', tipo:'Esame', esenzione:'M14–M18', nota:"Esame urine (rosolia entro la 17ª settimana se negativa al primo controllo, più toxo mensile se non immune). Porta impegnativa e tessera sanitaria.", per_chi:'tutti' },
+  { id:'p10', trim:2, finestra:'Sett. 19–21', sett_rif:20, titolo:'Ecografia morfologica', tipo:'Ecografia', esenzione:'M19–M21', nota:"Controllo completo di organi e crescita (con i gemelli dura un po' di più, per entrambi). Porta tessera sanitaria, impegnativa ed ecografie precedenti.", per_chi:'tutti' },
+  { id:'p11', trim:2, finestra:'Sett. 20–24', sett_rif:22, titolo:'Emocromo di controllo (gemelli)', tipo:'Esame', esenzione:'M20–M24 / M50', nota:"Con due bambini si controlla spesso il ferro un po' prima; se serve un integratore lo indica il medico. Porta impegnativa e tessera sanitaria.", per_chi:'gemelli (generale)' },
+  { id:'p12', trim:2, finestra:'Sett. 22–24', sett_rif:23, titolo:'Visita ostetrica di controllo', tipo:'Visita', esenzione:'M22–M24', nota:"Controllo pressione, peso e referto della morfologica. Porta la cartella della gravidanza e le domande scritte.", per_chi:'tutti' },
+  { id:'p13', trim:2, finestra:'Sett. 24', sett_rif:24, titolo:'Eco di crescita gemelli (1° controllo)', tipo:'Ecografia', esenzione:'M24 / M50', nota:"Misura di ciascun bambino e liquido di ogni sacco (in alcuni centri si fa ogni 4–6 settimane dalla 20ª o dalla 24ª). Porta il referto della morfologica.", per_chi:'gemelli (bicoriale)' },
+  { id:'p14', trim:2, finestra:'Sett. 24–28', sett_rif:26, titolo:'Curva da carico di glucosio (OGTT)', tipo:'Esame', esenzione:'M24–M28', nota:"Prescritta dal medico se ci sono fattori di rischio (talvolta anticipata a 16–18 sett.). A digiuno, dura circa 2 ore con 3 prelievi: porta qualcosa da leggere e resta seduta.", per_chi:'tutti' },
+  { id:'p15', trim:2, finestra:'Sett. 24–28', sett_rif:26, titolo:'Esami del sangue e delle urine (fine 2° trim.)', tipo:'Esame', esenzione:'M24–M28', nota:"Emocromo, esame urine e, se previsti, Coombs e toxoplasma mensile. Porta impegnativa e tessera sanitaria.", per_chi:'tutti' },
+  { id:'p16', trim:2, finestra:'Sett. 24–28', sett_rif:25, titolo:'Corso di accompagnamento alla nascita', tipo:'Visita', esenzione:'Gratuito SSN', nota:"Gratuito nei consultori e negli ospedali SSN (con i gemelli conviene prenotarlo intorno alla 24ª settimana). Informatevi presso il vostro consultorio o ospedale.", per_chi:'tutti' },
+  { id:'p17', trim:3, finestra:'Sett. 28', sett_rif:28, titolo:'Eco di crescita gemelli (2° controllo)', tipo:'Ecografia', esenzione:'M28 / M50', nota:"Controllo della crescita di A e B e del liquido amniotico secondo il calendario del ginecologo. Porta le ecografie precedenti.", per_chi:'gemelli (bicoriale)' },
+  { id:'p18', trim:3, finestra:'Sett. 28', sett_rif:28, titolo:'Profilassi anti-D (solo se mamma Rh negativa)', tipo:'Visita', esenzione:'M28', nota:"Prevista intorno alla 28ª settimana solo se il gruppo sanguigno della mamma è Rh negativo. Porta il referto del gruppo sanguigno e del test di Coombs.", per_chi:'tutti' },
+  { id:'p19', trim:3, finestra:'Sett. 27–36', sett_rif:28, titolo:'Vaccino pertosse (dTpa)', tipo:'Visita', esenzione:'Gratuito SSN', nota:"Consigliato a ogni gravidanza, idealmente verso la 28ª settimana, per proteggere il neonato nei primi mesi. Porta tessera sanitaria.", per_chi:'tutti' },
+  { id:'p20', trim:3, finestra:'Sett. 28–30', sett_rif:29, titolo:'Visita ostetrica di controllo (3° trimestre)', tipo:'Visita', esenzione:'M28–M30', nota:"Controllo pressione, peso, esami e organizzazione del terzo trimestre. Porta la cartella e gli ultimi referti.", per_chi:'tutti' },
+  { id:'p21', trim:3, finestra:'Sett. 30–32', sett_rif:31, titolo:'Ecografia di accrescimento (3° trimestre)', tipo:'Ecografia', esenzione:'M30–M32', nota:"Controllo di crescita, posizione e liquido amniotico. Porta tessera sanitaria, impegnativa e referto della morfologica.", per_chi:'singolo' },
+  { id:'p22', trim:3, finestra:'Sett. 32', sett_rif:32, titolo:'Eco di crescita gemelli (3° controllo)', tipo:'Ecografia', esenzione:'M32 / M50', nota:"Controllo crescita di entrambi, posizioni e liquido amniotico. Porta i referti delle ecografie precedenti.", per_chi:'gemelli (bicoriale)' },
+  { id:'p23', trim:3, finestra:'Sett. 32–36', sett_rif:33, titolo:'Protezione dal virus RSV (bronchiolite)', tipo:'Visita', esenzione:'Varia per regione', nota:"Due opzioni: vaccino alla mamma tra 32 e 36 settimane oppure anticorpo al neonato dopo la nascita (di solito si sceglie una delle due). Chiedete a ginecologo e pediatra cosa offre la vostra regione.", per_chi:'tutti' },
+  { id:'p24', trim:3, finestra:'Sett. 33–37', sett_rif:35, titolo:'Esami del sangue e urine del 3° trimestre', tipo:'Esame', esenzione:'M33–M37', nota:"Emocromo, epatite B (HBsAg), epatite C, HIV, esame urine (e toxo se non immune). Porta impegnativa e tessera sanitaria.", per_chi:'tutti' },
+  { id:'p25', trim:3, finestra:'Sett. 34–36', sett_rif:35, titolo:'Visita ostetrica e colloquio sul parto', tipo:'Visita', esenzione:'M34–M36', nota:"Occasione per chiarire dubbi sul parto, sull'ospedale e sui documenti necessari. Porta tutta la cartella e le domande.", per_chi:'tutti' },
+  { id:'p26', trim:3, finestra:'Sett. 35–37', sett_rif:36, titolo:'Tampone vaginale-rettale (Streptococco B)', tipo:'Esame', esenzione:'M35–M37', nota:"Prelievo rapido e indolore; ricorda di mettere poi il referto nella borsa per la sala parto.", per_chi:'tutti' },
+  { id:'p27', trim:3, finestra:'Sett. 36', sett_rif:36, titolo:'Eco di crescita gemelli e bilancio pre-parto', tipo:'Ecografia', esenzione:'M36 / M50', nota:"Controllo di crescita e posizioni di A e B e colloquio sulla finestra del parto (di solito tra 37ª e 38ª settimana nei bicoriali regolari). Porta tutta la cartella.", per_chi:'gemelli (bicoriale)' },
+  { id:'p28', trim:3, finestra:'Sett. 36–37', sett_rif:36, titolo:'Visita anestesiologica (epidurale) + ECG', tipo:'Visita', esenzione:'M36–M37', nota:"Colloquio per l'eventuale partoanalgesia. Porta gli ultimi esami del sangue (emocromo e coagulazione se richiesti dal punto nascita) e l'ECG.", per_chi:'tutti' },
+  { id:'p29', trim:3, finestra:'Sett. 38–40', sett_rif:38, titolo:'Presa in carico punto nascita e controlli a termine', tipo:'Visita', esenzione:'M38–M40', nota:"Apertura cartella in ospedale ed esame urine; eventuali tracciati (CTG) se indicati dal centro. Porta tutta la cartella, gruppo sanguigno e tampone.", per_chi:'singolo' },
+  { id:'p30', trim:3, finestra:'Sett. 41+', sett_rif:41, titolo:'Monitoraggio oltre il termine (CTG + eco)', tipo:'Visita', esenzione:'M41', nota:"Solo se il travaglio non inizia entro la 40ª settimana: tracciato e controllo del liquido secondo il protocollo dell'ospedale. Porta tutta la cartella.", per_chi:'singolo' }
+];
+
+let percTrimFilter = 'all'; // 'all' | '1' | '2' | '3'
+let percInfoOpen = false;
+let percDetailsOpen = {};
+let percBookingId = null;   // id tappa con modulo prenotazione aperto
+let percDoneId = null;      // id tappa con conferma fatta aperta
+let percDoneSectionOpen = false;
+
+function getPercorsoMap() {
+  if (!state.percorso || typeof state.percorso !== 'object' || Array.isArray(state.percorso)) state.percorso = {};
+  return state.percorso;
+}
+function getPercorsoEntry(id) {
+  const raw = getPercorsoMap()[id];
+  if (!raw || typeof raw !== 'object') return { stato: 'da_prenotare' };
+  const stato = raw.stato === 'in_agenda' ? 'prenotata' : (raw.stato || 'da_prenotare');
+  return { ...raw, stato };
+}
+function percIndicativeISO(settRif) {
+  if (settRif === null || settRif === undefined) return '';
+  const dpp = new Date((state.dueDate || defaultDueDate()) + 'T00:00:00');
+  dpp.setDate(dpp.getDate() - (40 - Number(settRif)) * 7);
+  return formatDateISO(dpp);
+}
+function formatShortDateIT(iso) {
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+}
+function formatFullDateIT(iso) {
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function getVisiblePercorsoTappe() {
+  const due = gemelliAttivi();
+  return PERCORSO_TAPPE_LUMI.filter(t => {
+    if (due) return t.per_chi !== 'singolo';
+    return t.per_chi === 'tutti' || t.per_chi === 'singolo';
+  });
+}
+
+function openPercorsoBook(id) { percBookingId = id; percDoneId = null; renderApp(); }
+function closePercorsoBook() { percBookingId = null; renderApp(); }
+function openPercorsoDone(id) { percDoneId = id; percBookingId = null; renderApp(); }
+function closePercorsoDone() { percDoneId = null; renderApp(); }
+function togglePercorsoDetail(id) { percDetailsOpen[id] = !percDetailsOpen[id]; renderApp(); }
+
+function savePercorsoBooking(e, id) {
+  e.preventDefault();
+  const tappa = PERCORSO_TAPPE_LUMI.find(t => t.id === id);
+  if (!tappa) return;
+  const dateVal = document.getElementById('perc-book-date-' + id)?.value || '';
+  const timeVal = document.getElementById('perc-book-time-' + id)?.value || '';
+  const luogoVal = (document.getElementById('perc-book-place-' + id)?.value || '').trim();
+  if (!dateVal) { showToast('Inserisci la data della prenotazione', 'error'); return; }
+  const map = getPercorsoMap();
+  const prev = getPercorsoEntry(id);
+  if (!Array.isArray(state.events)) state.events = [];
+  let ev = prev.eventId ? state.events.find(x => String(x.id) === String(prev.eventId)) : null;
+  if (!ev) ev = state.events.find(x => x.percorsoId === id);
+  const noteStr = luogoVal ? ('Luogo / Medico: ' + luogoVal) : '';
+  if (ev) {
+    ev.title = tappa.titolo;
+    ev.date = dateVal;
+    ev.time = timeVal;
+    ev.category = tappa.tipo;
+    ev.notes = noteStr;
+    ev.done = false;
+    ev.percorsoId = id;
+  } else {
+    ev = { id: uid(), title: tappa.titolo, date: dateVal, time: timeVal, category: tappa.tipo, notes: noteStr, percorsoId: id, done: false, actor: currentActor };
+    state.events.push(ev);
+  }
+  map[id] = {
+    ...prev,
+    stato: 'prenotata',
+    dataPrenotata: dateVal,
+    oraPrenotata: timeVal,
+    luogo: luogoVal,
+    eventId: ev.id
+  };
+  percBookingId = null;
+  saveState('Prenotata visita: ' + tappa.titolo, 'agenda');
+  renderApp();
+  showToast('Data salvata nel Percorso e in Agenda');
+}
+
+function savePercorsoDone(e, id) {
+  e.preventDefault();
+  const tappa = PERCORSO_TAPPE_LUMI.find(t => t.id === id);
+  if (!tappa) return;
+  const dateVal = document.getElementById('perc-done-date-' + id)?.value || formatDateISO(new Date());
+  const map = getPercorsoMap();
+  const prev = getPercorsoEntry(id);
+  map[id] = { ...prev, stato: 'fatta', dataFatta: dateVal };
+  if (Array.isArray(state.events)) {
+    const ev = (prev.eventId ? state.events.find(x => String(x.id) === String(prev.eventId)) : null) || state.events.find(x => x.percorsoId === id);
+    if (ev) ev.done = true;
+  }
+  percDoneId = null;
+  saveState('Completata tappa: ' + tappa.titolo, 'agenda');
+  renderApp();
+  showToast('Segnata come fatta');
+}
+
+function resetPercorsoTappa(id) {
+  const map = getPercorsoMap();
+  const prev = getPercorsoEntry(id);
+  if (prev.eventId && Array.isArray(state.events)) {
+    state.events = state.events.filter(x => String(x.id) !== String(prev.eventId));
+  }
+  delete map[id];
+  percBookingId = null;
+  percDoneId = null;
+  saveState('Ripristinata tappa percorso', 'agenda');
+  renderApp();
+  showToast('Riportata a Da prenotare');
+}
+
+function allegaRefertoDaPercorso(titolo) {
+  activeAltroSub = 'diario';
+  activeDiarioSub = 'referti';
+  switchTab('altro');
+  setTimeout(() => {
+    const el = document.getElementById('doc-caption');
+    if (el) { el.value = titolo; el.focus(); }
+  }, 80);
+}
+function aggiungiDomandaDaPercorso(titolo) {
+  activeAltroSub = 'medico';
+  switchTab('altro');
+  setTimeout(() => {
+    const el = document.getElementById('doctor-q-input');
+    if (el) { el.value = 'Per ' + titolo + ': '; el.focus(); }
+  }, 80);
+}
+
+function renderPercorsoSsn() {
+  const allTappe = getVisiblePercorsoTappe();
+  const filtered = percTrimFilter === 'all' ? allTappe : allTappe.filter(t => String(t.trim) === percTrimFilter);
+  const activeTappe = [];
+  const doneTappe = [];
+  filtered.forEach(t => {
+    const st = getPercorsoEntry(t.id);
+    if (st.stato === 'fatta') doneTappe.push({ t, st });
+    else activeTappe.push({ t, st });
+  });
+
+  const filterBtn = (k, label) => `<button type="button" onclick="percTrimFilter='${k}';renderApp()" class="bubble-btn px-3 py-1.5 rounded-full text-[11px] font-bold ${percTrimFilter===k?'btn-primary':'glass-surface text-muted'}">${label}</button>`;
+
+  const renderCard = ({ t, st }) => {
+    const indIso = percIndicativeISO(t.sett_rif);
+    const periodLine = t.finestra + (indIso ? ' · ~' + formatShortDateIT(indIso) : '');
+    const isBooking = percBookingId === t.id;
+    const isConfirmDone = percDoneId === t.id;
+    const isDetailOpen = !!percDetailsOpen[t.id];
+    const bookedDateStr = st.dataPrenotata ? formatFullDateIT(st.dataPrenotata) + (st.oraPrenotata ? ', ' + st.oraPrenotata : '') : '';
+
+    return `<div id="percorso-card-${t.id}" class="glass-card p-4 space-y-3">
+      <div class="space-y-1">
+        <p class="text-sm font-extrabold text-main leading-snug">${esc(t.titolo)}</p>
+        <p class="text-xs text-muted">${esc(periodLine)}</p>
+      </div>
+
+      ${st.stato === 'prenotata' ? `
+        <div class="p-3 rounded-2xl glass-surface border border-emerald-500/25 space-y-1">
+          <p class="text-xs font-extrabold text-main"><i class="fa-regular fa-calendar-check text-emerald-600 mr-1.5"></i>Prenotata · ${esc(bookedDateStr)}</p>
+          ${st.luogo ? `<p class="text-[11px] text-muted"><i class="fa-solid fa-location-dot mr-1"></i>${esc(st.luogo)}</p>` : ''}
+        </div>
+        ${!isBooking && !isConfirmDone ? `
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-perc-done="${t.id}" onclick="openPercorsoDone('${t.id}')" class="bubble-btn btn-primary px-3.5 py-2 rounded-xl text-xs font-bold"><i class="fa-solid fa-check mr-1.5"></i>Segna fatta</button>
+            <button type="button" data-perc-edit="${t.id}" onclick="openPercorsoBook('${t.id}')" class="bubble-btn glass-surface px-3.5 py-2 rounded-xl text-xs font-bold text-main"><i class="fa-regular fa-calendar mr-1.5"></i>Cambia data</button>
+          </div>` : ''}
+      ` : (!isBooking ? `
+        <div>
+          <button type="button" data-perc-book="${t.id}" onclick="openPercorsoBook('${t.id}')" class="bubble-btn btn-primary w-full py-2.5 rounded-2xl text-xs font-bold"><i class="fa-regular fa-calendar-plus mr-1.5"></i>Metti data prenotazione</button>
+        </div>` : '')}
+
+      ${isBooking ? `
+        <form onsubmit="savePercorsoBooking(event, '${t.id}')" class="p-3.5 rounded-2xl glass-surface space-y-2.5">
+          <p class="text-xs font-extrabold text-sec">${st.stato === 'prenotata' ? 'Cambia data prenotazione' : 'Inserisci data reale prenotazione'}</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-muted mb-1">Data reale *</label>
+              <input id="perc-book-date-${t.id}" type="date" required value="${esc(st.dataPrenotata || indIso || formatDateISO(new Date()))}" class="w-full px-3 py-2 glass-input text-xs font-bold">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-muted mb-1">Ora (opzionale)</label>
+              <input id="perc-book-time-${t.id}" type="time" value="${esc(st.oraPrenotata || '')}" class="w-full px-3 py-2 glass-input text-xs font-bold">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-muted mb-1">Luogo / Medico (opzionale)</label>
+            <input id="perc-book-place-${t.id}" type="text" placeholder="es. Ospedale Cremona · Dott.ssa Rossi" value="${esc(st.luogo || '')}" class="w-full px-3 py-2 glass-input text-xs">
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="submit" class="bubble-btn btn-primary flex-1 py-2 rounded-xl text-xs font-bold">Salva</button>
+            <button type="button" onclick="closePercorsoBook()" class="bubble-btn glass-surface px-3.5 py-2 rounded-xl text-xs font-bold text-muted">Annulla</button>
+          </div>
+        </form>` : ''}
+
+      ${isConfirmDone ? `
+        <form onsubmit="savePercorsoDone(event, '${t.id}')" class="p-3.5 rounded-2xl glass-surface space-y-2.5">
+          <p class="text-xs font-extrabold text-sec">Conferma data in cui è stata fatta</p>
+          <input id="perc-done-date-${t.id}" type="date" required value="${esc(st.dataPrenotata || formatDateISO(new Date()))}" class="w-full px-3 py-2 glass-input text-xs font-bold">
+          <div class="flex gap-2">
+            <button type="submit" class="bubble-btn btn-primary flex-1 py-2 rounded-xl text-xs font-bold">Conferma fatta</button>
+            <button type="button" onclick="closePercorsoDone()" class="bubble-btn glass-surface px-3.5 py-2 rounded-xl text-xs font-bold text-muted">Annulla</button>
+          </div>
+        </form>` : ''}
+
+      <div class="pt-1 border-t border-white/15">
+        <button type="button" data-perc-detail="${t.id}" onclick="togglePercorsoDetail('${t.id}')" class="text-[11px] font-bold text-muted hover:text-sec flex items-center gap-1">
+          <span>Dettagli (esenzione e cosa portare)</span>
+          <span>${isDetailOpen ? '▴' : '▾'}</span>
+        </button>
+        ${isDetailOpen ? `
+          <div class="mt-2.5 p-3 rounded-2xl glass-surface space-y-2 text-xs">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full glass-surface text-[10px] font-bold text-sec">Esenzione: ${esc(t.esenzione)}</span>
+              <span class="px-2 py-0.5 rounded-full glass-surface text-[10px] font-bold text-muted">${esc(t.tipo)}</span>
+            </div>
+            <p class="text-xs text-main leading-relaxed"><strong>Cosa portare / Nota:</strong> ${esc(t.nota)}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" onclick="allegaRefertoDaPercorso(${jsArg(t.titolo)})" class="bubble-btn px-2.5 py-1.5 rounded-xl glass-surface text-[11px] font-bold text-sec"><i class="fa-solid fa-file-arrow-up mr-1"></i>Allega referto</button>
+              <button type="button" onclick="aggiungiDomandaDaPercorso(${jsArg(t.titolo)})" class="bubble-btn px-2.5 py-1.5 rounded-xl glass-surface text-[11px] font-bold text-main"><i class="fa-solid fa-comment-medical mr-1"></i>Domanda medico</button>
+              ${st.stato !== 'da_prenotare' ? `<button type="button" onclick="resetPercorsoTappa('${t.id}')" class="bubble-btn px-2.5 py-1.5 rounded-xl glass-surface text-[11px] font-bold text-muted">Riporta a Da prenotare</button>` : ''}
+            </div>
+          </div>` : ''}
+      </div>
+    </div>`;
+  };
+
+  return `<div id="percorso-ssn-view" class="space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        ${filterBtn('all', 'Tutti')}
+        ${filterBtn('1', '1° trim.')}
+        ${filterBtn('2', '2° trim.')}
+        ${filterBtn('3', '3° trim.')}
+      </div>
+      <button type="button" id="percorso-info-btn" onclick="percInfoOpen=!percInfoOpen;renderApp()" aria-label="Informazioni percorso SSN" class="bubble-btn w-8 h-8 rounded-full glass-surface text-sec font-extrabold text-sm flex items-center justify-center shrink-0">ⓘ</button>
+    </div>
+
+    ${percInfoOpen ? `
+      <div id="percorso-info-box" class="glass-card p-4 space-y-2 text-xs text-main leading-relaxed">
+        <p class="font-semibold">Questa è una guida di massima basata sul percorso SSN italiano: il calendario preciso lo decide sempre il vostro ginecologo o la vostra ostetrica.</p>
+        <p class="text-[11px] text-muted"><strong>Esenzioni SSN:</strong> in gravidanza fisiologica il medico usa <strong>M01–M41</strong> (M + settimana); in gravidanza gemellare o monitoraggio dedicato può usare <strong>M50</strong>. Alcune gratuità variano da regione a regione.</p>
+        ${gemelliAttivi() && tipoGemelli() !== 'bicoriali' ? `<p class="text-[11px] text-sec">Nei gemelli che condividono la placenta le ecografie sono più ravvicinate (spesso ogni 2 settimane dalla 16ª): seguite il calendario del vostro centro.</p>` : ''}
+      </div>` : ''}
+
+    <div class="space-y-2.5">
+      ${activeTappe.length ? activeTappe.map(renderCard).join('') : '<div class="glass-card p-6 text-center text-xs text-muted">Tutte le tappe di questo filtro sono state completate.</div>'}
+    </div>
+
+    ${doneTappe.length ? `
+      <div id="percorso-done-section" class="glass-card p-4 space-y-2.5">
+        <button type="button" id="percorso-done-toggle" onclick="percDoneSectionOpen=!percDoneSectionOpen;renderApp()" class="w-full flex items-center justify-between text-xs font-extrabold text-main">
+          <span><i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i>Già fatte (${doneTappe.length})</span>
+          <span class="text-muted">${percDoneSectionOpen ? '▴' : '▾'}</span>
+        </button>
+        ${percDoneSectionOpen ? `<div class="space-y-2 pt-1">
+          ${doneTappe.map(({ t, st }) => `
+            <div class="p-2.5 rounded-xl glass-surface flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-main truncate"><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>${esc(t.titolo)}</p>
+                <p class="text-[10.5px] text-muted">Fatta il ${esc(formatFullDateIT(st.dataFatta || st.dataPrenotata || ''))}</p>
+              </div>
+              <button type="button" onclick="resetPercorsoTappa('${t.id}')" class="bubble-btn px-2 py-1 rounded-lg glass-surface text-[10px] font-bold text-muted shrink-0">Ripristina</button>
+            </div>`).join('')}
+        </div>` : ''}
+      </div>` : ''}
+  </div>`;
+}
+
+// --- 3. DIARIO DOPO LA VISITA (collegato all'Agenda) ---
+let visitDiaryOpenEventId = null;
+function toggleVisitDiaryForm(evId) {
+  visitDiaryOpenEventId = (String(visitDiaryOpenEventId || '') === String(evId)) ? null : String(evId);
+  renderApp();
+}
+function saveVisitDiary(evId, evTitle, evDate) {
+  const txt = (document.getElementById('vd-text-' + String(evId))?.value || '').trim();
+  if (!Array.isArray(state.visitDiary)) state.visitDiary = [];
+  const idx = state.visitDiary.findIndex(d => String(d.eventId) === String(evId));
+  if (!txt) {
+    if (idx >= 0) state.visitDiary.splice(idx, 1);
+  } else if (idx >= 0) {
+    state.visitDiary[idx].text = txt;
+    state.visitDiary[idx].updatedAt = Date.now();
+  } else {
+    state.visitDiary.unshift({ id: uid(), eventId: String(evId), title: evTitle, date: evDate || formatDateISO(new Date()), text: txt, actor: currentActor, updatedAt: Date.now() });
+  }
+  visitDiaryOpenEventId = null;
+  saveState('Salvato diario visita: ' + evTitle, 'agenda');
+  renderApp();
+  showToast('Diario visita salvato');
+}
+
+// --- 4. GRAFICO SVG MAMMA (Peso e Pressione, pulito e senza fasce ansiose) ---
+function renderMammaChartSvg(allMeasures) {
+  const pts = [...(allMeasures || [])].filter(m => m && (m.weight || m.bp)).sort((a,b) => (a.date||'').localeCompare(b.date||''));
+  const wPts = pts.map(m => ({ d: m.date, v: parseFloat(String(m.weight || '').replace(',', '.')) })).filter(x => isFinite(x.v) && x.v > 0);
+  const bpPts = pts.map(m => {
+    const mBp = String(m.bp || '').match(/(\d{2,3})\s*\/\s*(\d{2,3})/);
+    return mBp ? { d: m.date, sys: Number(mBp[1]), dia: Number(mBp[2]) } : null;
+  }).filter(Boolean);
+  if (wPts.length < 2 && bpPts.length < 2) return '';
+
+  const buildLine = (vals, minV, maxV, W, H, padX, padY) => {
+    const span = Math.max(1, maxV - minV);
+    return vals.map((v, i) => {
+      const x = padX + (vals.length === 1 ? (W - 2*padX)/2 : i * (W - 2*padX) / (vals.length - 1));
+      const y = H - padY - ((v - minV) / span) * (H - 2*padY);
+      return [x.toFixed(1), y.toFixed(1)];
+    });
+  };
+
+  let out = '<div id="mamma-chart-card" class="p-3 rounded-2xl glass-surface space-y-3">';
+  if (wPts.length >= 2) {
+    const vals = wPts.map(x => x.v);
+    const minV = Math.floor(Math.min(...vals) - 1), maxV = Math.ceil(Math.max(...vals) + 1);
+    const coords = buildLine(vals, minV, maxV, 300, 90, 22, 14);
+    const poly = coords.map(c => c.join(',')).join(' ');
+    out += `<div class="space-y-1">
+      <div class="flex justify-between text-[11px] font-bold"><span class="text-sec">Andamento peso (kg)</span><span class="text-muted">${wPts[0].v} → ${wPts[wPts.length-1].v} kg</span></div>
+      <svg viewBox="0 0 300 90" class="w-full h-24 overflow-visible" aria-label="Grafico peso">
+        <polyline fill="none" stroke="var(--nb-rosa)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>
+        ${coords.map((c, i) => `<circle cx="${c[0]}" cy="${c[1]}" r="3.5" fill="var(--nb-btn-bg)"/><text x="${c[0]}" y="${Number(c[1]) - 7}" text-anchor="middle" font-size="9" fill="var(--text-muted)">${wPts[i].v}</text>`).join('')}
+      </svg>
+    </div>`;
+  }
+  if (bpPts.length >= 2) {
+    const allBp = bpPts.flatMap(x => [x.sys, x.dia]);
+    const minV = Math.floor(Math.min(...allBp) - 5), maxV = Math.ceil(Math.max(...allBp) + 5);
+    const sysC = buildLine(bpPts.map(x => x.sys), minV, maxV, 300, 90, 22, 14);
+    const diaC = buildLine(bpPts.map(x => x.dia), minV, maxV, 300, 90, 22, 14);
+    out += `<div class="space-y-1">
+      <div class="flex justify-between text-[11px] font-bold"><span class="text-sec">Pressione (max / min)</span><span class="text-muted">Ultima: ${bpPts[bpPts.length-1].sys}/${bpPts[bpPts.length-1].dia}</span></div>
+      <svg viewBox="0 0 300 90" class="w-full h-24 overflow-visible" aria-label="Grafico pressione">
+        <polyline fill="none" stroke="var(--nb-rosa)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${sysC.map(c=>c.join(',')).join(' ')}"/>
+        <polyline fill="none" stroke="var(--nb-salvia)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${diaC.map(c=>c.join(',')).join(' ')}"/>
+        ${sysC.map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="3" fill="var(--nb-rosa)"/>`).join('')}
+        ${diaC.map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="3" fill="var(--nb-salvia)"/>`).join('')}
+      </svg>
+    </div>`;
+  }
+  out += '</div>';
+  return out;
+}
+
+// --- 5. REFERTI ORDINATI (tipo, data/settimana, rinomina, filtri e ricerca) ---
+let refFilterType = 'Tutti';
+let refSearchQuery = '';
+let refRenameId = null;
+
+function startRenameDoc(id) { refRenameId = String(id); renderApp(); }
+function saveRenameDoc(id) {
+  const val = (document.getElementById('ref-rename-input-' + String(id))?.value || '').trim();
+  if (!val) return;
+  const item = (state.mediaItems || []).find(m => String(m.id) === String(id));
+  if (item) {
+    item.caption = val;
+    saveState('Rinominato referto: ' + val, 'altro', 'diario');
+  }
+  refRenameId = null;
+  renderApp();
+  showToast('Referto rinominato');
+}
+function renderRefertiOrdinati(docs) {
+  const types = ['Tutti', 'Ecografia', 'Esami sangue/urine', 'Visita', 'Altro'];
+  const q = (refSearchQuery || '').trim().toLowerCase();
+  const list = docs.filter(d => {
+    const dt = d.docType || 'Altro';
+    if (refFilterType !== 'Tutti' && dt !== refFilterType) return false;
+    if (q && !(String(d.caption || d.fileName || '').toLowerCase().includes(q) || dt.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  return `<div class="space-y-3">
+    <div class="glass-card p-5 space-y-3">
+      <h3 class="text-sm font-extrabold text-main">Archivio Referti & Analisi (PDF / Immagini)</h3>
+      <input id="doc-caption" type="text" placeholder="Nome documento (es. Analisi sangue 1° Trim.)" class="w-full px-3.5 py-2.5 glass-input text-xs font-bold">
+      <div class="grid grid-cols-3 gap-2">
+        <select id="doc-type" class="px-2.5 py-2 glass-input text-xs font-bold">
+          <option value="Ecografia">Ecografia</option>
+          <option value="Esami sangue/urine">Esami sangue/urine</option>
+          <option value="Visita">Visita</option>
+          <option value="Altro">Altro</option>
+        </select>
+        <input id="doc-date" type="date" value="${formatDateISO(new Date())}" class="px-2.5 py-2 glass-input text-xs font-bold">
+        <input id="doc-week" type="number" min="1" max="42" placeholder="Sett. ${getPregnancyStats().week}" class="px-2.5 py-2 glass-input text-xs font-bold">
+      </div>
+      <label class="bubble-btn btn-primary w-full py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-file-arrow-up"></i> ${isUploadingMedia ? 'Caricamento...' : 'Carica Referto PDF / Foto'}
+        <input type="file" accept="application/pdf,image/*" class="hidden" onchange="uploadMediaFile(event, 'doc')" ${isUploadingMedia?'disabled':''}>
+      </label>
+    </div>
+
+    <div class="space-y-2">
+      <input type="search" value="${esc(refSearchQuery)}" oninput="refSearchQuery=this.value;renderApp()" placeholder="Cerca nei referti..." class="w-full px-3.5 py-2 glass-input text-xs">
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+        ${types.map(tp => `<button type="button" onclick="refFilterType='${tp}';renderApp()" class="bubble-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-bold ${refFilterType===tp?'btn-primary':'glass-surface text-muted'}">${tp}</button>`).join('')}
+      </div>
+    </div>
+
+    <div class="space-y-2">
+      ${list.length ? list.map(d => `
+        <div class="glass-card p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-sec flex items-center justify-center shrink-0"><i class="fa-solid fa-file-medical"></i></div>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-main truncate">${esc(d.caption || d.fileName)}</p>
+                <p class="text-[10px] text-muted">${esc(d.docType || 'Altro')} • ${formatDateIT(d.date)} • Sett. ${d.week}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="startRenameDoc(${jsArg(d.id)})" class="bubble-btn w-8 h-8 rounded-xl glass-surface text-muted flex items-center justify-center" title="Rinomina"><i class="fa-solid fa-pen text-[11px]"></i></button>
+              <button type="button" onclick="openMediaDocument(${jsArg(d.path)})" class="bubble-btn px-3 py-1.5 rounded-xl glass-surface text-xs font-bold text-sec">Apri</button>
+              <button type="button" onclick="deleteMediaItem(${jsArg(d.id)})" class="bubble-btn w-8 h-8 rounded-xl glass-surface text-rose-400 flex items-center justify-center"><i class="fa-solid fa-trash-can text-xs"></i></button>
+            </div>
+          </div>
+          ${String(refRenameId || '') === String(d.id) ? `
+            <div class="flex gap-2">
+              <input id="ref-rename-input-${esc(String(d.id))}" type="text" value="${esc(d.caption || d.fileName || '')}" class="flex-1 px-3 py-1.5 glass-input text-xs font-bold">
+              <button type="button" onclick="saveRenameDoc(${jsArg(d.id)})" class="bubble-btn btn-primary px-3 py-1.5 rounded-xl text-xs font-bold">Salva</button>
+              <button type="button" onclick="refRenameId=null;renderApp()" class="bubble-btn glass-surface px-2.5 py-1.5 rounded-xl text-xs font-bold text-muted">✕</button>
+            </div>` : ''}
+        </div>`).join('') : '<p class="text-xs text-muted text-center py-6">Nessun referto trovato.</p>'}
+    </div>
+  </div>`;
+}
+
+// --- 6. CATALOGO 66 NOMI ITALIANI ---
+const NOMI_ITALIANI_CATALOGO = [
+  // Femminili (24)
+  { n: 'Sofia', g: 'F', o: 'Greca', s: 'Sapienza, saggezza' },
+  { n: 'Aurora', g: 'F', o: 'Latina', s: 'Alba, luce del mattino' },
+  { n: 'Giulia', g: 'F', o: 'Latina', s: 'Sacra a Giove, luminosa' },
+  { n: 'Ginevra', g: 'F', o: 'Celtica', s: 'Spirito luminoso, bianca come la spuma' },
+  { n: 'Vittoria', g: 'F', o: 'Latina', s: 'Colei che vince' },
+  { n: 'Beatrice', g: 'F', o: 'Latina', s: 'Colei che porta felicità' },
+  { n: 'Alice', g: 'F', o: 'Germanica', s: 'Di nobile animo, limpida' },
+  { n: 'Ludovica', g: 'F', o: 'Germanica', s: 'Illustre e coraggiosa' },
+  { n: 'Matilde', g: 'F', o: 'Germanica', s: 'Forte e determinata' },
+  { n: 'Emma', g: 'F', o: 'Germanica', s: 'Grande, universale, dolce' },
+  { n: 'Chiara', g: 'F', o: 'Latina', s: 'Luminosa, limpida' },
+  { n: 'Bianca', g: 'F', o: 'Germanica', s: 'Splendente, pura' },
+  { n: 'Greta', g: 'F', o: 'Greca', s: 'Perla preziosa' },
+  { n: 'Camilla', g: 'F', o: 'Latina', s: 'Giovane dedita al bene' },
+  { n: 'Azzurra', g: 'F', o: 'Italiana', s: 'Come il cielo sereno' },
+  { n: 'Elena', g: 'F', o: 'Greca', s: 'Raggio di sole, splendente' },
+  { n: 'Anna', g: 'F', o: 'Ebraica', s: 'Grazia, benevolenza' },
+  { n: 'Viola', g: 'F', o: 'Latina', s: 'Fiore delicato e profumato' },
+  { n: 'Sveva', g: 'F', o: 'Germanica', s: 'Origine antica e fiera' },
+  { n: 'Noemi', g: 'F', o: 'Ebraica', s: 'Mia gioia, dolcezza' },
+  { n: 'Giorgia', g: 'F', o: 'Greca', s: 'Amante della terra' },
+  { n: 'Lavinia', g: 'F', o: 'Latina', s: 'Pura, originaria di Lavinio' },
+  { n: 'Adele', g: 'F', o: 'Germanica', s: 'Nobile e gentile' },
+  { n: 'Nina', g: 'F', o: 'Italiana', s: 'Graziosa, piccola stella' },
+  // Maschili (24)
+  { n: 'Leonardo', g: 'M', o: 'Germanica', s: 'Forte come un leone' },
+  { n: 'Edoardo', g: 'M', o: 'Anglosassone', s: 'Custode di beni preziosi' },
+  { n: 'Tommaso', g: 'M', o: 'Aramaica', s: 'Gemello' },
+  { n: 'Francesco', g: 'M', o: 'Germanica', s: 'Libero, di animo franco' },
+  { n: 'Alessandro', g: 'M', o: 'Greca', s: 'Protettore, difensore' },
+  { n: 'Mattia', g: 'M', o: 'Ebraica', s: 'Dono prezioso' },
+  { n: 'Lorenzo', g: 'M', o: 'Latina', s: 'Incoronato di alloro' },
+  { n: 'Gabriele', g: 'M', o: 'Ebraica', s: 'Forza e sostegno' },
+  { n: 'Riccardo', g: 'M', o: 'Germanica', s: 'Coraggioso e saldo' },
+  { n: 'Matteo', g: 'M', o: 'Ebraica', s: 'Dono di vita' },
+  { n: 'Diego', g: 'M', o: 'Spagnola', s: 'Saggio, istruito' },
+  { n: 'Enea', g: 'M', o: 'Greca', s: 'Degno di lode' },
+  { n: 'Filippo', g: 'M', o: 'Greca', s: 'Amico dei cavalli, nobile' },
+  { n: 'Samuele', g: 'M', o: 'Ebraica', s: 'Ascoltato' },
+  { n: 'Federico', g: 'M', o: 'Germanica', s: 'Portatore di pace' },
+  { n: 'Niccolò', g: 'M', o: 'Greca', s: 'Vittoria del popolo' },
+  { n: 'Pietro', g: 'M', o: 'Greca', s: 'Pietra salda' },
+  { n: 'Gioele', g: 'M', o: 'Ebraica', s: 'Volontà luminosa' },
+  { n: 'Liam', g: 'M', o: 'Irlandese', s: 'Protettore risoluto' },
+  { n: 'Davide', g: 'M', o: 'Ebraica', s: 'Amato, caro' },
+  { n: 'Marco', g: 'M', o: 'Latina', s: 'Forte e vitale' },
+  { n: 'Luca', g: 'M', o: 'Latina', s: 'Nato alla luce del giorno' },
+  { n: 'Giacomo', g: 'M', o: 'Ebraica', s: 'Tenace e protetto' },
+  { n: 'Elia', g: 'M', o: 'Ebraica', s: 'Luce alta e serena' },
+  // Neutri / Unisex (18)
+  { n: 'Andrea', g: 'U', o: 'Greca', s: 'Coraggioso, forte' },
+  { n: 'Celeste', g: 'U', o: 'Latina', s: 'Del cielo, sereno' },
+  { n: 'Sasha', g: 'U', o: 'Slava', s: 'Protettore, difensore' },
+  { n: 'Alex', g: 'U', o: 'Greca', s: 'Difensore, alleato' },
+  { n: 'Noa', g: 'U', o: 'Ebraica', s: 'Quiete, movimento dolce' },
+  { n: 'Ariel', g: 'U', o: 'Ebraica', s: 'Cuore coraggioso' },
+  { n: 'Sole', g: 'U', o: 'Latina', s: 'Luce calda e vitale' },
+  { n: 'Luce', g: 'U', o: 'Latina', s: 'Chiarezza, splendore' },
+  { n: 'Blu', g: 'U', o: 'Italiana', s: 'Profondo come il mare' },
+  { n: 'Gioia', g: 'U', o: 'Italiana', s: 'Felicità pura' },
+  { n: 'Niki', g: 'U', o: 'Greca', s: 'Vittoria' },
+  { n: 'Sami', g: 'U', o: 'Araba', s: 'Elevato, nobile' },
+  { n: 'Rene', g: 'U', o: 'Latina', s: 'Rinato, nuovo inizio' },
+  { n: 'Miki', g: 'U', o: 'Internazionale', s: 'Brillante e vivace' },
+  { n: 'Emi', g: 'U', o: 'Giapponese / Europea', s: 'Sorriso bello, benedizione' },
+  { n: 'Dani', g: 'U', o: 'Ebraica', s: 'Giusto ed equilibrato' },
+  { n: 'Gaby', g: 'U', o: 'Ebraica', s: 'Forza e dolcezza' },
+  { n: 'Lori', g: 'U', o: 'Latina', s: 'Alloro, segno di armonia' }
+];
+let nomiCatFilter = 'Tutti';
+let nomiCatQuery = '';
+function proponiNomeDaCatalogo(nome, perBimbo) {
+  if (!Array.isArray(state.names)) state.names = [];
+  const exists = state.names.find(x => (x.name || '').toLowerCase() === nome.toLowerCase());
+  const me = meWho();
+  if (exists) {
+    if (!exists.votes) exists.votes = {};
+    exists.votes[me] = 'yes';
+    if (perBimbo) exists.per = perBimbo;
+  } else {
+    const item = { id: uid(), name: nome, addedBy: me, actor: currentActor, votes: { [me]: 'yes' } };
+    if (perBimbo) item.per = perBimbo;
+    state.names.unshift(item);
+  }
+  saveState('Proposto nome: ' + nome, 'altro', 'nomi');
+  renderApp();
+  showToast(nome + ' aggiunto con il tuo Sì!');
+}
+function renderNomiCatalogo() {
+  const q = (nomiCatQuery || '').trim().toLowerCase();
+  const list = NOMI_ITALIANI_CATALOGO.filter(x => {
+    if (nomiCatFilter !== 'Tutti' && x.g !== nomiCatFilter) return false;
+    if (q && !(x.n.toLowerCase().includes(q) || x.s.toLowerCase().includes(q) || x.o.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  const due = gemelliAttivi();
+  const existing = new Set((state.names || []).map(x => (x.name || '').toLowerCase()));
+  const fBtn = (k, l) => `<button type="button" onclick="nomiCatFilter='${k}';renderApp()" class="bubble-btn px-3 py-1 rounded-full text-[11px] font-bold ${nomiCatFilter===k?'btn-primary':'glass-surface text-muted'}">${l}</button>`;
+  return `<div id="nomi-catalogo-wrap" class="space-y-3">
+    <div class="glass-card p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-main">Catalogo nomi italiani (${NOMI_ITALIANI_CATALOGO.length})</h3>
+        <span class="text-[11px] text-muted">Offline</span>
+      </div>
+      <input type="search" value="${esc(nomiCatQuery)}" oninput="nomiCatQuery=this.value;renderApp()" placeholder="Cerca nome, origine o significato..." class="w-full px-3.5 py-2 glass-input text-xs">
+      <div class="flex gap-1.5 flex-wrap">
+        ${fBtn('Tutti', 'Tutti')}
+        ${fBtn('F', 'Femminili')}
+        ${fBtn('M', 'Maschili')}
+        ${fBtn('U', 'Unisex')}
+      </div>
+    </div>
+    <div class="space-y-2">
+      ${list.map(x => {
+        const gia = existing.has(x.n.toLowerCase());
+        return `<div class="glass-card p-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <p class="text-sm font-extrabold text-main">${esc(x.n)}</p>
+              <span class="px-1.5 py-0.5 rounded-full glass-surface text-[10px] font-bold text-sec">${esc(x.o)}</span>
+            </div>
+            <p class="text-[11px] text-muted mt-0.5">${esc(x.s)}</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            ${due ? `
+              <button type="button" onclick="proponiNomeDaCatalogo(${jsArg(x.n)}, 'A')" class="bubble-btn px-2.5 py-1.5 rounded-xl ${gia?'glass-surface text-sec':'btn-primary'} text-[11px] font-bold">A</button>
+              <button type="button" onclick="proponiNomeDaCatalogo(${jsArg(x.n)}, 'B')" class="bubble-btn px-2.5 py-1.5 rounded-xl ${gia?'glass-surface text-sec':'btn-primary'} text-[11px] font-bold">B</button>
+            ` : `
+              <button type="button" onclick="proponiNomeDaCatalogo(${jsArg(x.n)}, null)" class="bubble-btn px-3 py-1.5 rounded-xl ${gia?'glass-surface text-sec':'btn-primary'} text-[11px] font-bold">${gia ? 'Votato ✓' : 'Proponi & Vota'}</button>
+            `}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+// --- 7. POST-PARTO: TIRALATTE & SCORTA LATTE + CRESCITA & PRIME VOLTE (A/B) ---
+let ppSubTab = 'poppate'; // 'poppate' | 'tiralatte' | 'crescita'
+let ppCrescitaBimbo = 'A';
+
+function renderPostPartoSubNav() {
+  const b = (k, l) => `<button type="button" id="pp-sub-${k}" onclick="ppSubTab='${k}';renderApp()" class="bubble-btn py-2 rounded-xl text-[11px] font-bold ${ppSubTab===k?'btn-primary':'text-muted'}">${l}</button>`;
+  return `<div class="grid grid-cols-3 gap-1 glass-surface p-1 rounded-2xl">
+    ${b('poppate', 'Poppate & Sonno')}
+    ${b('tiralatte', 'Tiralatte & Latte')}
+    ${b('crescita', 'Crescita & Ricordi')}
+  </div>`;
+}
+function renderPostPartoShell(innerHtml) {
+  return `<div id="postparto-card" class="glass-card p-4 space-y-4">
+    ${renderPostPartoSubNav()}
+    ${innerHtml}
+  </div>`;
+}
+function getLatteScorta() {
+  if (!state.latteScorta || typeof state.latteScorta !== 'object') state.latteScorta = { frigo: 0, freezer: 0 };
+  return state.latteScorta;
+}
+function addTiralatte(e) {
+  e.preventDefault();
+  const ml = parseInt(document.getElementById('tl-ml')?.value || '0', 10);
+  const dest = document.getElementById('tl-dest')?.value || 'frigo';
+  if (!ml || ml <= 0) { showToast('Inserisci i ml estratti', 'error'); return; }
+  if (!Array.isArray(state.tiralatte)) state.tiralatte = [];
+  state.tiralatte.unshift({ id: uid(), ml, dest, ts: Date.now(), actor: currentActor });
+  const sc = getLatteScorta();
+  if (dest === 'frigo') sc.frigo = (Number(sc.frigo) || 0) + ml;
+  else if (dest === 'freezer') sc.freezer = (Number(sc.freezer) || 0) + ml;
+  saveState('Tiralatte: ' + ml + ' ml', 'home');
+  renderApp();
+  showToast('Salvati ' + ml + ' ml in ' + dest);
+}
+function usaBiberonScorta(da) {
+  const sc = getLatteScorta();
+  const disp = Number(sc[da] || 0);
+  if (disp <= 0) { showToast('Scorta ' + da + ' vuota', 'error'); return; }
+  const ml = Math.min(disp, 90);
+  sc[da] = Math.max(0, disp - ml);
+  const logs = babyLogs();
+  const entry = { id: uid(), tipo: 'poppata', lato: 'biberon', ml, inizio: Date.now(), fine: Date.now(), actor: currentActor, nota: 'Da scorta ' + da };
+  if (gemelliAttivi()) entry.bimbo = ppBimboScelto();
+  logs.push(entry);
+  saveState('Usato biberon ' + ml + ' ml da ' + da, 'home');
+  renderApp();
+  showToast('Registrato biberon ' + ml + ' ml');
+}
+function deleteTiralatte(id) {
+  state.tiralatte = (state.tiralatte || []).filter(x => String(x.id) !== String(id));
+  saveState(); renderApp();
+}
+function renderTiralattePanel() {
+  const sc = getLatteScorta();
+  const list = (state.tiralatte || []).slice(0, 8);
+  return `<div id="pp-tiralatte-panel" class="space-y-4">
+    <div class="grid grid-cols-2 gap-2.5">
+      <div class="p-3.5 rounded-2xl glass-surface text-center space-y-1.5">
+        <p class="text-[11px] font-bold text-muted">Scorta Frigo</p>
+        <p class="text-xl font-extrabold text-main">${Number(sc.frigo || 0)} ml</p>
+        <button type="button" onclick="usaBiberonScorta('frigo')" class="bubble-btn glass-surface px-3 py-1.5 rounded-xl text-[11px] font-bold text-sec">Usa biberon</button>
+      </div>
+      <div class="p-3.5 rounded-2xl glass-surface text-center space-y-1.5">
+        <p class="text-[11px] font-bold text-muted">Scorta Freezer</p>
+        <p class="text-xl font-extrabold text-main">${Number(sc.freezer || 0)} ml</p>
+        <button type="button" onclick="usaBiberonScorta('freezer')" class="bubble-btn glass-surface px-3 py-1.5 rounded-xl text-[11px] font-bold text-sec">Usa biberon</button>
+      </div>
+    </div>
+    <form onsubmit="addTiralatte(event)" class="p-3.5 rounded-2xl glass-surface space-y-2.5">
+      <p class="text-xs font-extrabold text-sec">Registra estrazione tiralatte</p>
+      <div class="grid grid-cols-2 gap-2">
+        <input id="tl-ml" type="number" min="5" max="500" placeholder="Quantità (ml)" required class="px-3 py-2 glass-input text-xs font-bold">
+        <select id="tl-dest" class="px-3 py-2 glass-input text-xs font-bold">
+          <option value="frigo">Metti in Frigo</option>
+          <option value="freezer">Metti in Freezer</option>
+          <option value="subito">Subito al bimbo</option>
+        </select>
+      </div>
+      <button type="submit" class="bubble-btn btn-primary w-full py-2.5 rounded-xl text-xs font-bold">Salva estrazione</button>
+    </form>
+    ${list.length ? `<div class="space-y-1.5">${list.map(x => `
+      <div class="p-2.5 rounded-xl glass-surface flex items-center justify-between text-xs">
+        <span class="text-main"><strong>${x.ml} ml</strong> • ${esc(x.dest)} <span class="text-muted">• ${new Date(x.ts).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</span></span>
+        <button type="button" onclick="deleteTiralatte(${jsArg(x.id)})" class="text-muted hover:text-rose-400 px-2"><i class="fa-solid fa-xmark"></i></button>
+      </div>`).join('')}</div>` : '<p class="text-xs text-muted text-center">Nessuna estrazione registrata.</p>'}
+  </div>`;
+}
+
+function addCrescita(e) {
+  e.preventDefault();
+  const peso = (document.getElementById('cr-peso')?.value || '').trim();
+  const alt = (document.getElementById('cr-alt')?.value || '').trim();
+  const cranio = (document.getElementById('cr-cranio')?.value || '').trim();
+  const date = document.getElementById('cr-date')?.value || formatDateISO(new Date());
+  if (!peso && !alt && !cranio) { showToast('Inserisci almeno una misura', 'error'); return; }
+  if (!Array.isArray(state.crescita)) state.crescita = [];
+  state.crescita.unshift({ id: uid(), bimbo: gemelliAttivi() ? ppCrescitaBimbo : 'A', date, peso, alt, cranio, actor: currentActor });
+  saveState('Salvata misura crescita', 'home');
+  renderApp();
+  showToast('Misura crescita salvata');
+}
+function deleteCrescita(id) { state.crescita = (state.crescita || []).filter(x => String(x.id) !== String(id)); saveState(); renderApp(); }
+function addPrimaVolta(e) {
+  e.preventDefault();
+  const title = (document.getElementById('pv-title')?.value || '').trim();
+  const date = document.getElementById('pv-date')?.value || formatDateISO(new Date());
+  if (!title) return;
+  if (!Array.isArray(state.primeVolte)) state.primeVolte = [];
+  state.primeVolte.unshift({ id: uid(), bimbo: gemelliAttivi() ? ppCrescitaBimbo : 'A', date, title, actor: currentActor });
+  saveState('Prima volta: ' + title, 'home');
+  renderApp();
+  showToast('Ricordo salvato!');
+}
+function deletePrimaVolta(id) { state.primeVolte = (state.primeVolte || []).filter(x => String(x.id) !== String(id)); saveState(); renderApp(); }
+function renderCrescitaPanel() {
+  const due = gemelliAttivi();
+  const cur = due ? ppCrescitaBimbo : 'A';
+  const misure = (state.crescita || []).filter(x => !due || (x.bimbo || 'A') === cur);
+  const ricordi = (state.primeVolte || []).filter(x => !due || (x.bimbo || 'A') === cur);
+  return `<div id="pp-crescita-panel" class="space-y-4">
+    ${due ? `<div class="grid grid-cols-2 gap-1.5 glass-surface p-1 rounded-2xl">
+      <button type="button" onclick="ppCrescitaBimbo='A';renderApp()" class="bubble-btn py-2 rounded-xl text-xs font-bold ${cur==='A'?'btn-primary':'text-muted'}">${esc(nomeBimbo('A'))}</button>
+      <button type="button" onclick="ppCrescitaBimbo='B';renderApp()" class="bubble-btn py-2 rounded-xl text-xs font-bold ${cur==='B'?'btn-primary':'text-muted'}">${esc(nomeBimbo('B'))}</button>
+    </div>` : ''}
+    <form onsubmit="addCrescita(event)" class="p-3.5 rounded-2xl glass-surface space-y-2.5">
+      <p class="text-xs font-extrabold text-sec">Misure di crescita (senza tabelle ansiose)</p>
+      <div class="grid grid-cols-2 gap-2">
+        <input id="cr-date" type="date" value="${formatDateISO(new Date())}" class="px-3 py-2 glass-input text-xs font-bold">
+        <input id="cr-peso" type="text" placeholder="Peso (es. 3,4 kg)" class="px-3 py-2 glass-input text-xs font-bold">
+        <input id="cr-alt" type="text" placeholder="Lunghezza (es. 51 cm)" class="px-3 py-2 glass-input text-xs">
+        <input id="cr-cranio" type="text" placeholder="Testa (es. 35 cm)" class="px-3 py-2 glass-input text-xs">
+      </div>
+      <button type="submit" class="bubble-btn btn-primary w-full py-2 rounded-xl text-xs font-bold">Salva misura</button>
+    </form>
+    ${misure.length ? `<div class="space-y-1.5">${misure.map(m => `
+      <div class="p-2.5 rounded-xl glass-surface flex items-center justify-between text-xs">
+        <span class="text-main"><strong>${formatDateIT(m.date)}</strong>${m.peso?' • '+esc(m.peso):''}${m.alt?' • '+esc(m.alt):''}${m.cranio?' • testa '+esc(m.cranio):''}</span>
+        <button type="button" onclick="deleteCrescita(${jsArg(m.id)})" class="text-muted hover:text-rose-400 px-2"><i class="fa-solid fa-xmark"></i></button>
+      </div>`).join('')}</div>` : ''}
+
+    <form onsubmit="addPrimaVolta(event)" class="p-3.5 rounded-2xl glass-surface space-y-2.5">
+      <p class="text-xs font-extrabold text-sec">Prime volte & Ricordi</p>
+      <div class="grid grid-cols-3 gap-2">
+        <input id="pv-title" type="text" placeholder="es. Primo sorriso!" required class="col-span-2 px-3 py-2 glass-input text-xs font-bold">
+        <input id="pv-date" type="date" value="${formatDateISO(new Date())}" class="px-2.5 py-2 glass-input text-xs">
+      </div>
+      <button type="submit" class="bubble-btn btn-primary w-full py-2 rounded-xl text-xs font-bold">Salva prima volta</button>
+    </form>
+    ${ricordi.length ? `<div class="space-y-1.5">${ricordi.map(r => `
+      <div class="p-2.5 rounded-xl glass-surface flex items-center justify-between text-xs">
+        <span class="text-main">✨ <strong>${esc(r.title)}</strong> <span class="text-muted">• ${formatDateIT(r.date)}</span></span>
+        <button type="button" onclick="deletePrimaVolta(${jsArg(r.id)})" class="text-muted hover:text-rose-400 px-2"><i class="fa-solid fa-xmark"></i></button>
+      </div>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+// --- 8. RUMORI BIANCHI OFFLINE (Web Audio API + nota di sicurezza di Lumi) ---
+// BEGIN RUMORI (Rumori bianchi: Web Audio API, nessun file esterno, funziona offline)
+const RB_SUONI = [
+    { k: 'bianco', n: 'Rumore bianco', d: 'Fruscio uniforme, ammorbidito', i: 'fa-wind' },
+    { k: 'rosa', n: 'Rumore rosa', d: 'Caldo e avvolgente', i: 'fa-cloud' },
+    { k: 'pioggia', n: 'Pioggia dolce', d: 'Gocce leggere', i: 'fa-cloud-rain' },
+    { k: 'onde', n: 'Onde del mare', d: 'Un respiro lento', i: 'fa-water' },
+    { k: 'grembo', n: 'Grembo e battito', d: 'Suono ovattato e cuoricino', i: 'fa-heart-pulse' }
+];
+const RB_TIMER = [0, 15, 30, 60];
+const RB = { ctx: null, master: null, timerGain: null, grafo: null, attivo: false, fine: null, tick: null, battito: null,
+    tipo: 'rosa', vol: 0.6, timer: 0, errore: '' };
+(function () {
+    const t = safeGet('nb_rb_tipo', 'rosa'); if (RB_SUONI.some(s => s.k === t)) RB.tipo = t;
+    const v = parseFloat(safeGet('nb_rb_vol', '0.6')); if (isFinite(v)) RB.vol = Math.max(0, Math.min(1, v));
+    const m = parseInt(safeGet('nb_rb_timer', '0'), 10); if (RB_TIMER.includes(m)) RB.timer = m;
+})();
+const RB_BUF = new WeakMap();
+function rbBuffer(ctx, kind) {
+    let m = RB_BUF.get(ctx); if (!m) { m = {}; RB_BUF.set(ctx, m); }
+    if (m[kind]) return m[kind];
+    const sr = ctx.sampleRate, L = Math.round(sr * (kind === 'pioggia' ? 9 : 6)), F = Math.round(sr * 0.25), N = L + F;
+    const x = new Float32Array(N);
+    if (kind === 'bianco') { for (let i = 0; i < N; i++) x[i] = Math.random() * 2 - 1; }
+    else if (kind === 'rosa' || kind === 'pioggia') {
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < N; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856; b4 = 0.55000 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.0168980;
+            x[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+        }
+        if (kind === 'pioggia') {
+            let py = 0, px = 0; const a = 0.995;
+            for (let i = 0; i < N; i++) { const c = x[i]; py = a * (py + c - px); px = c; x[i] = py * 0.8; }
+            const gocce = Math.round(N / sr * 34);
+            for (let n = 0; n < gocce; n++) {
+                const p = Math.floor(Math.random() * (N - 900)), amp = 0.12 + 0.7 * Math.pow(Math.random(), 2.2), len = Math.floor(sr * (0.004 + 0.012 * Math.random())), tau = len / 3;
+                let prev = 0, lp = 0;
+                for (let j = 0; j < len; j++) { const d = (Math.random() * 2 - 1) * Math.exp(-j / tau); lp += (d - lp) * 0.45; x[p + j] += (lp - prev * 0.5) * amp * 0.22; prev = lp; }
+            }
+        }
+    } else {
+        let l = 0;
+        for (let i = 0; i < N; i++) { const w = Math.random() * 2 - 1; l = (l + 0.02 * w) / 1.02; x[i] = l * 3.5; }
+    }
+    // livello uniforme (RMS 0,2) e picco sotto 0,95: niente distorsione
+    let s2 = 0, pk = 0; for (let i = 0; i < N; i++) { s2 += x[i] * x[i]; pk = Math.max(pk, Math.abs(x[i])); }
+    const k = Math.min(0.2 / Math.sqrt(s2 / N || 1), 0.95 / (pk || 1));
+    for (let i = 0; i < N; i++) x[i] *= k;
+    // giunzione senza scatto: dissolvenza incrociata tra coda e inizio
+    const buf = ctx.createBuffer(1, L, sr), o = buf.getChannelData(0);
+    for (let i = 0; i < L; i++) { if (i < F) { const q = Math.PI / 2 * i / F; o[i] = x[i] * Math.sin(q) + x[L + i] * Math.cos(q); } else o[i] = x[i]; }
+    m[kind] = buf; return buf;
+}
+function rbFonte(ctx, kind, F, t0) { const s = ctx.createBufferSource(); s.buffer = rbBuffer(ctx, kind); s.loop = true; F.push({ n: s, off: Math.random() * s.buffer.duration }); return s; }
+function rbFiltro(ctx, tipo, f, q) { const n = ctx.createBiquadFilter(); n.type = tipo; n.frequency.value = f; if (q !== undefined) n.Q.value = q; return n; }
+function rbGuad(ctx, v) { const g = ctx.createGain(); g.gain.value = v; return g; }
+function rbLfo(ctx, freq, prof, bersaglio, F, ritardo) {
+    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = freq; const g = rbGuad(ctx, prof);
+    if (ritardo) { const d = ctx.createDelay(5); d.delayTime.value = ritardo; o.connect(d); d.connect(g); } else o.connect(g);
+    g.connect(bersaglio); F.push({ n: o, off: null }); return g;
+}
+function rbThump(ctx, dest, t, f0, f1, amp, dur) {
+    const lp = rbFiltro(ctx, 'lowpass', 320, 0.7), g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(amp, t + 0.014); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    [[f0, f1, 'sine', 1], [f0 * 2, f1 * 2, 'triangle', 0.22]].forEach(([a, b, ty, k]) => {
+        const o = ctx.createOscillator(); o.type = ty; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + dur * 0.8);
+        const og = rbGuad(ctx, k); o.connect(og); og.connect(lp); o.start(t); o.stop(t + dur + 0.05);
+    });
+    lp.connect(g); g.connect(dest);
+}
+// battito soffice a 65 al minuto: «lub-dub», programmato sull'orologio dell'audio (nessun click)
+function rbBattiti(ctx, gr, fino) {
+    if (!gr || !gr.beat) return;
+    const per = 60 / 65;
+    while (gr.prossimo < fino) {
+        rbThump(ctx, gr.beat, gr.prossimo, 78, 48, 0.4, 0.16);
+        rbThump(ctx, gr.beat, gr.prossimo + 0.3, 66, 44, 0.27, 0.14);
+        gr.prossimo += per;
+    }
+}
+function rbAvvia(ctx, tipo, dest, t0, dissolvenza) {
+    const F = [], out = rbGuad(ctx, 0), gr = { tipo, out, F, beat: null, prossimo: t0 + 0.25 };
+    if (tipo === 'bianco') {
+        const f = rbFonte(ctx, 'bianco', F), lp = rbFiltro(ctx, 'lowpass', 7000, 0.5), g = rbGuad(ctx, 0.55); f.connect(lp); lp.connect(g); g.connect(out);
+    } else if (tipo === 'rosa') {
+        const s = rbFonte(ctx, 'rosa', F), lp = rbFiltro(ctx, 'lowpass', 9000, 0.5); s.connect(lp); lp.connect(rbGuad(ctx, 0.85)).connect(out);
+    } else if (tipo === 'pioggia') {
+        const s = rbFonte(ctx, 'pioggia', F), hp = rbFiltro(ctx, 'highpass', 250, 0.5), lp = rbFiltro(ctx, 'lowpass', 8000, 0.5), g = rbGuad(ctx, 0.78);
+        s.connect(hp); hp.connect(lp); lp.connect(g); g.connect(out); rbLfo(ctx, 0.11, 0.09, g.gain, F);
+        const r = rbFonte(ctx, 'bruno', F), rl = rbFiltro(ctx, 'lowpass', 420, 0.5), rg = rbGuad(ctx, 0.1); r.connect(rl); rl.connect(rg); rg.connect(out);
+    } else if (tipo === 'onde') {
+        const s = rbFonte(ctx, 'rosa', F), lp = rbFiltro(ctx, 'lowpass', 700, 0.7), g = rbGuad(ctx, 0.5);
+        s.connect(lp); lp.connect(g); g.connect(out);
+        rbLfo(ctx, 0.085, 430, lp.frequency, F); rbLfo(ctx, 0.085, 0.3, g.gain, F); rbLfo(ctx, 0.031, 0.08, g.gain, F);
+        const h = rbFonte(ctx, 'bianco', F), bp = rbFiltro(ctx, 'bandpass', 2600, 0.6), hg = rbGuad(ctx, 0.06);
+        h.connect(bp); bp.connect(hg); hg.connect(out); rbLfo(ctx, 0.085, 0.07, hg.gain, F, 2.2);
+    } else {
+        const b = rbFonte(ctx, 'bruno', F), lp = rbFiltro(ctx, 'lowpass', 420, 0.6), g = rbGuad(ctx, 0.78);
+        b.connect(lp); lp.connect(g); g.connect(out);
+        const p = rbFonte(ctx, 'rosa', F), bp = rbFiltro(ctx, 'bandpass', 230, 0.8), pg = rbGuad(ctx, 0.24);
+        p.connect(bp); bp.connect(pg); pg.connect(out); rbLfo(ctx, 0.17, 0.1, pg.gain, F);
+        gr.beat = rbGuad(ctx, 1); gr.beat.connect(out);
+        rbBattiti(ctx, gr, t0 + 3);
+    }
+    out.connect(dest);
+    out.gain.setValueAtTime(0, t0); out.gain.linearRampToValueAtTime(1, t0 + dissolvenza);
+    F.forEach(f => { try { if (f.off === null) f.n.start(t0); else f.n.start(t0, f.off); } catch (e) {} });
+    return gr;
+}
+function rbFerma(ctx, gr, t, dissolvenza) {
+    if (!gr) return;
+    const cur = gr.out.gain.value;
+    gr.out.gain.cancelScheduledValues(t); gr.out.gain.setValueAtTime(cur, t); gr.out.gain.linearRampToValueAtTime(0, t + dissolvenza);
+    gr.F.forEach(f => { try { f.n.stop(t + dissolvenza + 0.05); } catch (e) {} });
+    setTimeout(() => { try { gr.out.disconnect(); } catch (e) {} }, (dissolvenza + 0.4) * 1000);
+}
+function rbGuadagno(v) { return v <= 0 ? 0 : 0.04 + 0.96 * v * v; }
+function rbContesto() {
+    if (RB.ctx) return RB.ctx;
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try {
+        const ctx = new C(); RB.ctx = ctx;
+        RB.master = ctx.createGain(); RB.master.gain.value = rbGuadagno(RB.vol);
+        RB.timerGain = ctx.createGain(); RB.timerGain.gain.value = 1;
+        RB.timerGain.connect(RB.master); RB.master.connect(ctx.destination);
+        return ctx;
+    } catch (e) { RB.ctx = null; return null; }
+}
+function rbSblocca(ctx) { try { if (ctx.state === 'suspended') ctx.resume(); const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0); } catch (e) {} }
+function rbMmss(ms) { const s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function rbNome(k) { return (RB_SUONI.find(s => s.k === (k || RB.tipo)) || RB_SUONI[1]).n; }
+function rbProgrammaFine() {
+    if (!RB.ctx || !RB.timerGain) return;
+    const tg = RB.timerGain.gain, now = RB.ctx.currentTime, cur = tg.value;
+    tg.cancelScheduledValues(now); tg.setValueAtTime(cur, now);
+    if (cur < 1) tg.linearRampToValueAtTime(1, now + 0.3);
+    if (RB.fine) {
+        const rem = Math.max(0.2, (RB.fine - Date.now()) / 1000), f = Math.min(12, rem);
+        tg.setValueAtTime(1, now + Math.max(0.3, rem - f)); tg.linearRampToValueAtTime(0.0001, now + rem);
+    }
+}
+function rbAvviaBattito() {
+    clearInterval(RB.battito); RB.battito = null;
+    if (RB.attivo && RB.grafo && RB.grafo.beat) RB.battito = setInterval(() => { if (RB.ctx && RB.grafo) rbBattiti(RB.ctx, RB.grafo, RB.ctx.currentTime + 3); }, 500);
+}
+function rbPlay() {
+    if (RB.attivo) return;
+    const ctx = rbContesto();
+    if (!ctx) { RB.errore = 'Il suono non è disponibile su questo telefono.'; showToast(RB.errore); rbAggiornaUI(); return; }
+    RB.errore = ''; rbSblocca(ctx);
+    const t = ctx.currentTime + 0.05;
+    RB.timerGain.gain.cancelScheduledValues(0); RB.timerGain.gain.setValueAtTime(1, t);
+    RB.master.gain.setValueAtTime(rbGuadagno(RB.vol), t);
+    RB.grafo = rbAvvia(ctx, RB.tipo, RB.timerGain, t, 1.6);
+    RB.attivo = true;
+    RB.fine = RB.timer > 0 ? Date.now() + RB.timer * 60000 : null;
+    rbProgrammaFine(); rbAvviaBattito();
+    clearInterval(RB.tick); RB.tick = setInterval(rbTick, 1000);
+    rbAggiornaUI();
+}
+function rbStop() {
+    if (!RB.attivo) return;
+    const ctx = RB.ctx; if (ctx) rbFerma(ctx, RB.grafo, ctx.currentTime, 1.2);
+    RB.grafo = null; RB.attivo = false; RB.fine = null;
+    clearInterval(RB.tick); clearInterval(RB.battito); RB.tick = null; RB.battito = null;
+    rbAggiornaUI();
+}
+function rbPlayPausa() { if (RB.attivo) rbStop(); else rbPlay(); }
+function rbTick() {
+    if (RB.attivo && RB.fine && Date.now() >= RB.fine) { rbStop(); showToast('Rumore spento dal timer'); return; }
+    rbAggiornaUI();
+}
+function rbScegli(k) {
+    if (!RB_SUONI.some(s => s.k === k)) return;
+    RB.tipo = k; safeSet('nb_rb_tipo', k);
+    if (RB.attivo && RB.ctx) {
+        const t = RB.ctx.currentTime + 0.03;
+        rbFerma(RB.ctx, RB.grafo, t, 0.9);
+        RB.grafo = rbAvvia(RB.ctx, k, RB.timerGain, t, 0.9);
+        rbAvviaBattito();
+    }
+    rbAggiornaUI();
+}
+function rbVolume(v) {
+    RB.vol = Math.max(0, Math.min(1, (parseFloat(v) || 0) / 100)); safeSet('nb_rb_vol', String(RB.vol));
+    if (RB.ctx && RB.master) RB.master.gain.setTargetAtTime(rbGuadagno(RB.vol), RB.ctx.currentTime, 0.05);
+    rbAggiornaUI();
+}
+function rbImpostaTimer(m) {
+    if (!RB_TIMER.includes(m)) return;
+    RB.timer = m; safeSet('nb_rb_timer', String(m));
+    if (RB.attivo) { RB.fine = m > 0 ? Date.now() + m * 60000 : null; rbProgrammaFine(); }
+    rbAggiornaUI();
+}
+function apriRumori() { activeAltroSub = 'rumori'; switchTab('altro'); }
+function rbSullaPagina() { return activeTab === 'altro' && activeAltroSub === 'rumori'; }
+function rbClasse(on) { return 'bubble-btn ' + (on ? 'btn-primary' : 'glass-surface text-muted'); }
+function rbTestoConto() {
+    if (RB.attivo) return RB.fine ? 'Si spegne tra ' + rbMmss(RB.fine - Date.now()) + ', con una sfumatura finale' : 'Suona finché non lo fermate';
+    return RB.timer > 0 ? 'Quando lo avviate si spegne da solo dopo ' + RB.timer + ' minuti' : 'Suona finché non lo fermate';
+}
+function rbAggiornaUI() {
+    const $ = id => document.getElementById(id);
+    const play = $('rb-play');
+    if (play) {
+        play.setAttribute('aria-pressed', RB.attivo ? 'true' : 'false');
+        play.setAttribute('aria-label', RB.attivo ? 'Pausa' : 'Avvia il suono');
+        play.innerHTML = '<i class="fa-solid ' + (RB.attivo ? 'fa-pause' : 'fa-play') + '" aria-hidden="true"></i>';
+    }
+    const st = $('rb-stato'); if (st) st.textContent = RB.errore || (RB.attivo ? 'In ascolto: ' + rbNome() : 'Fermo. Toccate il tasto per avviare ' + rbNome().toLowerCase());
+    RB_SUONI.forEach(s => { const b = $('rb-s-' + s.k); if (b) { b.setAttribute('aria-pressed', RB.tipo === s.k ? 'true' : 'false'); b.className = 'rb-suono ' + rbClasse(RB.tipo === s.k); } });
+    RB_TIMER.forEach(m => { const b = $('rb-t-' + m); if (b) { b.setAttribute('aria-pressed', RB.timer === m ? 'true' : 'false'); b.className = 'rb-timer ' + rbClasse(RB.timer === m); } });
+    const cn = $('rb-conto'); if (cn) cn.textContent = rbTestoConto();
+    const vl = $('rb-vol-etichetta'); if (vl) vl.textContent = Math.round(RB.vol * 100) + '%';
+    const sl = $('rb-vol'); if (sl) { if (Number(sl.value) !== Math.round(RB.vol * 100)) sl.value = Math.round(RB.vol * 100); sl.style.setProperty('--v', Math.round(RB.vol * 100) + '%'); }
+    const pill = $('rb-pillola');
+    if (pill) {
+        const mostra = RB.attivo && !rbSullaPagina();
+        pill.classList.toggle('visibile', mostra);
+        const pt = $('rb-pillola-testo'); if (pt) pt.textContent = rbNome() + (RB.fine ? ' · ' + rbMmss(RB.fine - Date.now()) : '');
+    }
+    const rap = $('rb-rapido'); if (rap) { rap.classList.toggle('rb-suona', RB.attivo); rap.setAttribute('aria-pressed', RB.attivo ? 'true' : 'false'); }
+}
+function renderRumori() {
+    const suoni = RB_SUONI.map(s => '<button type="button" id="rb-s-' + s.k + '" onclick="rbScegli(\'' + s.k + '\')" aria-pressed="' + (RB.tipo === s.k ? 'true' : 'false') + '" class="rb-suono ' + rbClasse(RB.tipo === s.k) + '">' +
+        '<i class="fa-solid ' + s.i + '" aria-hidden="true"></i><span class="rb-suono-testo"><span class="rb-suono-nome">' + esc(s.n) + '</span><span class="rb-suono-desc">' + esc(s.d) + '</span></span></button>').join('');
+    const timer = RB_TIMER.map(m => '<button type="button" id="rb-t-' + m + '" onclick="rbImpostaTimer(' + m + ')" aria-pressed="' + (RB.timer === m ? 'true' : 'false') + '" class="rb-timer ' + rbClasse(RB.timer === m) + '">' + (m === 0 ? 'Continuo' : m + ' min') + '</button>').join('');
+    return '<div id="rumori-bianchi" class="space-y-4 fade-in"><div class="glass-card p-5 space-y-5">' +
+        '<div class="flex items-center gap-3"><span class="w-10 h-10 rounded-2xl btn-primary flex items-center justify-center shrink-0"><i class="fa-solid fa-wind" aria-hidden="true"></i></span>' +
+        '<div class="min-w-0"><h2 class="text-base font-extrabold text-main">Rumori bianchi</h2><p class="text-[11px] text-muted">Suoni dolci per la nanna. Funzionano anche senza internet.</p></div></div>' +
+        '<div class="flex flex-col items-center gap-2"><button type="button" id="rb-play" onclick="rbPlayPausa()" aria-pressed="' + (RB.attivo ? 'true' : 'false') + '" aria-label="' + (RB.attivo ? 'Pausa' : 'Avvia il suono') + '" class="rb-play bubble-btn btn-primary"><i class="fa-solid ' + (RB.attivo ? 'fa-pause' : 'fa-play') + '" aria-hidden="true"></i></button>' +
+        '<p id="rb-stato" class="text-xs font-semibold text-sec text-center" aria-live="polite">' + esc(RB.errore || (RB.attivo ? 'In ascolto: ' + rbNome() : 'Fermo. Toccate il tasto per avviare ' + rbNome().toLowerCase())) + '</p></div>' +
+        '<div class="space-y-2"><p class="text-[11px] font-bold uppercase tracking-wider text-sec">Scegliete il suono</p><div class="rb-suoni">' + suoni + '</div></div>' +
+        '<div class="space-y-2"><div class="flex items-center justify-between"><label for="rb-vol" class="text-[11px] font-bold uppercase tracking-wider text-sec"><i class="fa-solid fa-volume-low mr-1" aria-hidden="true"></i>Volume</label><span id="rb-vol-etichetta" class="text-xs font-bold text-main">' + Math.round(RB.vol * 100) + '%</span></div>' +
+        '<input type="range" id="rb-vol" min="0" max="100" step="1" value="' + Math.round(RB.vol * 100) + '" style="--v:' + Math.round(RB.vol * 100) + '%" oninput="rbVolume(this.value)" aria-label="Volume" class="rb-vol"></div>' +
+        '<div class="space-y-2"><p class="text-[11px] font-bold uppercase tracking-wider text-sec"><i class="fa-regular fa-clock mr-1" aria-hidden="true"></i>Spegnimento automatico</p><div class="rb-timers">' + timer + '</div>' +
+        '<p id="rb-conto" class="text-xs text-muted text-center" aria-live="off">' + esc(rbTestoConto()) + '</p></div>' +
+        '<p id="rb-sicurezza" class="text-[11px] text-muted leading-relaxed"><i class="fa-solid fa-shield-heart mr-1" aria-hidden="true"></i>Tieni il telefono fuori dalla culla, ad almeno 2 metri di distanza, a volume basso (come una voce calma) e non lasciarlo acceso tutta la notte.</p>' +
+        '</div></div>';
+}
+// END RUMORI
+
+
 window.onload = function () {
     initSupabaseAndAuth();
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) && !/usercontent\.goog/.test(window.location.hostname)) {
@@ -5430,5 +6538,6 @@ window.onload = function () {
     }
 };
 </script>
+    <div id="rb-pillola" role="group" aria-label="Rumori bianchi in riproduzione"><i class="fa-solid fa-wind text-sec" aria-hidden="true"></i><span id="rb-pillola-testo">Rumori bianchi</span><button type="button" onclick="apriRumori()" class="bubble-btn glass-surface text-main">Apri</button><button type="button" onclick="rbFerma()" class="bubble-btn btn-primary">Stop</button></div>
 </body>
 </html>
