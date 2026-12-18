@@ -239,7 +239,7 @@
         .dock-center-btn.is-active { box-shadow: 0 14px 26px -10px rgba(170,100,95,.6), 0 0 0 4px var(--nb-tenue); }
         .bubble-btn { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease, background 0.4s ease; }
         .bubble-btn:active { transform: scale(0.96); }
-        .fade-in { animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .fade-in { animation: fadeInUp 0.16s ease-out forwards; }
         .glass-input:focus { border-color: var(--nb-rosa); box-shadow: 0 0 0 3px var(--nb-tenue); }
         .dock-item { font-weight: 600; transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
         /* viola/fucsia di prima → rosa cipria e pesca */
@@ -377,95 +377,98 @@
     
 
 /* ==========================================================
-   NOI & BEBÈ — PROPOSTA B: EDITORIALE MINIMAL & LISTE CON STATO
+   NOI & BEBÈ — GRAFICA CALDA ORIGINALE + STRUTTURA PULITA
    ========================================================== */
 :root, [data-theme="light"] {
-  --bg-base: #F6F1EB;
-  --text-main: #2E2522;
-  --text-secondary: #9C5A46;
-  --text-muted: #7C6E68;
-  --glass-bg: #FFFFFF;
-  --glass-bg-strong: #FFFFFF;
-  --glass-surface: #F2ECE5;
-  --glass-surface-hover: #EAE1D7;
-  --glass-border: rgba(74, 58, 54, 0.10);
-  --glass-highlight: #FFFFFF;
-  --glass-shadow: 0 6px 22px -12px rgba(58, 42, 36, 0.14);
-  --dock-bg: rgba(255, 253, 250, 0.96);
-  --dock-border: rgba(74, 58, 54, 0.10);
-  --input-bg: #FAF7F3;
-  --input-border: rgba(74, 58, 54, 0.16);
-  --nb-btn-bg: #2E2522;
-  --nb-btn-text: #FFFFFF;
-  --pb-ivory: #F6F1EB;
-  --pb-card: #FFFFFF;
-  --pb-ink: #2E2522;
-  --pb-terra: #C6684F;
-  --pb-terra-soft: #F9ECE7;
-  --pb-sage: #5E8369;
-  --pb-sage-soft: #EAF2EC;
-  --pb-amber-soft: #FDF3E3;
-  --pb-amber: #A66E24;
-  --pb-serif: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  --bg-base: #fbf4ec;
+  --text-main: #4b3a3c;
+  --text-secondary: #b06a72;
+  --text-muted: #8b7a76;
+  --glass-bg: rgba(255, 251, 246, 0.84);
+  --glass-bg-strong: rgba(255, 251, 246, 0.97);
+  --glass-surface: rgba(232, 180, 170, 0.14);
+  --glass-surface-hover: rgba(232, 180, 170, 0.22);
+  --glass-border: rgba(214, 168, 156, 0.28);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 14px 32px -18px rgba(170, 110, 100, 0.28);
+  --dock-bg: rgba(255, 250, 244, 0.93);
+  --dock-border: rgba(214, 168, 156, 0.30);
+  --input-bg: rgba(255, 253, 250, 0.96);
+  --input-border: rgba(214, 168, 156, 0.36);
+  --nb-btn-bg: linear-gradient(135deg, #f1c3c2 0%, #f6d2b6 100%);
+  --nb-btn-text: #5e3a3e;
+  --pb-ivory: #fbf4ec;
+  --pb-card: rgba(255, 251, 246, 0.86);
+  --pb-ink: #4b3a3c;
+  --pb-terra: #c67275;
+  --pb-terra-soft: rgba(242, 196, 196, 0.36);
+  --pb-sage: #678e65;
+  --pb-sage-soft: rgba(196, 220, 192, 0.40);
+  --pb-amber: #b37840;
+  --pb-amber-soft: rgba(248, 214, 176, 0.45);
+  --pb-serif: 'Nunito', Georgia, 'Palatino Linotype', serif;
 }
 
 html[data-theme="dark"] {
-  --bg-base: #1B1615;
-  --text-main: #F3EBE4;
-  --text-secondary: #E3957E;
-  --text-muted: #B2A199;
-  --glass-bg: #26201E;
-  --glass-bg-strong: #2D2624;
-  --glass-surface: #332B28;
-  --glass-surface-hover: #3D3330;
-  --glass-border: rgba(243, 235, 228, 0.10);
-  --glass-highlight: rgba(255, 255, 255, 0.04);
-  --glass-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.55);
-  --dock-bg: rgba(32, 26, 24, 0.96);
-  --dock-border: rgba(243, 235, 228, 0.10);
-  --input-bg: #2E2725;
-  --input-border: rgba(243, 235, 228, 0.15);
-  --nb-btn-bg: #F3EBE4;
-  --nb-btn-text: #1B1615;
-  --pb-ivory: #1B1615;
-  --pb-card: #26201E;
-  --pb-ink: #F3EBE4;
-  --pb-terra: #E38B72;
-  --pb-terra-soft: rgba(227, 139, 114, 0.16);
-  --pb-sage: #8BB196;
-  --pb-sage-soft: rgba(139, 177, 150, 0.16);
-  --pb-amber-soft: rgba(229, 176, 98, 0.16);
-  --pb-amber: #E5B062;
+  --bg-base: #2b1e24;
+  --text-main: #f7ecdf;
+  --text-secondary: #efbfae;
+  --text-muted: #c4ada2;
+  --glass-bg: rgba(66, 46, 52, 0.72);
+  --glass-bg-strong: rgba(56, 39, 45, 0.96);
+  --glass-surface: rgba(255, 228, 210, 0.08);
+  --glass-surface-hover: rgba(255, 228, 210, 0.13);
+  --glass-border: rgba(255, 220, 200, 0.15);
+  --glass-highlight: rgba(255, 228, 210, 0.20);
+  --glass-shadow: 0 18px 40px -16px rgba(20, 8, 12, 0.55);
+  --dock-bg: rgba(52, 36, 42, 0.93);
+  --dock-border: rgba(255, 220, 200, 0.16);
+  --input-bg: rgba(40, 28, 33, 0.88);
+  --input-border: rgba(255, 220, 200, 0.18);
+  --nb-btn-bg: linear-gradient(135deg, #b9737b 0%, #c98c6c 100%);
+  --nb-btn-text: #fff6ec;
+  --pb-ivory: #2b1e24;
+  --pb-card: rgba(66, 46, 52, 0.76);
+  --pb-ink: #f7ecdf;
+  --pb-terra: #efbfae;
+  --pb-terra-soft: rgba(239, 191, 174, 0.18);
+  --pb-sage: #a9c4a4;
+  --pb-sage-soft: rgba(169, 196, 164, 0.18);
+  --pb-amber: #e9b38f;
+  --pb-amber-soft: rgba(233, 179, 143, 0.18);
 }
 
 html[data-luce="notturna"] {
   --bg-base: #0b0602;
   --pb-ivory: #0b0602;
-  --pb-card: #160d05;
-  --pb-ink: #ffd49a;
-  --pb-terra: #d9823b;
-  --pb-terra-soft: rgba(217, 130, 59, 0.18);
+  --pb-card: rgba(30, 18, 6, 0.78);
+  --pb-ink: #f0b86a;
+  --pb-terra: #d08f45;
+  --pb-terra-soft: rgba(217, 130, 59, 0.20);
   --pb-sage: #b3894c;
-  --pb-sage-soft: rgba(179, 137, 76, 0.18);
+  --pb-sage-soft: rgba(179, 137, 76, 0.20);
+  --pb-amber: #d08f45;
+  --pb-amber-soft: rgba(208, 143, 69, 0.20);
+  --nb-btn-bg: #6b3c0c;
+  --nb-btn-text: #ffd49a;
 }
 
 body {
-  background: var(--pb-ivory) !important;
+  background-color: var(--bg-base) !important;
   color: var(--text-main);
   overflow-x: hidden;
 }
-.ambient-orb { display: none !important; }
 .pb-serif { font-family: var(--pb-serif); letter-spacing: -0.015em; }
 
-/* Header Editoriale */
+/* Header caldo e leggero */
 #main-header.glass-header {
-  background: rgba(246, 241, 235, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(251, 244, 236, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--glass-border);
 }
 html[data-theme="dark"] #main-header.glass-header {
-  background: rgba(27, 22, 21, 0.94);
+  background: rgba(43, 30, 36, 0.86);
 }
 html[data-luce="notturna"] #main-header.glass-header {
   background: #0b0602 !important;
@@ -473,27 +476,27 @@ html[data-luce="notturna"] #main-header.glass-header {
 
 .pb-header-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 .pb-kicker {
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.10em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 .pb-greeting {
   font-family: var(--pb-serif);
-  font-size: 20.5px;
-  line-height: 1.12;
+  font-size: 20px;
+  line-height: 1.15;
   font-weight: 700;
   color: var(--text-main);
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
-/* Selettore manuale Pre-parto | Post-parto */
+/* Selettore compatto Pre-parto | Post-parto (usato in Menu e Crescita A/B) */
 .pb-fase-switch {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -502,7 +505,6 @@ html[data-luce="notturna"] #main-header.glass-header {
   border-radius: 999px;
   background: var(--glass-surface);
   border: 1px solid var(--glass-border);
-  margin-top: 10px;
 }
 .pb-fase-btn {
   display: flex;
@@ -522,7 +524,7 @@ html[data-luce="notturna"] #main-header.glass-header {
 .pb-fase-btn.active {
   background: var(--nb-btn-bg);
   color: var(--nb-btn-text);
-  box-shadow: 0 3px 10px -4px rgba(0,0,0,0.28);
+  box-shadow: var(--accent-glow);
 }
 
 .pb-meta-row {
@@ -530,7 +532,7 @@ html[data-luce="notturna"] #main-header.glass-header {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 6px;
   font-size: 11px;
   font-weight: 700;
   color: var(--text-muted);
@@ -547,7 +549,7 @@ html[data-luce="notturna"] #main-header.glass-header {
   font-weight: 800;
 }
 
-/* Bottom 4-tab Editorial Bar */
+/* Barra inferiore calda a 4 voci */
 .floating-dock-wrap {
   position: fixed;
   left: 0;
@@ -567,9 +569,9 @@ html[data-luce="notturna"] #main-header.glass-header {
   background: var(--dock-bg);
   border-top: 1px solid var(--dock-border);
   border-radius: 0;
-  box-shadow: 0 -6px 24px -16px rgba(46, 37, 34, 0.18);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 -8px 26px -16px rgba(170, 110, 100, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 .pb-nav-btn {
   display: flex;
@@ -578,7 +580,7 @@ html[data-luce="notturna"] #main-header.glass-header {
   justify-content: center;
   gap: 3px;
   padding: 6px 4px;
-  border-radius: 14px;
+  border-radius: 16px;
   font-size: 10.5px;
   font-weight: 700;
   color: var(--text-muted);
@@ -589,19 +591,19 @@ html[data-luce="notturna"] #main-header.glass-header {
 }
 .pb-nav-btn i { font-size: 16px; }
 .pb-nav-btn.active {
-  color: var(--pb-terra);
+  color: var(--text-secondary);
   font-weight: 800;
-  background: var(--pb-terra-soft);
+  background: var(--pill-active-bg);
 }
 
-/* Card Editoriale */
+/* Carte morbide calde (glass originale) */
 .glass-card, .pb-card {
   background: var(--pb-card);
   border: 1px solid var(--glass-border);
-  border-radius: 22px;
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 /* Nastro settimane scorrevole */
@@ -666,11 +668,11 @@ html[data-luce="notturna"] #main-header.glass-header {
 .pb-week-pill.active {
   background: var(--nb-btn-bg);
   color: var(--nb-btn-text);
-  box-shadow: 0 6px 14px -8px rgba(0,0,0,0.35);
+  box-shadow: var(--accent-glow);
 }
 .pb-week-pill.current:not(.active) {
-  border-color: var(--pb-terra);
-  color: var(--pb-terra);
+  border-color: var(--pill-active-border);
+  color: var(--text-secondary);
 }
 
 /* Cornice ovale/arrotondata acquerello Frutti <-> Sviluppo */
@@ -688,8 +690,8 @@ html[data-luce="notturna"] #main-header.glass-header {
   aspect-ratio: 4 / 3;
   border-radius: 50%;
   padding: 7px;
-  background: linear-gradient(145deg, #F3DDD5, #F8ECE5 50%, #DDE8DF);
-  box-shadow: 0 12px 28px -14px rgba(130, 88, 72, 0.30), inset 0 0 0 1.5px rgba(255,255,255,0.85);
+  background: linear-gradient(145deg, #f5d8d6, #fbf0e6 50%, #dce9db);
+  box-shadow: 0 14px 30px -14px rgba(170, 110, 100, 0.34), inset 0 0 0 1.5px rgba(255,255,255,0.88);
   cursor: pointer;
   overflow: hidden;
   transition: transform 0.2s ease;
@@ -699,7 +701,7 @@ html[data-luce="notturna"] #main-header.glass-header {
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: #FFF8F2;
+  background: #fff9f3;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -707,11 +709,11 @@ html[data-luce="notturna"] #main-header.glass-header {
   position: relative;
 }
 html[data-theme="dark"] .pb-oval-frame {
-  background: linear-gradient(145deg, rgba(227,139,114,0.32), rgba(50,42,39,0.9), rgba(139,177,150,0.28));
-  box-shadow: 0 12px 28px -14px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.08);
+  background: linear-gradient(145deg, rgba(231,169,166,0.34), rgba(66,46,52,0.92), rgba(169,196,164,0.28));
+  box-shadow: 0 14px 30px -14px rgba(20,8,12,0.65), inset 0 0 0 1px rgba(255,228,210,0.14);
 }
 html[data-theme="dark"] .pb-oval-inner {
-  background: #2C2421;
+  background: #37262d;
 }
 .pb-sv-webp {
   width: 100%;
@@ -721,7 +723,7 @@ html[data-theme="dark"] .pb-oval-inner {
   border-radius: inherit;
 }
 html[data-theme="dark"] .pb-sv-webp {
-  filter: brightness(0.90) saturate(0.94);
+  filter: brightness(0.92) saturate(0.95);
 }
 html[data-luce="notturna"] .pb-sv-webp {
   filter: sepia(0.65) brightness(0.62) saturate(0.8);
@@ -747,9 +749,9 @@ html[data-luce="notturna"] .pb-sv-webp {
   cursor: pointer;
 }
 .pb-mode-pill.active {
-  background: var(--pb-card);
+  background: var(--glass-bg-strong);
   color: var(--text-main);
-  box-shadow: 0 2px 8px -3px rgba(0,0,0,0.14);
+  box-shadow: 0 3px 10px -4px rgba(170,110,100,0.22);
 }
 
 /* Barra progresso trimestre */
@@ -763,13 +765,13 @@ html[data-luce="notturna"] .pb-sv-webp {
   gap: 3px;
 }
 .pb-trim-seg {
-  background: rgba(74, 58, 54, 0.08);
+  background: rgba(176, 106, 114, 0.10);
   border-radius: 999px;
   overflow: hidden;
 }
 .pb-trim-fill {
   height: 100%;
-  background: var(--pb-sage);
+  background: linear-gradient(90deg, #8fb28c, #a7c5a4);
   border-radius: 999px;
 }
 
@@ -796,8 +798,8 @@ html[data-luce="notturna"] .pb-sv-webp {
   border-radius: 50%;
   background: var(--pb-card);
   border: 1px solid var(--glass-border);
-  box-shadow: 0 4px 12px -8px rgba(46,37,34,0.18);
-  color: var(--text-main);
+  box-shadow: 0 6px 16px -10px rgba(170,110,100,0.32), inset 0 1px 0 var(--glass-highlight);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -816,7 +818,8 @@ html[data-luce="notturna"] .pb-sv-webp {
 .pb-fold {
   background: var(--pb-card);
   border: 1px solid var(--glass-border);
-  border-radius: 18px;
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
   overflow: hidden;
 }
 .pb-fold-head {
@@ -837,7 +840,7 @@ html[data-luce="notturna"] .pb-sv-webp {
   border-top: 1px solid var(--glass-border);
 }
 
-/* Badge di stato */
+/* Badge di stato morbidi e caldi */
 .pb-badge {
   display: inline-flex;
   align-items: center;
@@ -853,7 +856,7 @@ html[data-luce="notturna"] .pb-sv-webp {
 .pb-badge-todo { background: var(--pb-amber-soft); color: var(--pb-amber); }
 .pb-badge-muted { background: var(--glass-surface); color: var(--text-muted); }
 
-/* Sub-tabs editoriali */
+/* Sub-tabs morbide */
 .pb-subtabs {
   display: flex;
   gap: 6px;
@@ -876,9 +879,10 @@ html[data-luce="notturna"] .pb-sv-webp {
   background: var(--nb-btn-bg);
   color: var(--nb-btn-text);
   border-color: transparent;
+  box-shadow: var(--accent-glow);
 }
 
-/* Menu editorial list rows */
+/* Menu list rows */
 .pb-menu-row {
   width: 100%;
   display: flex;
@@ -888,7 +892,8 @@ html[data-luce="notturna"] .pb-sv-webp {
   padding: 12px 14px;
   background: var(--pb-card);
   border: 1px solid var(--glass-border);
-  border-radius: 16px;
+  border-radius: 18px;
+  box-shadow: var(--glass-shadow);
   text-align: left;
   cursor: pointer;
   transition: background 0.14s ease;
@@ -897,9 +902,9 @@ html[data-luce="notturna"] .pb-sv-webp {
 .pb-menu-ico {
   width: 36px;
   height: 36px;
-  border-radius: 12px;
+  border-radius: 13px;
   background: var(--glass-surface);
-  color: var(--text-main);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -935,7 +940,7 @@ html[data-luce="notturna"] .pb-sv-webp {
 .pb-tl-dot.in_agenda { background: var(--pb-terra); }
 .pb-tl-dot.fatto { background: var(--pb-sage); }
 
-/* Pillola Rumori bianchi posizionata sopra la nuova barra a 4 voci */
+/* Pillola Rumori bianchi posizionata sopra la barra a 4 voci */
 #rb-pillola {
   bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
 }
@@ -961,6 +966,9 @@ html[data-luce="notturna"] .pb-sv-webp {
   color: var(--text-main);
   cursor: pointer;
 }
+
+/* Garanzia piena opacità immediata per Casa Pre e Post-parto */
+#pb-casa-pre, #pb-casa-post { opacity: 1; }
 
 </style>
 </head>
@@ -1138,7 +1146,6 @@ html[data-luce="notturna"] .pb-sv-webp {
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
-                        <a id="sos-112-btn" style="background:#C6684F" href="tel:112" title="Emergenza: chiama il 112" aria-label="Emergenza: chiama il 112" class="bubble-btn w-9 h-9 rounded-full text-white flex items-center justify-center text-[11px] font-extrabold shrink-0">112</a>
                         <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="hidden bubble-btn btn-primary px-2.5 py-1.5 rounded-full text-xs font-bold items-center gap-1"><i class="fa-solid fa-download"></i></button>
                         <button type="button" id="rb-rapido" onclick="apriRumori()" aria-pressed="false" aria-label="Rumori bianchi" title="Rumori bianchi" class="bubble-btn w-9 h-9 rounded-full glass-surface text-main flex items-center justify-center shrink-0"><i class="fa-solid fa-wind text-xs" aria-hidden="true"></i></button>
                         <button type="button" onclick="openActivityDrawer()" class="bubble-btn relative w-9 h-9 rounded-full glass-surface text-main flex items-center justify-center" title="Attività di coppia">
@@ -1149,12 +1156,6 @@ html[data-luce="notturna"] .pb-sv-webp {
                             <i class="fa-solid fa-sliders text-sm"></i>
                         </button>
                     </div>
-                </div>
-
-                <!-- Selettore manuale Pre-parto | Post-parto -->
-                <div class="pb-fase-switch" role="tablist" aria-label="Fase manuale">
-                    <button type="button" id="pb-fase-pre" role="tab" aria-selected="true" onclick="setFaseManuale('pre')" class="pb-fase-btn active"><i class="fa-solid fa-person-pregnant text-xs"></i><span>Pre-parto</span></button>
-                    <button type="button" id="pb-fase-post" role="tab" aria-selected="false" onclick="setFaseManuale('post')" class="pb-fase-btn"><i class="fa-solid fa-baby-carriage text-xs"></i><span>Post-parto</span></button>
                 </div>
 
                 <div class="pb-meta-row">
@@ -6585,6 +6586,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
 // NOI & BEBÈ — PROPOSTA B: EDITORIALE MINIMAL & LISTE CON STATO
 // ==========================================================
 const FASE_LOCAL_KEY = 'noi_e_bebe_fase_manuale';
+let viewWeekOverride = null;
 let corniceVista = 'sviluppo';
 let pbPercorsoSub = 'percorso'; // 'percorso' | 'agenda'
 let pbPercorsoTrim = 'tutti';   // 'tutti' | '1' | '2' | '3'
@@ -6603,7 +6605,7 @@ let pbRegSub = 'poppate';       // 'poppate' | 'tiralatte'
 let pbCrescitaBaby = 'A';       // 'A' | 'B'
 let pbNomiCatGender = 'Tutti';  // 'Tutti' | 'F' | 'M' | 'U'
 let pbNomiCatQuery = '';
-let pbFolds = { novita: false, aiuti: false, gemelli: false, folico: false, biglietto: true, esenzioni: false };
+let pbFolds = { novita: false, aiuti: false, gemelli: false, folico: false, biglietto: true, esenzioni: false, ssnNota: false };
 
 function getFaseManuale() {
   const v = safeGet(FASE_LOCAL_KEY);
@@ -7336,10 +7338,11 @@ function renderHome() {
   const due = gemelliAttivi();
   const info = getWeekInfo(shownWeek);
   const wData = SETTIMANE[shownWeek] || SETTIMANE[Math.min(42, Math.max(1, shownWeek))] || { frutto: info.fruit, paragone: info.desc, cm: info.len, g: info.wt, voci: [], aiuti: [] };
-  const news = WEEK_NEWS[shownWeek] || [];
+  const news = WEEK_NEWS[shownWeek] || '';
   const tGem = due ? testiHomeGemelli(shownWeek, wData.voci || [], news, wData.aiuti || []) : null;
   const vociFinali = tGem ? tGem.voci : (wData.voci || []);
-  const newsFinali = tGem ? tGem.news : news;
+  const newsRaw = tGem ? tGem.news : news;
+  const newsFinali = Array.isArray(newsRaw) ? newsRaw.filter(Boolean) : (newsRaw ? [String(newsRaw)] : []);
   const aiutiFinali = tGem ? tGem.aiuti : (wData.aiuti || []);
 
   // Nastro settimane 1..42
@@ -7548,9 +7551,12 @@ function renderPercorso() {
   const nextEv = (state.events || []).filter(e => !e.done && (e.date || '') >= oggiIso).sort((a, b) => String(a.date).localeCompare(String(b.date)))[0];
 
   const headerToggle = `
-    <div class="pb-subtabs">
-      <button type="button" onclick="pbPercorsoSub='percorso';renderApp();" class="pb-subtab ${pbPercorsoSub==='percorso'?'active':''}">Percorso SSN (${tappe.length})</button>
-      <button type="button" onclick="pbPercorsoSub='agenda';renderApp();" class="pb-subtab ${pbPercorsoSub==='agenda'?'active':''}">Agenda &amp; Impegni (${(state.events||[]).length})</button>
+    <div class="flex items-center justify-between gap-2">
+      <div class="pb-subtabs">
+        <button type="button" onclick="pbPercorsoSub='percorso';renderApp();" class="pb-subtab ${pbPercorsoSub==='percorso'?'active':''}">Percorso SSN (${tappe.length})</button>
+        <button type="button" onclick="pbPercorsoSub='agenda';renderApp();" class="pb-subtab ${pbPercorsoSub==='agenda'?'active':''}">Agenda (${(state.events||[]).length})</button>
+      </div>
+      <button type="button" id="pb-open-visit-pdf" onclick="openVisitPdfPreview()" title="${nextEv ? ('Foglio per: ' + esc(nextEv.title)) : 'Foglio PDF Visita completo'}" class="px-3 py-1.5 rounded-full btn-primary text-[11px] font-extrabold shrink-0"><i class="fa-regular fa-file-pdf mr-1"></i>PDF Visita</button>
     </div>`;
 
   if (pbPercorsoSub === 'agenda') {
@@ -7622,45 +7628,27 @@ function renderPercorso() {
     </div>`;
   };
 
-  return `<div id="pb-percorso-wrap" class="space-y-4 fade-in">
+  return `<div id="pb-percorso-wrap" class="space-y-3 fade-in">
     ${headerToggle}
 
-    <!-- Frase fissa di Lumi -->
-    <div class="pb-card p-3.5 text-xs text-muted leading-relaxed" style="background:var(--pb-sage-soft);color:var(--text-main)">
-      <i class="fa-solid fa-circle-info mr-1.5" style="color:var(--pb-sage)"></i>${esc(PERCORSO_DISCLAIMER_LUMI)}
-      ${gem && tipoGemelli() !== 'bicoriali' ? '<p class="mt-2 font-bold">' + esc(PERCORSO_MONOCORIALI_LUMI) + '</p>' : ''}
-    </div>
-
-    <!-- Card Foglio PDF Visita pronto in evidenza -->
-    <div class="pb-card p-4 flex items-center justify-between gap-3">
-      <div class="min-w-0">
-        <p class="text-[10px] font-extrabold uppercase tracking-wider text-sec">Pronto per il ginecologo</p>
-        <p class="text-sm font-extrabold text-main truncate">${nextEv ? ('Foglio per: ' + esc(nextEv.title)) : 'Foglio PDF Visita completo'}</p>
-        <p class="text-[11px] text-muted">Unisce misure, pressione, sintomi (anche storico) e domande aperte.</p>
-      </div>
-      <button type="button" id="pb-open-visit-pdf" onclick="openVisitPdfPreview()" class="px-3.5 py-2.5 rounded-2xl btn-primary text-xs font-extrabold shrink-0"><i class="fa-regular fa-file-pdf mr-1"></i>PDF Visita</button>
-    </div>
-
-    <!-- Riepilogo stato + filtro trimestre -->
-    <div class="flex items-center justify-between gap-2 flex-wrap">
-      <div class="flex items-center gap-1.5 text-[11px] font-extrabold">
-        <span class="pb-badge pb-badge-todo">${counts.da_prenotare} da prenotare</span>
-        <span class="pb-badge pb-badge-agenda">${counts.in_agenda} in agenda</span>
-        <span class="pb-badge pb-badge-fatto">${counts.fatto} fatte</span>
-      </div>
+    <!-- Una sola riga compatta: filtri trimestre + contatori + nota SSN apribile con ⓘ -->
+    <div class="flex items-center justify-between gap-1.5 flex-wrap">
       <div class="flex items-center gap-1">
-        ${['tutti','1','2','3'].map(k => '<button type="button" onclick="pbPercorsoTrim=\'' + k + '\';renderApp();" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ' + (pbPercorsoTrim===k?'btn-primary':'glass-surface text-muted') + '">' + (k==='tutti'?'Tutti':k+'° trim.') + '</button>').join('')}
+        ${['tutti','1','2','3'].map(k => '<button type="button" onclick="pbPercorsoTrim=\'' + k + '\';renderApp();" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ' + (pbPercorsoTrim===k?'btn-primary':'glass-surface text-muted') + '">' + (k==='tutti'?'Tutti':k+'°') + '</button>').join('')}
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-[11px] font-extrabold text-muted">${counts.da_prenotare} da fare · ${counts.fatto} fatte</span>
+        <button type="button" id="pb-ssn-info-btn" onclick="togglePbFold('ssnNota')" aria-expanded="${pbFolds.ssnNota}" aria-label="Nota percorso SSN ed esenzioni" title="Nota percorso SSN ed esenzioni" class="w-7 h-7 rounded-full glass-surface text-sec flex items-center justify-center text-xs font-extrabold"><i class="fa-solid fa-circle-info"></i></button>
       </div>
     </div>
 
-    <!-- Nota esenzioni SSN richiudibile -->
-    <div class="pb-fold">
-      <button type="button" onclick="togglePbFold('esenzioni')" class="pb-fold-head">
-        <span class="text-xs font-extrabold"><i class="fa-solid fa-ticket mr-1.5 text-sec"></i>Nota codici esenzione SSN (M01–M41 / M50)</span>
-        <i class="fa-solid fa-chevron-${pbFolds.esenzioni?'up':'down'} text-[10px] text-muted"></i>
-      </button>
-      ${pbFolds.esenzioni ? '<div class="pb-fold-body pt-2.5 text-xs text-muted space-y-1.5"><p>• In gravidanza fisiologica il medico indica sulla ricetta il codice <strong>M + numero settimana</strong> (M01–M41).</p><p>• In gravidanza gemellare o monitoraggio dedicato lo specialista può usare <strong>M50</strong>.</p><p>• Codici e gratuità (es. NIPT o RSV) possono variare leggermente da regione a regione.</p></div>' : ''}
-    </div>
+    ${pbFolds.ssnNota ? `<div id="pb-ssn-info-panel" class="pb-card p-3.5 text-xs text-main leading-relaxed space-y-2 fade-in" style="background:var(--pb-sage-soft)">
+      <p><i class="fa-solid fa-circle-info mr-1.5" style="color:var(--pb-sage)"></i>${esc(PERCORSO_DISCLAIMER_LUMI)}</p>
+      ${gem && tipoGemelli() !== 'bicoriali' ? '<p class="font-bold">' + esc(PERCORSO_MONOCORIALI_LUMI) + '</p>' : ''}
+      <div class="pt-2 border-t border-[var(--glass-border)] text-[11px] text-muted space-y-1">
+        <p><strong class="text-main">Codici esenzione SSN:</strong> in gravidanza fisiologica <strong>M + numero settimana</strong> (M01–M41); nei gemelli o monitoraggio dedicato <strong>M50</strong>. Alcune gratuità (es. NIPT o RSV) variano per regione.</p>
+      </div>
+    </div>` : ''}
 
     <!-- Timeline tappe attive -->
     <div class="pt-1">
@@ -8324,11 +8312,26 @@ function renderMenu() {
     </section>`;
   }).filter(Boolean).join('');
 
+  const faseCard = !q ? `<section class="pb-card p-3.5 space-y-2.5" aria-label="Fase dell'app">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <p class="text-[10.5px] font-extrabold uppercase tracking-wider text-muted">Fase dell'app</p>
+          <p class="text-xs text-muted">Passa al Post-parto quando arrivano i bimbi</p>
+        </div>
+        <span class="pb-badge ${fasePost ? 'pb-badge-fatto' : 'pb-badge-agenda'}">${fasePost ? 'Post-parto' : 'Pre-parto'}</span>
+      </div>
+      <div class="pb-fase-switch" role="tablist" aria-label="Fase manuale">
+        <button type="button" id="pb-fase-pre" role="tab" aria-selected="${!fasePost}" onclick="setFaseManuale('pre')" class="pb-fase-btn ${!fasePost?'active':''}"><i class="fa-solid fa-person-pregnant text-xs"></i><span>Pre-parto</span></button>
+        <button type="button" id="pb-fase-post" role="tab" aria-selected="${fasePost}" onclick="setFaseManuale('post')" class="pb-fase-btn ${fasePost?'active':''}"><i class="fa-solid fa-baby-carriage text-xs"></i><span>Post-parto</span></button>
+      </div>
+    </section>` : '';
+
   return `<div id="pb-menu-wrap" class="space-y-4 fade-in">
     <div class="relative">
       <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-xs text-muted"></i>
       <input id="pb-menu-search" type="search" value="${esc(pbMenuQuery)}" oninput="pbMenuQuery=this.value;renderApp();" placeholder="Cerca uno strumento, un esame, un referto..." class="w-full pl-10 pr-4 py-3 glass-input rounded-2xl text-xs font-bold">
     </div>
+    ${faseCard}
     ${renderedGroups || '<div class="pb-card p-5 text-center text-xs text-muted">Nessuna voce trovata per «' + esc(pbMenuQuery) + '».</div>'}
   </div>`;
 }
@@ -8405,16 +8408,16 @@ function renderCasaPostParto() {
         <div class="rounded-2xl p-3 bg-[var(--glass-surface)] space-y-1">
           <p class="text-xs font-extrabold text-sec">${esc(nomeBimbo('A'))}</p>
           <p class="text-xs font-bold text-main">${esc(lastA || 'Nessuna poppata oggi')}</p>
-          <p class="text-[11px] text-muted">${sumA.poppate} poppate · ${sumA.pannolini} pannolini</p>
+          <p class="text-[11px] text-muted">${sumA.feeds} poppate · ${sumA.diapers} pannolini</p>
         </div>
         <div class="rounded-2xl p-3 bg-[var(--glass-surface)] space-y-1">
           <p class="text-xs font-extrabold text-sec">${esc(nomeBimbo('B'))}</p>
           <p class="text-xs font-bold text-main">${esc(lastB || 'Nessuna poppata oggi')}</p>
-          <p class="text-[11px] text-muted">${sumB.poppate} poppate · ${sumB.pannolini} pannolini</p>
+          <p class="text-[11px] text-muted">${sumB.feeds} poppate · ${sumB.diapers} pannolini</p>
         </div>
       </div>` : `<div class="rounded-2xl p-3 bg-[var(--glass-surface)]">
         <p class="text-sm font-extrabold text-main">${esc(lastA || 'Nessuna poppata registrata oggi')}</p>
-        <p class="text-xs text-muted mt-0.5">${sumA.poppate} poppate · ${sumA.pannolini} pannolini oggi</p>
+        <p class="text-xs text-muted mt-0.5">${sumA.feeds} poppate · ${sumA.diapers} pannolini oggi</p>
       </div>`}
     </section>
 
