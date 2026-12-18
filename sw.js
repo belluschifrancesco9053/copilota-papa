@@ -9,38 +9,12 @@
  *  - v3.1: riceve le notifiche push (promemoria acido folico, bigliettino nuovo) e al tocco apre l'app.
  * Per forzare un aggiornamento completo basta cambiare VERSIONE.
  */
-const VERSIONE = 'noibebe-2026-12-18-calda2';
+const VERSIONE = 'noibebe-2026-12-18-restore1';
 const CACHE_PAGINA = VERSIONE + '-pagina';
 const CACHE_LIBRERIE = 'noibebe-librerie-1';
 
 const FILE_PAGINA = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
-  './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png',
-  './sviluppo/gem_01.webp',
-  './sviluppo/gem_02.webp',
-  './sviluppo/gem_03.webp',
-  './sviluppo/gem_04.webp',
-  './sviluppo/gem_05.webp',
-  './sviluppo/gem_06.webp',
-  './sviluppo/gem_07.webp',
-  './sviluppo/gem_08.webp',
-  './sviluppo/gem_09.webp',
-  './sviluppo/gem_10.webp',
-  './sviluppo/gem_11.webp',
-  './sviluppo/gem_12.webp',
-  './sviluppo/gem_13.webp',
-  './sviluppo/sin_01.webp',
-  './sviluppo/sin_02.webp',
-  './sviluppo/sin_03.webp',
-  './sviluppo/sin_04.webp',
-  './sviluppo/sin_05.webp',
-  './sviluppo/sin_06.webp',
-  './sviluppo/sin_07.webp',
-  './sviluppo/sin_08.webp',
-  './sviluppo/sin_09.webp',
-  './sviluppo/sin_10.webp',
-  './sviluppo/sin_11.webp',
-  './sviluppo/sin_12.webp',
-  './sviluppo/sin_13.webp'];
+  './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const LIBRERIE = [
   'https://cdn.tailwindcss.com',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
